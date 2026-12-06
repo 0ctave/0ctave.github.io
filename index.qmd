@@ -47,8 +47,8 @@ I taught myself to program in Java, writing Minecraft mods and then a whole serv
 school gave me the theory.
 
 My master's thesis at TU Berlin was about LLM evaluation, and it ended up being a measurement of an LLM judge: on
-MMLU-Pro, the judge mostly followed which answer was correct and which model was stronger, not the reasoning. I kept
-working on the project after it, up to 49 models on five benchmarks, and it taught me how fragile a score can be: in
+MMLU-Pro, the judge did no better than always picking the stronger model, and it often missed the right answer when
+the weaker model had it. I kept working on the project on my own after it, up to 49 models on five benchmarks, and it taught me how fragile a score can be: in
 one test, changing nothing but the answer scorer reordered the models.
 
 Alongside that, I've been freelancing since 2021, in development and Linux infrastructure.
