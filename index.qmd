@@ -71,7 +71,7 @@ compared with one pooled leaderboard?
 ::: {.work-tags}
 - Kotlin
 - Python
-- Pre-registered tests
+- Negative results reported
 - 95% intervals
 :::
 

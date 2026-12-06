@@ -64,7 +64,9 @@ After the thesis, I kept working on the same engine on my own, with more benchma
 ### Method {.section-label}
 
 An evaluation engine in Kotlin with Python analysis tools, running up to 49 models on MMLU-Pro, BBH, SuperGPQA, MATH
-and LiveCodeBench. The main tests are pre-registered, with explicit falsifiers and 95% intervals.
+and LiveCodeBench, with 95% intervals. Only some tests were registered before their data: for the thesis, the
+[errata](thesis-errata.qmd) (section 6) says which; in the follow-up, registration dates come from the project's own
+record and are not checked against an outside timestamp.
 
 ### Links {.section-label}
 
