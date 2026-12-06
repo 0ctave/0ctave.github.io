@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Corrections to the TaxoArena M.Sc. thesis (build of 2 August 2026)">
+
+<title>Thesis errata – Octave Boëlle</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-66cdc12b34ad9e69a1b4aa9760b40221.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-86425011ee0a51ff33e43e0cfbfc0007.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-66cdc12b34ad9e69a1b4aa9760b40221.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-234313e9974478145da01ed2dd71617d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-967c076c4600fad8e56438ac098e45c7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-234313e9974478145da01ed2dd71617d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+
+<meta property="og:title" content="Thesis errata – Octave Boëlle">
+<meta property="og:description" content="Corrections to the TaxoArena M.Sc. thesis (build of 2 August 2026)">
+<meta property="og:site_name" content="Octave Boëlle">
+<meta name="twitter:title" content="Thesis errata – Octave Boëlle">
+<meta name="twitter:description" content="Corrections to the TaxoArena M.Sc. thesis (build of 2 August 2026)">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Octave Boëlle</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./writing/index.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/0ctave"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/octave-boelle"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#in-brief" id="toc-in-brief" class="nav-link active" data-scroll-target="#in-brief">In brief</a></li>
+  <li><a href="#the-judged-questions-were-not-held-out-from-construction-or-rubric-writing" id="toc-the-judged-questions-were-not-held-out-from-construction-or-rubric-writing" class="nav-link" data-scroll-target="#the-judged-questions-were-not-held-out-from-construction-or-rubric-writing">1. The judged questions were not held out from construction or rubric writing</a></li>
+  <li><a href="#missing-response-text-no-model-in-the-final-batch-was-affected" id="toc-missing-response-text-no-model-in-the-final-batch-was-affected" class="nav-link" data-scroll-target="#missing-response-text-no-model-in-the-final-batch-was-affected">2. Missing response text: no model in the final batch was affected</a></li>
+  <li><a href="#the-judge-does-not-beat-always-pick-the-stronger-model" id="toc-the-judge-does-not-beat-always-pick-the-stronger-model" class="nav-link" data-scroll-target="#the-judge-does-not-beat-always-pick-the-stronger-model">3. The judge does not beat “always pick the stronger model”</a></li>
+  <li><a href="#the-two-judging-arms-differ-in-more-than-the-rubric" id="toc-the-two-judging-arms-differ-in-more-than-the-rubric" class="nav-link" data-scroll-target="#the-two-judging-arms-differ-in-more-than-the-rubric">4. The two judging arms differ in more than the rubric</a></li>
+  <li><a href="#parse-failures-and-what-abstains-means" id="toc-parse-failures-and-what-abstains-means" class="nav-link" data-scroll-target="#parse-failures-and-what-abstains-means">5. Parse failures, and what “abstains” means</a></li>
+  <li><a href="#what-pre-registered-covers" id="toc-what-pre-registered-covers" class="nav-link" data-scroll-target="#what-pre-registered-covers">6. What “pre-registered” covers</a></li>
+  <li><a href="#length" id="toc-length" class="nav-link" data-scroll-target="#length">7. Length</a></li>
+  <li><a href="#other-corrections" id="toc-other-corrections" class="nav-link" data-scroll-target="#other-corrections">8. Other corrections</a></li>
+  <li><a href="#what-still-holds" id="toc-what-still-holds" class="nav-link" data-scroll-target="#what-still-holds">What still holds</a></li>
+  <li><a href="#how-this-was-checked" id="toc-how-this-was-checked" class="nav-link" data-scroll-target="#how-this-was-checked">How this was checked</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Thesis errata</h1>
+</div>
+
+<div>
+  <div class="description">
+    Corrections to the TaxoArena M.Sc. thesis (build of 2 August 2026)
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Source: Octave's thesis-agent errata draft of 2026-11-17 (run wf_7ebe841b-de7), pasted into the candidacy session.
+     Changes made here against that draft (sync them back into the master copy):
+     - item 1: added the line reconciling 70.4% with the 71% of the 9 Sept incident note (different denominators);
+     - item 2: p. 55 (Section 4.3) repeats "no stored reasoning text", added;
+     - item 3: "matched controls" also appears in Section 5.2.9 (p. 76) and Section 6.1 (p. 95), added;
+     - item 4: p. 97 (Section 6.2) "differ only in the rubric bundle", added;
+     - item 8: the ranking claim also appears on p. 2 (Section 1.1), p. 63 (Chapter 5) and p. 97 (Section 6.2), added;
+       the acceptance-gate quote corrected to the thesis's words ("both measured, both negative", p. 80 and Table 5.11;
+       "both tested and both refuted", p. 166);
+     Quotes and printed page numbers were checked against files/thesis.pdf
+     (sha256 9016840ec4a8afe1b5c1414bb91234ba514b0d6609cd4bdf436365e4786c3f96). -->
+<p><span class="page-meta">Errata to <em>Query-Adaptive Multidimensional Ranking for Agents in Dynamic Domains</em> (TaxoArena), M.Sc. thesis, TU Berlin, build of 2 August 2026. Written 17 November 2026.</span></p>
+<p>This page corrects the <a href="files/thesis.pdf">thesis PDF</a>. Page numbers are the printed ones.</p>
+<p>Every figure below was recomputed from the thesis’s own stored data, code and logs; no model was called. Most recomputations are descriptive readouts that were not registered in advance, and they are labelled as such. Where a later experiment is cited, it is marked <em>[history, not evidence]</em>, because it ran on the same question pool as the thesis’s batch. The thesis’s text is unchanged; where this page and the thesis differ, this page applies.</p>
+<section id="in-brief" class="level2">
+<h2 class="anchored" data-anchor-id="in-brief">In brief</h2>
+<ul>
+<li><strong>Hold-out.</strong> The arena did not judge held-out questions. 70.4% of the judged questions were construction questions, and 42.7% had been shown, with the correct option marked, to the model that wrote the rubric judging them. The checks the thesis cites could not have detected this.</li>
+<li><strong>Missing text.</strong> No model in the final batch had missing response text. Appendix D.3’s description of the six excluded models is wrong. One model’s bare answers explain one of the four ranking misses.</li>
+<li><strong>Judge versus a simple rule.</strong> On the same comparisons, the judge agrees with the answer key no more often than always picking the more accurate model (86.0% against 85.3%). The claim that the verdicts track “answer correctness rather than reasoning quality” is overstated.</li>
+<li><strong>The two arms.</strong> They differ in a bundle of prompt, format, parser and run order, not only in the rubric. The bundle included anti-tie instructions and a developer comment that the thesis does not print.</li>
+<li><strong>Parse failures and “abstention”.</strong> Parse failures were counted, not silently dropped, and they cannot explain the arm difference. The “abstentions” are disagreements between the two presentation orders.</li>
+<li><strong>Pre-registration.</strong> It holds for P3 and for P2’s random-arm predictions. The granularity null (P1) was planned in advance but not pre-registered. The reported eight-model batch was not registered.</li>
+<li><strong>Length.</strong> The tie signature does not rule out length or worked reasoning as a main driver of the verdicts.</li>
+<li><strong>Other corrections.</strong> The two arms rank identically in six of eight domains, not seven. Smaller corrections are listed in section 8.</li>
+</ul>
+</section>
+<section id="the-judged-questions-were-not-held-out-from-construction-or-rubric-writing" class="level2">
+<h2 class="anchored" data-anchor-id="the-judged-questions-were-not-held-out-from-construction-or-rubric-writing">1. The judged questions were not held out from construction or rubric writing</h2>
+<p>The thesis says the arena judged questions held out from tree construction and from rubric induction, and that this was “audited rather than asserted” (§3.3.2, p.&nbsp;38) and “verified by measurement” (§4.2.1, p.&nbsp;52). This is wrong for the arena.</p>
+<p><strong>What happened.</strong></p>
+<ul>
+<li>The construction run (seed 42) held out 3,437 questions.</li>
+<li>A concurrent sweep run overwrote the shared split file before the snapshot was saved. The snapshot therefore stored a different pool of 3,445 questions.</li>
+<li>Every arena run, including the settled batch, judged from that stored pool. It shares only 1,020 questions with the true hold-out.</li>
+</ul>
+<p><strong>The exposure.</strong></p>
+<ul>
+<li>Of the 1,637 questions the settled batch judged, 1,153 (70.4%) were construction questions. (The repository’s incident note of 9 September 2026 gives 71%: 2,437 of the stored pool’s 3,445 questions. This page counts the questions actually judged.)</li>
+<li>699 (42.7%) were in the very material from which the judging rubric was induced. That covers 2,128 of the 5,161 rubric-arm comparisons (41.2%).</li>
+<li>Rubric induction showed each of these questions with all its options and the correct one marked. It was shown to the same Mistral-Large-3 deployment that later gave the verdicts.</li>
+<li>No worked solutions were shown. The save-time audit found no answer-specific span of five or more tokens in any rubric.</li>
+</ul>
+<p><strong>Why the checks passed.</strong> None of them could have caught this:</p>
+<ul>
+<li>The build-time assertion compares the filter’s output with the same membership test the filter applies, so it cannot fail.</li>
+<li>Each leaf’s filter withheld whichever pool was active in the shared database at that moment. That was the run’s own hold-out for 32 of 87 leaves and other runs’ pools for the other 55.</li>
+<li>The “0 of 1,569” measurement rebuilt the induction material using the arena’s own pool as the filter, so it could only return zero. Its 1,569 texts came from a lookup that returned a different question’s text for 1,038 of the 1,637 judged identifiers.</li>
+</ul>
+<p><strong>Consequences.</strong></p>
+<ul>
+<li>Withdrawn for the arena: the separation statements on pp.&nbsp;4, 8, 27–28, 33, 36, 38, 47, 51–53 (Table 4.2), 57 (Fig. 4.1), 98 and 131. The thesis states the stakes itself on p.&nbsp;27: a rubric written from the questions it later grades means “no comparison against the answer key would mean anything”.</li>
+<li>Rubric reach (§5.2.5, B.5): “Rubrics are applied well outside the material they were induced from” is withdrawn. With the correct question texts, judged questions lie 0.336 from their rubric’s induction centroid, no farther than the construction questions themselves (0.344–0.353). The within-cell null of B.5 panel (b) still holds: a difference of about +0.5 points, with a 95% interval spanning zero.</li>
+<li>Routing (§5.4, Table 5.7): routing of the “held-out pool” is in-sample for 1,157 of the 1,637 judged questions. The construction run’s own held-out routing validation, measured on its true hold-out, is unaffected.</li>
+<li>Not affected: the rubric-specificity result of §5.3.3 (Link 2) does not depend on the hold-out, and it holds under all three definitions. What rests on the exposed batch is its bridge sentence “inert at the verdict” (p.&nbsp;84) and the RQ2 row of Table 5.11.</li>
+</ul>
+<p>A descriptive split, not registered: on the 874 key-decidable comparisons whose questions were held out under both pools, the abstention gap keeps its direction (14.3% against 12.2%), but it is not significant alone. The 11:26 split of §5.2.7 is not reproduced there (7:9).</p>
+</section>
+<section id="missing-response-text-no-model-in-the-final-batch-was-affected" class="level2">
+<h2 class="anchored" data-anchor-id="missing-response-text-no-model-in-the-final-batch-was-affected">2. Missing response text: no model in the final batch was affected</h2>
+<p>§5.2.4 reports that during the pilot, the judge sided with the response that had text in 863 of 868 comparisons.</p>
+<p><strong>The fault and its repair.</strong></p>
+<ul>
+<li>The cause was the ingest loader, not “the evaluation-generation pipeline” (p.&nbsp;71). The archives held the text, but the loader never read the field it was stored under, so it stored empty responses for 34 of 47 models.</li>
+<li>The repair of 27 July 2026 restored 28 of them. The other six remain excluded (deepseek, gpt4o(2024-05-13), opus_2shots_00_37_14, sonnet-3.5_0shots_09_34_29, sonnet_0shots_12_01_18 and flash_0shots_00_35_03).</li>
+<li>“Six archives with no stored reasoning text” (§4.3, p.&nbsp;55, and Appendix D.3, p.&nbsp;152) is wrong. Their archives hold the text under the keys <code>response</code> or <code>rationale</code>, which the loader does not read.</li>
+</ul>
+<p><strong>The final batch.</strong></p>
+<ul>
+<li>None of the six is in the settled batch. Five of its eight models were among the 34 and were restored four days before the batch ran.</li>
+<li>The run logs show that no main-arm comparison in any domain was judged on an empty or synthesised response.</li>
+</ul>
+<p><strong>The one model with bare answers.</strong></p>
+<ul>
+<li>arx_0314’s bare answers (“The answer is (X)”) are what its archive contains, not a capture fault.</li>
+<li>The judge met them more often than Table D.1’s 21.4% suggests (a figure this audit could not reproduce): in 387 of arx_0314’s 1,342 comparisons (28.8%), 44.2% in law and 52.0% in history.</li>
+</ul>
+<p><strong>Effect on the results.</strong> One of the four misses behind 196/200 comes from bare answers, not from a near-tie. In law, arx_0314 against gpt-4o is a pair the key separates firmly (45 to 15 discordant questions). Yet gpt-4o won 33 of the 35 comparisons in which arx_0314’s answer was bare.</p>
+<p>Leaving out every comparison with a bare side (descriptive, not registered):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>measure</th>
+<th>as printed</th>
+<th>without bare sides</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>decidable pairs ordered as the key</td>
+<td>196/200</td>
+<td>197/200 (a different set of misses)</td>
+</tr>
+<tr class="even">
+<td>agreement with the key</td>
+<td>86.0%</td>
+<td>88.7%</td>
+</tr>
+<tr class="odd">
+<td>correct answer from the stronger model</td>
+<td>91.1%</td>
+<td>94.4%</td>
+</tr>
+<tr class="even">
+<td>correct answer from the weaker model</td>
+<td>56.5%</td>
+<td>53.6% (95% CI 47.7–59.8%)</td>
+</tr>
+</tbody>
+</table>
+<p>The conclusions of §5.2.1–5.2.3 stand, apart from two corrections:</p>
+<ul>
+<li>The near-tie explanation in §5.2.1 does not hold for the law miss.</li>
+<li>The key separates all four missed pairs significantly (p ≤ 0.0025), so “the key itself is nearly indifferent” does not hold for any of them.</li>
+</ul>
+</section>
+<section id="the-judge-does-not-beat-always-pick-the-stronger-model" class="level2">
+<h2 class="anchored" data-anchor-id="the-judge-does-not-beat-always-pick-the-stronger-model">3. The judge does not beat “always pick the stronger model”</h2>
+<p>§5.2.3 sets the judge’s 86.0% agreement with the key (2,227 of 2,590 committed comparisons) beside 83.5% for a rule that always picks the more accurate model of the pair (2,488 of 2,978 decidable comparisons). The two rates have different denominators.</p>
+<p>On the same comparisons, under every tie convention:</p>
+<ul>
+<li>On the same 2,590 comparisons the rule scores 85.3%. The judge’s 0.7-point lead is not significant (216 against 197 discordant comparisons, exact McNemar p = 0.38; 95% interval −1.1 to +2.5 points with questions as clusters).</li>
+<li>On all 2,978 decidable comparisons the judge scores below the rule: counting a tie as a miss, 74.8% against 83.5%; counting a tie as half a win, 81.3%, with a 95% interval for the difference of −4.0 to −0.5 points.</li>
+</ul>
+<p><strong>When the weaker model is right.</strong> The judge’s 56.5% (216 of 382; exact 95% interval 51.4–61.6%) rules out a pure strength prior, which would score 0%. It is still only 6.5 points above the 50% of a judge with no information about correctness. A descriptive length readout (not registered) puts the whole excess where the correct response is the longer one: 76.1% (140 of 184) against 38.4% (76 of 198) where it is the shorter. The judge never sees model names, so any strength prior can act only through the response text.</p>
+<p><strong>What the five measurements can and cannot show.</strong> The tie signature (Table 5.4) shows that some correctness information enters the verdicts. But none of the five measurements of §5.2.9 can tell checking the stated answers apart from recalling the public benchmark’s key (§6.4.3). Only two of them are partial controls, and the options-blind arm (P5) was never run.</p>
+<p>§5.2.9 and §6.1 already call the account a hypothesis or an inference. The Abstract, §1.4, §5.2.3, Table 5.11 and §6.5 state it as established. These phrases should all be replaced by the sentence below:</p>
+<ul>
+<li>Abstract: “tracks answer correctness and candidate model strength rather than reasoning quality”;</li>
+<li>§1.4: “the verdicts track answer correctness rather than reasoning quality”;</li>
+<li>§5.2.3: “item-level verification is real”;</li>
+<li>§6.5: “Five measurements establish it” and “what decides the verdicts is answer correctness”.</li>
+</ul>
+<blockquote class="blockquote">
+<p>On this roster the judge’s committed verdicts agree with the key about as often as always choosing the more accurate model (86.0% against 85.3% on the same 2,590 comparisons). They carry some item-level information about correctness, but these measurements do not show whether it comes from checking the answers, from recalling the benchmark’s key, or from features of the response text that go with correctness, such as length or worked reasoning. Reasoning quality was not measured.</p>
+</blockquote>
+<p>§1.4’s “Each supporting measurement carries a control sharing every confound with its treatment except the one varied” should read “Two of the five supporting measurements are partial controls (Section 5.2.9)”. The same applies to “the last two are matched controls … sharing every other confound” (§5.2.9, p.&nbsp;76) and “two of them matched controls” (§6.1, p.&nbsp;95, and §6.5, p.&nbsp;103).</p>
+</section>
+<section id="the-two-judging-arms-differ-in-more-than-the-rubric" class="level2">
+<h2 class="anchored" data-anchor-id="the-two-judging-arms-differ-in-more-than-the-rubric">4. The two judging arms differ in more than the rubric</h2>
+<p>§3.3.1 (p.&nbsp;36) says the cell-scoped and generic arms differ “in the rubric the judge was given and in nothing else”, and §6.2 (p.&nbsp;97) that they “differ only in the rubric bundle”. This contradicts §5.2.7 and Table B.1, which describe a bundle of differences, and Table B.1 is itself incomplete.</p>
+<p><strong>What Table B.1 leaves out.</strong></p>
+<ul>
+<li>The cell-scoped arm’s system prompt carried a shared block whose tie rules tell the judge it “MUST still choose the better model” when both answers are correct, and to “Reserve TIE for: identical responses, or responses where criterion 1–4 are all equal”.</li>
+<li>A developer comment was sent with every call: from 27 July 2026, the same block contained a ten-line source-code comment about the judge’s measured preference for the response with reasoning (the 863/868). It sat inside the prompt string and went out with every call. This is in the code committed immediately before and after the batch.</li>
+<li>Two descriptions in B.1 are inexact. On the Azure deployment, the JSON verdict was requested by an instruction appended to the prompt, not “schema-enforced”. The generic arm’s request for “a short explanation” sits in its system prompt, not its user message.</li>
+</ul>
+<p><strong>Run order.</strong> The generic arm always ran after the cell-scoped arm, in a separate pass. Every difference between the arms therefore belongs to the judging condition as a whole, including run order, and not to the rubric.</p>
+<p><strong>What was the same in both arms:</strong> the deployment and client settings; retries and timeouts; the two presentation orders; the 5,161 comparisons.</p>
+</section>
+<section id="parse-failures-and-what-abstains-means" class="level2">
+<h2 class="anchored" data-anchor-id="parse-failures-and-what-abstains-means">5. Parse failures, and what “abstains” means</h2>
+<p><strong>No silent drops.</strong> §3.3.2 (p.&nbsp;39) says unparseable verdicts are dropped without a count. In the settled batch they were kept as INVALID rows and counted: 0 of 5,161 in the cell-scoped arm and 4 in the generic arm (2 of them key-decidable). The contrast in §4.4 between loud structured failures and silent generic ones does not hold either: a malformed structured answer falls back to pattern matching that logs only at information level (18 calls, all recovered), and a structured answer naming no valid winner becomes INVALID with no log line.</p>
+<p>Parse losses cannot explain the differences. Counting the two lost decidable comparisons either way, the generic arm’s tie rate stays at 10.9–11.0%, against 13.0%, and the 11:26 split becomes at worst 12:26 (p = 0.034, not clustered).</p>
+<p><strong>The “abstentions” are order disagreements.</strong></p>
+<ul>
+<li>All 388 cell-scoped ties, and 324 of the 325 generic ones, arise because the two presentation orders disagreed.</li>
+<li>In 305 and 216 of them respectively, the judge picked the second-presented response both times.</li>
+<li>Explicit tie votes go the other way: 0.2% of single calls in the cell-scoped arm against 0.5% in the generic one.</li>
+</ul>
+<p>So “abstains”, “declines to name a winner” and “decisiveness” should read “is less consistent across the two presentation orders”. The verdict-format explanation in §5.2.7 is not supported.</p>
+<p>Rule D5 (§3.6) and §6.4.3 cite §5.2.6 for a case where the two tie conventions disagree about which arm leads. That case comes from the withdrawn twelve-model campaign. On the settled batch both conventions give identical orderings, and the generic arm’s accuracy lead holds under every convention.</p>
+<p><strong>Later replays</strong> swapped only the rubric text under one template <em>[history, not evidence]</em>. They found tie-rate differences between −2.6 and +1.2 points. None of them replayed this batch’s prompt bundle, so the 2.1-point gap has been neither reproduced nor refuted.</p>
+</section>
+<section id="what-pre-registered-covers" class="level2">
+<h2 class="anchored" data-anchor-id="what-pre-registered-covers">6. What “pre-registered” covers</h2>
+<p>The registration commits are independently dated by GitHub’s server-side push log, but run times come from the project’s own databases and logs. No registration is shown to have been publicly visible before its run: the repository was public by 2 August 2026 at the latest, and its visibility in July is unknown. On that record:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>registration</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P3, identification-cost bands</td>
+<td><strong>Pre-registered.</strong> On GitHub on 27 July 2026, 11:02 UTC, four days before the batch they are applied to.</td>
+</tr>
+<tr class="even">
+<td>P2, rubric specificity (Link 2)</td>
+<td><strong>Pre-registered for the directional predictions about the random-cell arm only.</strong> On GitHub about 39 minutes before that arm’s first output. The leaf-arm values were measured before the predictions were written, and the Mann–Whitney test was never registered. Table 5.8’s fourth row replaces registered measure 2, which points the registered way only against a size-matched leaf subsample (0.704 against 0.645), not on the full arm (0.511). So “all four pre-registered discriminators fire” should read “three of the four registered measures, the fourth only when arm size is matched”.</td>
+</tr>
+<tr class="odd">
+<td>P1, the granularity null (Contribution 4, Link 3)</td>
+<td><strong>Planned in advance, not pre-registered.</strong> Its outcomes were written about a minute before the first analysis, but first committed and pushed together with the result, 1 h 45 min later. The reported analysis changed the population (each cell’s constituent queries instead of the reserved queries, which gave only 3, 9 and 5 cells) and the deciding statistic (all cell pairs instead of the registered sibling pairs). No boundary between “falls” and “flat” was set. The three bounds called “all pre-registered” on p.&nbsp;87 were written after the result. The null itself survives under the registered statistic (sibling ρ 0.958 against 0.945).</td>
+</tr>
+<tr class="even">
+<td>P4, rubric vs generic baseline (RQ2)</td>
+<td><strong>Design registered; the reported batch is not.</strong> The design and void conditions were registered for a twelve-model batch that was later withdrawn. The decision threshold was withdrawn on 31 July. The registered secondary outcome was promoted to primary while the batch was running. The abstention difference had no registered prediction. The settled eight-model batch is an unregistered replication.</td>
+</tr>
+<tr class="odd">
+<td>P5, options-blind arm</td>
+<td><strong>Registered; never run.</strong></td>
+</tr>
+<tr class="even">
+<td>The domain screen and leaf-substructure null (App. C.4, “registered direction”)</td>
+<td><strong>No registration found.</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Further corrections:</p>
+<ul>
+<li>Appendix A.3’s “every amendment predating the runs it governs” (p.&nbsp;121) contradicts A.6, whose fifth addendum was written after seven runs had results.</li>
+<li>§5.3.6 misdescribes the domain screen. It was first computed on 27 July with eight models, then 37, then 11, after a pilot mathematics arena.</li>
+<li>The clipping of the disattenuated column, cited as the reason P1’s observed-primary rule mattered, was an artefact of the withdrawn constant c = 7.66, as P1’s own addendum of 30 July records. The rule still mattered: it kept the analysis from a threefold error.</li>
+</ul>
+</section>
+<section id="length" class="level2">
+<h2 class="anchored" data-anchor-id="length">7. Length</h2>
+<p>§5.2.9 (p.&nbsp;77) says the tie signature “rules out length preference as the primary mechanism”. The premise holds: the median length gap is 296 characters on key-decidable comparisons and 290 on undecidable ones. But the conclusion does not follow. The signature shows that correctness information enters the verdicts, not how many verdicts length or worked reasoning decides.</p>
+<p>Readouts of the stored lengths point the other way. They are descriptive, not registered, and both hold within fixed model pairs:</p>
+<ul>
+<li>The rise in the tie rate is absent in the third of comparisons with the largest length gap (10.6% against 10.8%).</li>
+<li>When the weaker model is right, agreement is 76.1% if its answer is the longer one and 38.4% if it is the shorter.</li>
+</ul>
+<p>A later registered test on the same judge model <em>[history, not evidence]</em> separates reasoning from length. Cutting the correct answer’s reasoning while keeping its stated answer dropped the correct-verdict rate from 0.766 to 0.259 (183 against 1 discordant pairs, ties counted as wrong). Padding the wrong answer with filler left the rate unchanged (0.769). So the judge relied heavily on the reasoning text, but not on length as such.</p>
+<p>§6.4.3 (p.&nbsp;100) files the 863/868 under “a length-adjacent preference”. That figure comes from the withdrawn pilot, where each empty response was replaced by a one-line placeholder that stated the model’s selected option, and the judge was shown the options. The text side was correct on only 593 of 677 decidable comparisons, so the judge sided with a correct placeholder at most 5 times in 84. That is a preference for worked reasoning over an answer the judge could have checked. It bears on item 3, not on verbosity.</p>
+<p>Replacement for the §5.2.9 sentence:</p>
+<blockquote class="blockquote">
+<p>The tie signature shows that correctness information enters the verdicts; it does not bound the share of verdicts decided by response length or by the presence of worked reasoning, which are confounded with capability on this roster (model median response lengths 220 to 1,494 characters).</p>
+</blockquote>
+<p>Cross-references: the length limitation is cross-referenced as §6.4.4 on pp.&nbsp;36, 54 and 77; it is in §6.4.3.</p>
+</section>
+<section id="other-corrections" class="level2">
+<h2 class="anchored" data-anchor-id="other-corrections">8. Other corrections</h2>
+<ul>
+<li><strong>Rankings of the two arms</strong> (Abstract; §1.1, p.&nbsp;2; §1.4; Chapter 5, p.&nbsp;63; §5.2.7; Table 5.11; §6.2, p.&nbsp;97; §6.5). “The same ranking in seven of eight domains, one adjacent transposition in the eighth” is wrong. The run’s exported leaderboards agree in six domains. Physics differs by two adjacent swaps (the top two models, and Qwen1.5-72B against Llama-3.1-70B), and computer science by one. The physics swaps cancel against the key, so agreement with the key is unchanged in seven of eight domains: that is the supportable statement. “Not which model it ranks higher” should read “not the ranking’s agreement with the key”.</li>
+<li><strong>Seed spread</strong> (Abstract, §5.2.6). “Within the measured seed-to-seed spread” rests on one pair of history runs on the withdrawn twelve-model roster (Δρ 0.021 and 0.000), which §5.2.6 misconverts as 0.0714 at eight models.</li>
+<li><strong>Completed domains</strong> (§6.5, p.&nbsp;105). “With seven complete” is a leftover: all eight domains completed.</li>
+<li><strong>Absolute figures</strong> (§6.5, p.&nbsp;105). “Only paired contrasts within a run are reported as such” is contradicted by Table 5.3, which reports absolute rank correlations.</li>
+<li><strong>RQ2</strong> (§6.5, p.&nbsp;104). The restatement of RQ2 brings back “grouping”; RQ2 varies the rubric, not the partition (§1.3).</li>
+<li><strong>The separation threshold</strong> (§6.5, §5.3.1). It is “positioned between two measured nulls”, but at the time the second null was void as to values. Re-derived later on the same frozen tree, the anisotropy-preserving null lies above the threshold at every anchor, so the threshold is permissive.</li>
+<li><strong>The acceptance gate</strong> (§5.3.1, p.&nbsp;80; Table 5.11, p.&nbsp;93; Appendix E, p.&nbsp;166). “Stability-neutral and J-neutral, both measured, both negative” and “both tested and both refuted” rest on five seeds per arm. A sign test at n = 5 cannot reach p &lt; 0.05, so the supportable reading is “tested at five seeds and not supported”, or “no detectable effect”.</li>
+<li><strong>Matched controls</strong> (§1.4, §5.2.9, §6.1, §6.5). “Two of them matched controls” should read “partial controls”. The off-subject split is observational, and the prompt contrast varies a bundle.</li>
+<li><strong>Ties</strong> (§5.2.2, p.&nbsp;70). “Declares equivalence far more often” misdescribes the tie signature: 871 of the 912 ties come from the two presentation orders disagreeing. The other 41 are semantic overrides (39) and ties the judge emitted itself (2).</li>
+<li><strong>The history domain’s run</strong> (§5.1, p.&nbsp;66). “One run per domain” is inexact. Its log holds two complete runs, and the stored results are from the second.</li>
+<li><strong>Split-half range</strong> (§6.5, p.&nbsp;104). The range “0.922 to 1.000” could not be reproduced. A reconstruction gives a median of 0.976 and a 5th percentile of 0.922 over random halves.</li>
+</ul>
+</section>
+<section id="what-still-holds" class="level2">
+<h2 class="anchored" data-anchor-id="what-still-holds">What still holds</h2>
+<ul>
+<li>Across the eight domains, the judged rankings order 196 of the 200 key-decidable model pairs as the key does (197 without bare answers). This is one shared ordering recovered eight times, on questions most of which were not held out (item 1).</li>
+<li>The judge’s 56.5% when the weaker model is right rules out a pure strength prior.</li>
+<li>The generic arm’s accuracy lead over the cell-scoped arm holds under every tie convention.</li>
+<li>The rubric-specificity result (Link 2) holds under all three definitions.</li>
+<li>The granularity null holds under the registered statistic.</li>
+<li>The identification-cost bands (P3) and P2’s random-arm predictions carry third-party dates before their data.</li>
+<li>The thesis’s own corrections stand: no Bradley–Terry intervals, the reliability constant (7.66 → 2.52), the ECE value, and one seed.</li>
+</ul>
+</section>
+<section id="how-this-was-checked" class="level2">
+<h2 class="anchored" data-anchor-id="how-this-was-checked">How this was checked</h2>
+<p>An audit run on 17 November 2026 (six researchers, five checkers, two classifiers and one claim-table checker, all of them AI agents working from the thesis’s stored data, code and logs, with no call to the judge or to any evaluated model). The claim-by-claim table for the Abstract, §1.4, Table 5.11 and §6.5 (223 rows) and the per-item evidence (file and line, commands and outputs) are kept with the run.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/0ctave\.github\.io");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Octave Boëlle · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

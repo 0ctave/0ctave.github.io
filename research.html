@@ -45,9 +45,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-66cdc12b34ad9e69a1b4aa9760b40221.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-26537fe80cc927a3a9d6a1e137cdbe5f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b59af128e22c13be68ba11757ffdeca6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-26537fe80cc927a3a9d6a1e137cdbe5f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-234313e9974478145da01ed2dd71617d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-967c076c4600fad8e56438ac098e45c7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-234313e9974478145da01ed2dd71617d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -348,27 +348,45 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="taxoarena-per-domain-llm-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="taxoarena-per-domain-llm-evaluation">TaxoArena: per-domain LLM evaluation</h2>
-<p><span class="page-meta">M.Sc. thesis, Technische Universität Berlin, August 2026 (Prof.&nbsp;Odej Kao’s group). Grade 1.3. Then follow-up work on the same project.</span></p>
+<p><span class="page-meta">M.Sc. thesis, Technische Universität Berlin, August 2026 (Prof.&nbsp;Odej Kao’s group). Grade 1.3. Then independent follow-up work on the same project.</span></p>
 <div class="lede">
 <p><strong>Question.</strong> When does scoring language models per domain change which model you should use, or which comparison you can trust, compared with one pooled leaderboard?</p>
 </div>
 <!-- Thesis figures are quoted from the thesis abstract (files/thesis.pdf, 2 Aug 2026).
      Follow-up figures are quoted from the README summary of github.com/0ctave/taxoarena (2026-11-10 snapshot);
-     they are NOT in the thesis PDF. Keep both in sync with their sources. -->
+     they are NOT in the thesis PDF. Keep both in sync with their sources.
+     2026-11-17, from Octave's thesis-agent audit (not in the PDF): 85.3% like-for-like baseline, the r8 "history"
+     ruling, the replay result, the Appendix D erratum, and the content-closed reference-answer result (16.0 pp).
+     Errata figures: thesis-errata.qmd (Octave's thesis-agent audit, 17 Nov 2026). -->
 <section id="the-thesis-a-measurement-of-an-llm-judge" class="level3 section-label">
 <h3 class="section-label anchored" data-anchor-id="the-thesis-a-measurement-of-an-llm-judge">The thesis: a measurement of an LLM judge</h3>
-<p>The thesis ran an LLM-as-a-judge arena inside domain cells of MMLU-Pro, where the answer key is known, so the judge itself could be measured.</p>
+<p>The thesis built a pairwise LLM-as-a-judge arena (Mistral-Large-3 as judge, every comparison run in both orders, Bradley–Terry rankings, over 20,000 judge calls) inside topic cells of MMLU-Pro. The answer key was never shown to the judge and was used afterwards to measure it.</p>
 <ul>
-<li>The judge’s verdicts tracked answer correctness and the strength of the model, not the quality of the reasoning: agreement with the key was 91.1% when the correct model was also the stronger one of the pair, and 56.5% when it was the weaker.</li>
-<li>Across eight domains and eight models, it recovered the key’s ordering on 196 of the 200 model pairs the key can separate.</li>
-<li>Rubrics written for each domain, compared with a generic prompt on the same comparisons, changed how often the judge abstained (13.0% vs 10.9%), not which model it ranked higher.</li>
-<li>A pre-registered negative result: finer domain cells did not carry different model rankings.</li>
+<li>Where the judge picked a winner (2,590 comparisons), it agreed with the key 86.0% of the time, no better than always picking the higher-accuracy model of the pair (85.3% on the same comparisons). When the correct answer came from the weaker model, it sided with it only 56.5% of the time, against 91.1% when it came from the stronger one.</li>
+<li>Its rankings matched the key on 196 of 200 decidable domain-level pairs: one ordering, recovered in eight domains.</li>
+<li>Rubrics written for each topic, against the verbatim MT-Bench generic judge prompt on the same 5,161 comparisons: the same agreement with the key in seven of eight domains (identical rankings in six). The topic arm was less consistent across the two presentation orders (13.0% vs 10.9%), and where the two arms disagreed the generic judge was right more often (26 vs 11). The arms differ as whole prompt bundles, so none of this is attributed to the rubric text alone.</li>
+<li>A negative result planned in advance: in the answer key itself, finer topic cells did not rank models differently.</li>
+<li>Limits stated in the thesis: one judge and one seed, the mechanism is inferred rather than isolated, and no Bradley–Terry intervals are reported.</li>
 </ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Errata (November 2026)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A later audit of the thesis’s own data found errors that the PDF does not mention. The most important: the arena did not judge held-out questions (70.4% of the judged questions were construction questions, and 42.7% were in the material their judging rubric was written from), and the claim that the verdicts track “answer correctness rather than reasoning quality” is overstated. The thesis’s final judged batch is kept as history, not as evidence. <strong><a href="./thesis-errata.html">Read the errata</a></strong>: what was wrong, how it was found, and what still holds.</p>
+</div>
+</div>
 </section>
 <section id="follow-up-results" class="level3 section-label">
 <h3 class="section-label anchored" data-anchor-id="follow-up-results">Follow-up results</h3>
-<p>After the thesis, the same engine was extended to more benchmarks and larger model rosters.</p>
+<p>After the thesis, I kept working on the same engine on my own, with more benchmarks and larger model rosters.</p>
 <ul>
+<li>On a content-closed split (37 models, two domains), removing the reference answer cost the judge 16.0 points of agreement with the answer key (95% CI [11.0, 21.0]).</li>
 <li>Routing each question to the best model for its domain beat the best single model by +2.67 points (95% CI [+1.46, +3.89], 5,907 items). Most of that gain comes from BBH: without BBH the interval includes zero, and on MMLU-Pro alone one model is best in every category, so there is nothing to route.</li>
 <li>On BBH, the gain held on a second roster of 342 Open LLM Leaderboard models, on a sealed side read once (+5.25 points, 95% CI [+2.95, +7.55]); a placebo that permutes the subtask labels produced no gain.</li>
 <li>On MATH, the choice of answer scorer alone reordered 18 models, with rank shifts of up to 15.</li>
@@ -383,7 +401,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="section-label anchored" data-anchor-id="links">Links</h3>
 <ul>
 <li>Code and full record: <a href="https://github.com/0ctave/taxoarena">github.com/0ctave/taxoarena</a></li>
-<li><a href="files/thesis.pdf">Thesis (PDF, 206 pages)</a>: <em>Query-Adaptive Multidimensional Ranking for Agents in Dynamic Domains</em></li>
+<li><a href="files/thesis.pdf">Thesis (PDF, 206 pages)</a>, with its <a href="./thesis-errata.html">errata</a>: <em>Query-Adaptive Multidimensional Ranking for Agents in Dynamic Domains</em></li>
 </ul>
 
 
