@@ -32,8 +32,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <link href="./favicon.svg" rel="icon" type="image/svg+xml">
-<script src="site_libs/quarto-listing/list.min.js"></script>
-<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -64,64 +62,12 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script>
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-latest .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-date','listing-title',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: [],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-latest'] = new List('listing-latest', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-  </script>
 <style>html{ scroll-behavior: smooth; }</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
-
-<link rel="alternate" type="application/rss+xml" title="Octave Boëlle" href="index.xml" data-external="1"><meta property="og:title" content="Octave Boëlle">
+<meta property="og:title" content="Octave Boëlle">
 <meta property="og:description" content="AI evaluation and measurement">
 <meta property="og:site_name" content="Octave Boëlle">
 <meta name="twitter:title" content="Octave Boëlle">
@@ -330,10 +276,6 @@ window.Quarto = {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./writing/index.html"> 
-<span class="menu-text">Writing</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./research.html"> 
 <span class="menu-text">Research</span></a>
   </li>  
@@ -346,6 +288,11 @@ window.Quarto = {
   </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.linkedin.com/in/octave-boelle"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="./#email"> <i class="bi bi-envelope" role="img" aria-label="Email">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -367,7 +314,6 @@ window.Quarto = {
    
   <ul>
   <li><a href="#selected-work" id="toc-selected-work" class="nav-link active" data-scroll-target="#selected-work">Selected work</a></li>
-  <li><a href="#latest-writing" id="toc-latest-writing" class="nav-link" data-scroll-target="#latest-writing">Latest writing</a></li>
   </ul>
 </nav>
     </div>
@@ -399,18 +345,30 @@ window.Quarto = {
     <i class="bi bi-linkedin"></i>
      <span class="about-link-text">LinkedIn</span>
   </a>
+  <a href="/#email" class="about-link" rel="" target="">
+    <i class="bi bi-envelope"></i>
+     <span class="about-link-text">Email</span>
+  </a>
+  <a href="/files/Octave_Boelle_CV.pdf" class="about-link" rel="" target="_blank">
+    <i class="bi bi-file-earmark-text"></i>
+     <span class="about-link-text">CV (PDF)</span>
+  </a>
 </div>
   </div>
   <div class="about-contents"><div id="hero">
 <p>I taught myself to program in Java, writing Minecraft mods and then a whole server network, long before engineering school gave me the theory.</p>
-<p>My master’s thesis at TU Berlin was about LLM evaluation, and it ended up being a measurement of an LLM judge: on MMLU-Pro, the judge did no better than always picking the stronger model, and it often missed the right answer when the weaker model had it. I kept working on the project on my own after it, up to 49 models on five benchmarks, and it taught me how fragile a score can be: in one test, changing nothing but the answer scorer reordered the models.</p>
+<p>My master’s thesis at TU Berlin was about LLM evaluation, and it ended up being a measurement of an LLM judge: on MMLU-Pro, the judge did no better than always picking the stronger model, and it often missed the right answer when the weaker model had it. I kept working on the project on my own after it, up to 49 models on five benchmarks, and it taught me how fragile a score can be: in one test, changing nothing but the answer scorer reordered the models, mostly because one scorer could not read some answer formats.</p>
 <p>Alongside that, I’ve been freelancing since 2021, in development and Linux infrastructure.</p>
+<!-- Availability line added 2026-12-07 at Octave's request (data/preferences.yaml: available_from immediately;
+     Paris, hybrid or remote). Update it when this changes. -->
+<p>I’m looking for a full-time role in AI evaluation, research engineering or infrastructure, in Paris or remote, and I can start now.</p>
 </div></div>
 </div>
 
 <section id="selected-work" class="level2">
 <h2 data-anchor-id="selected-work">Selected work</h2>
-<!-- Every line below is taken from research.qmd; keep the two in sync. -->
+<!-- The TaxoArena item is taken from research.qmd; keep the two in sync. The Ward and Arc items come from the
+     candidacy profile (data/profile.yaml: ward, arc-contrib), added 2026-12-07 at Octave's request. -->
 <div class="work-item">
 <p><span class="work-meta">M.Sc. thesis and follow-up · Technische Universität Berlin · 2026</span></p>
 <section id="taxoarena-per-domain-llm-evaluation" class="level3">
@@ -427,16 +385,36 @@ window.Quarto = {
 <p><span class="work-links"><a href="./research.html">Summary and results</a> · <a href="https://github.com/0ctave/taxoarena">Code and full record</a></span></p>
 </section>
 </div>
+<div class="work-item">
+<p><span class="work-meta">Open-source project · 2026</span></p>
+<section id="ward-face-unlock-for-linux" class="level3">
+<h3 data-anchor-id="ward-face-unlock-for-linux"><a href="https://github.com/0ctave/ward">Ward: face unlock for Linux</a></h3>
+<p>Face unlock for login, sudo and system prompts, built for privacy: the face data stays on the machine. It uses IR and RGB cameras, an anti-spoofing CNN that runs on the device, and a password fallback that always works. A GTK 4 app and a CLI, built with Claude Code. Each version tag is published by GitHub Actions to Fedora COPR and the Ubuntu PPA, and it is tested on five distributions.</p>
+<div class="work-tags">
+<ul>
+<li>Python</li>
+<li>OpenCV</li>
+<li>ONNX Runtime</li>
+<li>Linux packaging</li>
+</ul>
+</div>
+<p><span class="work-links"><a href="https://github.com/0ctave/ward">Code</a></span></p>
 </section>
-<section id="latest-writing" class="level2">
-<h2 data-anchor-id="latest-writing">Latest writing</h2>
-<div id="listing-latest" class="quarto-listing quarto-listing-container-default">
-<div class="list quarto-listing-default">
-
 </div>
-<div class="listing-no-matching d-none">Nothing published yet.</div>
+<div class="work-item">
+<p><span class="work-meta">Open-source contribution · 2025</span></p>
+<section id="eclipse-lmos-arc" class="level3">
+<h3 data-anchor-id="eclipse-lmos-arc"><a href="https://github.com/eclipse-lmos/arc/pull/337">Eclipse LMOS Arc</a></h3>
+<p>Upgraded this Eclipse Foundation agent framework from LangChain4j 0.36 to 1.8, adapting the code across 15 files; merged upstream. I also proposed an architecture for multi-agent systems in its DSL.</p>
+<p><span class="work-links"><a href="https://github.com/eclipse-lmos/arc/pull/337">Pull request</a> · <a href="https://github.com/eclipse-lmos/arc/discussions/344">Proposal</a></span></p>
+</section>
 </div>
+<!-- Hidden until the first piece is published (see the front matter).
+## Latest writing
 
+::: {#latest}
+:::
+-->
 
 
 
@@ -998,6 +976,16 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var r = function (s) { return s.split("").reverse().join(""); };
+  var addr = r("elleob.evatco") + "\u0040" + r("moc.liamg");
+  document.querySelectorAll('a[href$="#email"]').forEach(function (a) {
+    a.setAttribute("href", "mailto:" + addr);
+    a.removeAttribute("target");
+  });
+});
+</script>
 
 
 

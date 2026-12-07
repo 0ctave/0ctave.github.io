@@ -329,10 +329,6 @@ window.Quarto = {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="../writing/index.html" aria-current="page"> 
-<span class="menu-text">Writing</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../research.html"> 
 <span class="menu-text">Research</span></a>
   </li>  
@@ -345,6 +341,11 @@ window.Quarto = {
   </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.linkedin.com/in/octave-boelle"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../#email"> <i class="bi bi-envelope" role="img" aria-label="Email">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -958,6 +959,16 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var r = function (s) { return s.split("").reverse().join(""); };
+  var addr = r("elleob.evatco") + "\u0040" + r("moc.liamg");
+  document.querySelectorAll('a[href$="#email"]').forEach(function (a) {
+    a.setAttribute("href", "mailto:" + addr);
+    a.removeAttribute("target");
+  });
+});
+</script>
 
 
 

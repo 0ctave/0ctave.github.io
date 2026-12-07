@@ -277,10 +277,6 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./writing/index.html"> 
-<span class="menu-text">Writing</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link active" href="./research.html" aria-current="page"> 
 <span class="menu-text">Research</span></a>
   </li>  
@@ -293,6 +289,11 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.linkedin.com/in/octave-boelle"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="./#email"> <i class="bi bi-envelope" role="img" aria-label="Email">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -357,7 +358,9 @@ ul.task-list li input[type="checkbox"] {
      they are NOT in the thesis PDF. Keep both in sync with their sources.
      2026-11-17, from Octave's thesis-agent audit (not in the PDF): 85.3% like-for-like baseline, the r8 "history"
      ruling, the replay result, the Appendix D erratum, and the content-closed reference-answer result (16.0 pp).
-     Errata figures: thesis-errata.qmd (Octave's thesis-agent audit, 17 Nov 2026). -->
+     Errata figures: thesis-errata.qmd (Octave's thesis-agent audit, 17 Nov 2026).
+     2026-12-07: the 90% format share on MATH is HX5 of docs/agents/results/HARNESS-EXTRACTOR.json (0.9013 of 5,088
+     disagreement rows between the stored scorer X0 and MATH-FIX; FORMAT-DOMINATED). -->
 <section id="the-thesis-a-measurement-of-an-llm-judge" class="level3 section-label">
 <h3 class="section-label anchored" data-anchor-id="the-thesis-a-measurement-of-an-llm-judge">The thesis: a measurement of an LLM judge</h3>
 <p>The thesis built a pairwise LLM-as-a-judge arena (Mistral-Large-3 as judge, every comparison run in both orders, Bradley–Terry rankings, over 20,000 judge calls) inside topic cells of MMLU-Pro. The answer key was never shown to the judge and was used afterwards to measure it.</p>
@@ -389,7 +392,7 @@ ul.task-list li input[type="checkbox"] {
 <li>On a content-closed split (37 models, two domains), removing the reference answer cost the judge 16.0 points of agreement with the answer key (95% CI [11.0, 21.0]).</li>
 <li>Routing each question to the best model for its domain beat the best single model by +2.67 points (95% CI [+1.46, +3.89], 5,907 items). Most of that gain comes from BBH: without BBH the interval includes zero, and on MMLU-Pro alone one model is best in every category, so there is nothing to route.</li>
 <li>On BBH, the gain held on a second roster of 342 Open LLM Leaderboard models, on a sealed side read once (+5.25 points, 95% CI [+2.95, +7.55]); a placebo that permutes the subtask labels produced no gain.</li>
-<li>On MATH, the choice of answer scorer alone reordered 18 models, with rank shifts of up to 15.</li>
+<li>On MATH, the choice of answer scorer alone reordered 18 models, with rank shifts of up to 15. Most of the disagreements between scorers (90%) were about answer formats that the scorer stored with the answers could not read.</li>
 <li>Negative and open results are reported in the record, among them that the embedding taxonomy was not shown better than a simple per-source k-means baseline.</li>
 </ul>
 </section>
@@ -971,6 +974,16 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var r = function (s) { return s.split("").reverse().join(""); };
+  var addr = r("elleob.evatco") + "\u0040" + r("moc.liamg");
+  document.querySelectorAll('a[href$="#email"]').forEach(function (a) {
+    a.setAttribute("href", "mailto:" + addr);
+    a.removeAttribute("target");
+  });
+});
+</script>
 
 
 
