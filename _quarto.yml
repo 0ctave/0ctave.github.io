@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: _site
+  # Files linked only from front matter (the CV in the Home page links) are not copied unless listed here.
+  resources:
+    - files/Octave_Boelle_CV.pdf
 
 # Design "Paper & Ink" (styles/*.scss), written for this site.
 # Built only on Quarto built-ins: the cosmo Bootswatch theme, the "trestles" about-page template and listings
@@ -21,8 +24,10 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: writing/index.qmd
-        text: Writing
+      # Writing is hidden until the first piece is published (2026-12-07): the page showed "Nothing published yet".
+      # To restore it, uncomment the two lines below.
+      # - href: writing/index.qmd
+      #   text: Writing
       - href: research.qmd
         text: Research
     right:
@@ -32,6 +37,10 @@ website:
       - icon: linkedin
         href: https://www.linkedin.com/in/octave-boelle
         aria-label: LinkedIn
+      # The address is assembled in the browser (script in include-after-body below), so it is not in the HTML.
+      - icon: envelope
+        href: "#email"
+        aria-label: Email
   search: false
   page-footer:
     center: "© 2026 Octave Boëlle · Built with [Quarto](https://quarto.org)"
@@ -59,6 +68,20 @@ format:
     smooth-scroll: true
     link-external-newwindow: true
     link-external-icon: false
+    # Light protection against address scrapers (2026-12-07): every link to "#email" becomes a mailto link in the
+    # browser. The address is stored reversed, so it appears nowhere in the HTML or the script as written.
+    include-after-body:
+      text: |
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          var r = function (s) { return s.split("").reverse().join(""); };
+          var addr = r("elleob.evatco") + "\u0040" + r("moc.liamg");
+          document.querySelectorAll('a[href$="#email"]').forEach(function (a) {
+            a.setAttribute("href", "mailto:" + addr);
+            a.removeAttribute("target");
+          });
+        });
+        </script>
     include-in-header:
       text: |
         <link rel="preconnect" href="https://fonts.googleapis.com">

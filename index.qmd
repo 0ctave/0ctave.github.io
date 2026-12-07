@@ -25,17 +25,28 @@ about:
       href: https://www.linkedin.com/in/octave-boelle
       rel: me
       target: _blank
-listing:
-  id: latest
-  contents: "writing/*/index.qmd"
-  sort-ui: false
-  filter-ui: false
-  sort: "date desc"
-  type: default
-  fields: [date, title]
-  categories: false
-  max-items: 3
-  feed: true
+    # "#email" becomes a mailto link in the browser (script in _quarto.yml), so the address is not in the HTML.
+    - text: Email
+      icon: envelope
+      href: "#email"
+    # The CV without the phone number: candidacy jobs/SITE-CV-2026-12-07 (copy of the research-engineer-en preset).
+    - text: CV (PDF)
+      icon: file-earmark-text
+      href: files/Octave_Boelle_CV.pdf
+      target: _blank
+# "Latest writing" is hidden until the first piece is published (2026-12-07). To restore it, uncomment this
+# listing block and the "Latest writing" section at the end of the page.
+# listing:
+#   id: latest
+#   contents: "writing/*/index.qmd"
+#   sort-ui: false
+#   filter-ui: false
+#   sort: "date desc"
+#   type: default
+#   fields: [date, title]
+#   categories: false
+#   max-items: 3
+#   feed: true
 ---
 
 <!-- Bio adapted from the English LinkedIn "About" text Octave approved on 2026-11-14 (data/linkedin.md).
@@ -49,15 +60,22 @@ school gave me the theory.
 My master's thesis at TU Berlin was about LLM evaluation, and it ended up being a measurement of an LLM judge: on
 MMLU-Pro, the judge did no better than always picking the stronger model, and it often missed the right answer when
 the weaker model had it. I kept working on the project on my own after it, up to 49 models on five benchmarks, and it taught me how fragile a score can be: in
-one test, changing nothing but the answer scorer reordered the models.
+one test, changing nothing but the answer scorer reordered the models, mostly because one scorer could not read
+some answer formats.
 
 Alongside that, I've been freelancing since 2021, in development and Linux infrastructure.
+
+<!-- Availability line added 2026-12-07 at Octave's request (data/preferences.yaml: available_from immediately;
+     Paris, hybrid or remote). Update it when this changes. -->
+I'm looking for a full-time role in AI evaluation, research engineering or infrastructure, in Paris or remote, and I
+can start now.
 
 :::
 
 ## Selected work
 
-<!-- Every line below is taken from research.qmd; keep the two in sync. -->
+<!-- The TaxoArena item is taken from research.qmd; keep the two in sync. The Ward and Arc items come from the
+     candidacy profile (data/profile.yaml: ward, arc-contrib), added 2026-12-07 at Octave's request. -->
 
 ::: {.work-item}
 
@@ -79,7 +97,44 @@ compared with one pooled leaderboard?
 
 :::
 
+::: {.work-item}
+
+[Open-source project · 2026]{.work-meta}
+
+### [Ward: face unlock for Linux](https://github.com/0ctave/ward)
+
+Face unlock for login, sudo and system prompts, built for privacy: the face data stays on the machine. It uses IR and
+RGB cameras, an anti-spoofing CNN that runs on the device, and a password fallback that always works. A GTK 4 app and
+a CLI, built with Claude Code. Each version tag is published by GitHub Actions to Fedora COPR and the Ubuntu PPA, and
+it is tested on five distributions.
+
+::: {.work-tags}
+- Python
+- OpenCV
+- ONNX Runtime
+- Linux packaging
+:::
+
+[[Code](https://github.com/0ctave/ward)]{.work-links}
+
+:::
+
+::: {.work-item}
+
+[Open-source contribution · 2025]{.work-meta}
+
+### [Eclipse LMOS Arc](https://github.com/eclipse-lmos/arc/pull/337)
+
+Upgraded this Eclipse Foundation agent framework from LangChain4j 0.36 to 1.8, adapting the code across 15 files;
+merged upstream. I also proposed an architecture for multi-agent systems in its DSL.
+
+[[Pull request](https://github.com/eclipse-lmos/arc/pull/337) · [Proposal](https://github.com/eclipse-lmos/arc/discussions/344)]{.work-links}
+
+:::
+
+<!-- Hidden until the first piece is published (see the front matter).
 ## Latest writing
 
 ::: {#latest}
 :::
+-->

@@ -6,32 +6,59 @@ categories: [AI governance, evaluation, policy]
 draft: true             # remove this line to publish
 ---
 
-<!-- Skeleton only. A 1-2 page policy note, in your own words.
-     Quote the Code and the frameworks exactly, with section numbers; give credit to what they already require. -->
+<!-- Skeleton only: headings and reminders, no text. Write it in your own words (the CeSIA form screens for
+     AI-written text). 800-1,200 words. Updated 2026-12-07 from the plan in the candidacy folder
+     (articles/plan-articles.md, article 0): section numbers, evidence and labels are there.
+     Labels on every number: THESIS (PDF read with the errata), FOLLOW-UP, NEW (the agent's analyses, Dec 2026),
+     ILLUSTRATIVE. Never "pre-registered", never "held-out", never "the Code ignores uncertainty".
+     Mark the numbers still to come from the thesis agent as [0], [A], [B], [C], [D]. -->
+
+## A concrete case
+
+<!-- ~150 words. A score near a tier does not say which side the model is on.
+     Analysis [C] if ready (how many questions before the decision stops depending on luck); otherwise the
+     illustrative example (48% on 200 questions, about +/-7 points), labelled as illustrative. -->
 
 ## The claim
 
-<!-- One or two sentences. -->
+<!-- ~80 words. Tiers compare ABSOLUTE scores. The Code asks for a safety margin that covers measurement error
+     (Measure 4.1, p. 16; Appendix 2.2, p. 38), but nobody has to say how large that error is, or which rule applies
+     near a tier. What stays stable on a leaderboard (the order) is not what a tier uses (the level). -->
 
-## What I saw in my own work
+## Four sources of error, and what my own work shows
 
-<!-- One number from the thesis (the scorer alone reordered 18 models by up to 15 places) and, if useful,
-     one result from the small study. -->
+<!-- ~330 words, one short paragraph each, each with its label:
+     1. Number of questions: analysis [C] (NEW).
+     2. Run-to-run randomness: a decision threshold fixed in advance turned out smaller than the move from changing
+        only the random seed, and was withdrawn (THESIS, sections 4.6 and 5.2.6; exact numbers corrected by errata
+        section 8: wait for the agent, Task 1 item 6).
+     3. How the test is run: the judge changed its verdict when the two answers were swapped (errata section 5;
+        analysis [D]).
+     4. Grading: the judge's 86.0% matched the "always pick the stronger model" rule (85.3%) (THESIS + errata
+        section 3; check analysis [0] first: clean questions only). Two careful scorers kept the ranks but halved two
+        models' scores (FOLLOW-UP, HARNESS-EXTRACTOR: confirm the figures, Task 1 item 8); [A] and [B]. -->
 
-## What the Code and the frameworks already ask
+## What the Code already asks
 
-<!-- Appendix 3.1 and the internal-validity definition; Measure 7.3; how two or three frameworks treat uncertainty.
-     Verify every quote against the source before publishing. -->
+<!-- ~180 words, quoted fairly, with pages: Measure 4.1 (p. 16, safety margin and uncertainty), Appendix 2.2
+     (p. 38, "measurement errors"), glossary "internal validity" (p. 30: sample size, significance and power,
+     re-runs), Measure 7.3 (p. 20, "how the model evaluations were scored", elicitation), Measure 10.2 (p. 28,
+     public summaries "if and insofar as necessary", high-level). Verify every quote against the PDF. -->
 
 ## What is missing
 
-<!-- No required reporting of intervals, runs or scoring choices; no stated decision rule at the threshold. -->
-
-## What could be measured from public documents
-
-<!-- A simple indicator: share of threshold-relevant results reported with n, an interval, grader/scorer details,
-     elicitation settings, repeated runs. -->
+<!-- ~140 words. The margin is never quantified; no decision rule near a tier (point estimate or interval bound);
+     the rigour examples are "e.g.", not a reporting format; the public sees only high-level summaries, so nobody
+     outside can check that a margin covers the error. -->
 
 ## What I would ask for
 
+<!-- ~240 words. For each result close to a tier: number of items, interval, number of runs, scorer and the score
+     under a second scorer, elicitation settings, the decision rule used. Who: the AI Office (a reporting template
+     or guidelines), developers (publish it), outside observers (count it). Do not name CeSIA. -->
+
 ## Limits of this note
+
+<!-- ~80 words. You do not know yet how often results fall near a tier.
+     Optional, your decision: one or two sentences on "a check is worth something only if it could have failed",
+     from your own thesis, linking the errata page. -->
