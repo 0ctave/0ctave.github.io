@@ -29,7 +29,6 @@ about:
     - text: Email
       icon: envelope
       href: "#email"
-    # The CV without the phone number: candidacy jobs/SITE-CV-2026-12-07 (copy of the research-engineer-en preset).
     - text: CV (PDF)
       icon: file-earmark-text
       href: files/Octave_Boelle_CV.pdf
@@ -49,9 +48,6 @@ about:
 #   feed: true
 ---
 
-<!-- Bio adapted from the English LinkedIn "About" text Octave approved on 2026-11-14 (data/linkedin.md).
-     Rewrite it freely in your own words. -->
-
 ::: {#hero}
 
 I taught myself to program in Java, writing Minecraft mods and then a whole server network, long before engineering
@@ -65,17 +61,12 @@ some answer formats.
 
 Alongside that, I've been freelancing since 2021, in development and Linux infrastructure.
 
-<!-- Availability line added 2026-12-07 at Octave's request (data/preferences.yaml: available_from immediately;
-     Paris, hybrid or remote). Update it when this changes. -->
 I'm looking for a full-time role in AI evaluation, research engineering or infrastructure, in Paris or remote, and I
 can start now.
 
 :::
 
 ## Selected work
-
-<!-- The TaxoArena item is taken from research.qmd; keep the two in sync. The Ward and Arc items come from the
-     candidacy profile (data/profile.yaml: ward, arc-contrib), added 2026-12-07 at Octave's request. -->
 
 ::: {.work-item}
 
@@ -132,9 +123,3 @@ merged upstream. I also proposed an architecture for multi-agent systems in its 
 
 :::
 
-<!-- Hidden until the first piece is published (see the front matter).
-## Latest writing
-
-::: {#latest}
-:::
--->

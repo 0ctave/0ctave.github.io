@@ -11,15 +11,6 @@ title: "Research"
 you can trust, compared with one pooled leaderboard?
 :::
 
-<!-- Thesis figures are quoted from the thesis abstract (files/thesis.pdf, 2 Aug 2026).
-     Follow-up figures are quoted from the README summary of github.com/0ctave/taxoarena (2026-11-10 snapshot);
-     they are NOT in the thesis PDF. Keep both in sync with their sources.
-     2026-11-17, from Octave's thesis-agent audit (not in the PDF): 85.3% like-for-like baseline, the r8 "history"
-     ruling, the replay result, the Appendix D erratum, and the content-closed reference-answer result (16.0 pp).
-     Errata figures: thesis-errata.qmd (Octave's thesis-agent audit, 17 Nov 2026).
-     2026-12-07: the 90% format share on MATH is HX5 of docs/agents/results/HARNESS-EXTRACTOR.json (0.9013 of 5,088
-     disagreement rows between the stored scorer X0 and MATH-FIX; FORMAT-DOMINATED). -->
-
 ### The thesis: a measurement of an LLM judge {.section-label}
 
 The thesis built a pairwise LLM-as-a-judge arena (Mistral-Large-3 as judge, every comparison run in both orders,

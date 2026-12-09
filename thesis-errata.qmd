@@ -3,18 +3,6 @@ title: "Thesis errata"
 description: "Corrections to the TaxoArena M.Sc. thesis (build of 2 August 2026)"
 ---
 
-<!-- Source: Octave's thesis-agent errata draft of 2026-11-17 (run wf_7ebe841b-de7), pasted into the candidacy session.
-     Changes made here against that draft (sync them back into the master copy):
-     - item 1: added the line reconciling 70.4% with the 71% of the 9 Sept incident note (different denominators);
-     - item 2: p. 55 (Section 4.3) repeats "no stored reasoning text", added;
-     - item 3: "matched controls" also appears in Section 5.2.9 (p. 76) and Section 6.1 (p. 95), added;
-     - item 4: p. 97 (Section 6.2) "differ only in the rubric bundle", added;
-     - item 8: the ranking claim also appears on p. 2 (Section 1.1), p. 63 (Chapter 5) and p. 97 (Section 6.2), added;
-       the acceptance-gate quote corrected to the thesis's words ("both measured, both negative", p. 80 and Table 5.11;
-       "both tested and both refuted", p. 166);
-     Quotes and printed page numbers were checked against files/thesis.pdf
-     (sha256 9016840ec4a8afe1b5c1414bb91234ba514b0d6609cd4bdf436365e4786c3f96). -->
-
 [Errata to *Query-Adaptive Multidimensional Ranking for Agents in Dynamic Domains* (TaxoArena), M.Sc. thesis, TU Berlin,
 build of 2 August 2026. Written 17 November 2026.]{.page-meta}
 
