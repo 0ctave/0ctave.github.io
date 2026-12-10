@@ -234,6 +234,10 @@ The registration commits are independently dated by GitHub's server-side push lo
 project's own databases and logs. No registration is shown to have been publicly visible before its run: the
 repository was public by 2 August 2026 at the latest, and its visibility in July is unknown. On that record:
 
+*Note added on 10 December 2026: the repository was republished on 10 December 2026 as a single snapshot. The commits
+and push dates cited in this section belong to the development history, which is archived privately and is available
+on request.*
+
 | registration | status |
 |---|---|
 | P3, identification-cost bands | **Pre-registered.** On GitHub on 27 July 2026, 11:02 UTC, four days before the batch they are applied to. |
