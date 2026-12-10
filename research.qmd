@@ -11,36 +11,116 @@ title: "Research"
 you can trust, compared with one pooled leaderboard?
 :::
 
-### The thesis: a measurement of an LLM judge {.section-label}
+### In short {.section-label}
 
-The thesis built a pairwise LLM-as-a-judge arena (Mistral-Large-3 as judge, every comparison run in both orders,
-Bradley–Terry rankings, over 20,000 judge calls) inside topic cells of MMLU-Pro. The judge's prompt did not contain
-the answer key, which was used afterwards to measure it. The errata below qualifies this: for 42.7% of the judged
-questions, the correct option had been shown to the same model when it wrote the judging rubric.
+- I built an arena where an LLM judge compares the answers of two models, and I used the answer key afterwards to
+  measure that judge.
+- The judge agreed with the key about as often as a rule that never reads the answers: always pick the stronger
+  model.
+- A later audit of the thesis found errors, which I published in an errata. The follow-up work stays on the same
+  question: when can a score be trusted?
 
-- Where the judge picked a winner (2,590 comparisons), it agreed with the key 86.0% of the time, no better than
-  always picking the higher-accuracy model of the pair (85.3% on the same comparisons). When the correct answer came
-  from the weaker model, it sided with it only 56.5% of the time, against 91.1% when it came from the stronger one.
-- Its rankings matched the key on 196 of 200 decidable domain-level pairs: one ordering, recovered in eight domains.
-- Rubrics written for each topic, against the verbatim MT-Bench generic judge prompt on the same 5,161 comparisons:
-  the same agreement with the key in seven of eight domains (identical rankings in six). The topic arm was less
-  consistent across the two presentation orders (13.0% vs 10.9%), and where the two arms disagreed the generic judge
-  was right more often (26 vs 11). The arms differ as whole prompt bundles, so none of this is attributed to the
-  rubric text alone.
-- A negative result planned in advance: in the answer key itself, finer topic cells did not rank models differently.
-- Limits stated in the thesis: one judge and one seed, the mechanism is inferred rather than isolated, and no
-  Bradley–Terry intervals are reported.
+### How the arena works {.section-label}
 
-::: {.callout-important}
-## Errata (November 2026)
-A later audit of the thesis's own data found errors that the PDF does not mention. The most important: the arena did
-not judge held-out questions (70.4% of the judged questions were construction questions, and 42.7% were in the
-material their judging rubric was written from), and the claim that the verdicts track "answer correctness rather
-than reasoning quality" is overstated. The thesis's final judged batch is kept as history, not as evidence.
-**[Read the errata](thesis-errata.qmd)**: what was wrong, how it was found, and what still holds.
+::: {.fig}
+[One comparison, from the two answers to the check]{.fig-title}
+
+::: {.flow}
+- **Input** Published answers of eight models to MMLU-Pro questions
+- **Judge** Mistral-Large-3 compares two answers, once in each order
+- **Verdict** A winner, or a tie when the two orders disagree
+- **Ranking** Bradley–Terry rankings inside each topic cell
+- **Check** The answer key, used afterwards to measure the judge
 :::
 
-### Follow-up results {.section-label}
+[The answers are those published by the benchmark's authors. Over 20,000 judge calls. The judge's prompt did not contain the answer key. The errata qualifies this: for 42.7% of the judged questions, the correct option had been shown to the same model when it wrote the judging rubric.]{.fig-note}
+:::
+
+### The thesis: a measurement of an LLM judge {.section-label}
+
+### The judge did no better than a simple rule {.result}
+
+::: {.takeaway}
+Where the judge picked a winner, it agreed with the answer key 86.0% of the time. Always picking the
+higher-accuracy model of the pair, without reading anything, gives 85.3% on the same comparisons.
+:::
+
+::: {.fig}
+[Agreement with the answer key, on the 2,590 comparisons where the judge named a winner]{.fig-title}
+
+::: {.meter}
+[LLM judge]{.m-name} [[]{.m-fill style="--v:86.0" title="LLM judge: 86.0% of 2,590 comparisons"}]{.m-track} [86.0%]{.m-val}
+:::
+
+::: {.meter}
+[Rule: pick the stronger model]{.m-name} [[]{.m-fill .ctx style="--v:85.3" title="Rule: 85.3% of the same 2,590 comparisons"}]{.m-track} [85.3%]{.m-val}
+:::
+
+[MMLU-Pro, eight models, one judge, one seed. Both figures are on the same comparisons, as corrected by the errata.]{.fig-note}
+:::
+
+### It often missed the right answer when the weaker model had it {.result}
+
+::: {.takeaway}
+The same comparisons, split by which model had the correct answer. When it was the stronger model, the judge sided
+with it 91.1% of the time. When it was the weaker one, only 56.5%.
+:::
+
+::: {.fig}
+[How often the judge sided with the model that had the correct answer]{.fig-title}
+
+::: {.meter}
+[Correct answer from the stronger model]{.m-name} [[]{.m-fill .ctx style="--v:91.1" title="Stronger model correct: the judge sided with it 91.1% of the time"}]{.m-track} [91.1%]{.m-val}
+:::
+
+::: {.meter}
+[Correct answer from the weaker model]{.m-name} [[]{.m-fill style="--v:56.5" title="Weaker model correct: the judge sided with it 56.5% of the time (216 of 382)"}]{.m-track} [56.5%]{.m-val}
+:::
+
+[The judge never sees model names. These measurements do not show where its agreement with the key comes from.]{.fig-note}
+:::
+
+### Also in the thesis {.result}
+
+- **Rankings.** The judge's rankings matched the key on 196 of 200 decidable domain-level pairs: one ordering,
+  recovered in eight domains.
+- **Topic rubrics against a generic prompt.** Rubrics written for each topic, against the verbatim MT-Bench generic
+  judge prompt on the same 5,161 comparisons: the same agreement with the key in seven of eight domains (identical
+  rankings in six). The topic arm was less consistent across the two presentation orders (13.0% vs 10.9%), and where
+  the two arms disagreed the generic judge was right more often (26 vs 11). The arms differ as whole prompt bundles,
+  so none of this is attributed to the rubric text alone.
+- **A negative result planned in advance.** In the answer key itself, finer topic cells did not rank models
+  differently.
+
+::: {.limits}
+**Limits stated in the thesis.** One judge and one seed, the mechanism is inferred rather than isolated, and no
+Bradley–Terry intervals are reported.
+:::
+
+### The audit: what did not hold {.section-label}
+
+::: {.takeaway}
+A later audit of the thesis's own data (November 2026) found errors that the PDF does not mention. The most
+important: the arena did not judge held-out questions.
+:::
+
+::: {.fig}
+[Of the 1,637 questions the arena judged, the share that had been used before]{.fig-title}
+
+::: {.meter}
+[Construction questions]{.m-name} [[]{.m-fill style="--v:70.4" title="1,153 of 1,637 judged questions"}]{.m-track} [70.4%]{.m-val}
+:::
+
+::: {.meter}
+[In the material their judging rubric was written from]{.m-name} [[]{.m-fill style="--v:42.7" title="699 of 1,637 judged questions"}]{.m-track} [42.7%]{.m-val}
+:::
+
+[The claim that the verdicts track "answer correctness rather than reasoning quality" is also overstated. The thesis's final judged batch is kept as history, not as evidence.]{.fig-note}
+:::
+
+**[Read the errata](thesis-errata.qmd)**: what was wrong, how it was found, and what still holds.
+
+### After the thesis {.section-label}
 
 After the thesis, the project continued on more benchmarks and larger model rosters, using published per-question
 results. The follow-up was carried out by AI coding agents on my call: I set the direction and chose or approved the
@@ -49,30 +129,77 @@ instructions, designed the agents and the rules they work under (including the i
 other's work), and verified the results through tests I designed or approved, run by the agents at my request. Its
 judged tests ran as Python analysis scripts with a different judge model, not in the thesis's Kotlin arena.
 
-- On a content-closed split (37 models, two MMLU-Pro domains, one judge, 544 comparisons), removing the reference
-  answer cost the judge 16.0 points of agreement with the answer key when a tie counts as a miss
-  (95% CI [11.0, 21.0]). Most of that loss is verdicts turning into ties: on the 411 comparisons decided in both
-  arms, the drop is 2.9 points. The two arms differ by the reference block and the sentence announcing it together.
-- Routing each question to the best model for its domain beat the best single model by +2.67 points
-  (95% CI [+1.46, +3.89], 5,907 items). Most of that gain comes from BBH: without BBH the interval includes zero,
-  and on MMLU-Pro alone one model is best in every category, so there is nothing to route.
-- On BBH, the gain held on a second roster of 342 Open LLM Leaderboard models, on a sealed side (not
-  content-checked) read once
-  (+5.25 points, 95% CI [+2.95, +7.55]); a placebo that permutes the subtask labels produced no gain.
-- On MATH, on answers stored by the Open LLM Leaderboard before its scorer was fixed (1,309 questions, 18 models;
-  an id-disjoint split only, and a disclosed pilot rather than a blind test), replacing the stored scorer with a
-  format-tolerant one reordered the 18 models, with rank shifts of up to 15. Most of the disagreements between the
-  two scorers (90%) were about answer formats that the stored scorer could not read. Hugging Face found and fixed
-  that scorer in February 2025.
-- Negative and open results are reported in the record, among them that the embedding taxonomy was not shown better
-  than a simple per-source k-means baseline.
+### A reference answer helps the judge, and how much depends on how a tie is counted {.result}
+
+::: {.takeaway}
+Removing the reference answer cost the judge 16.0 points of agreement with the answer key when a tie counts as a
+miss. Most of that loss is verdicts turning into ties: on the comparisons decided in both arms, the drop is 2.9
+points.
+:::
+
+::: {.fig style="--max:24"}
+[Drop in agreement with the answer key when the reference answer is removed, in points]{.fig-title}
+
+::: {.interval}
+[A tie counts as a miss]{.m-name} [[]{.i-range style="--lo:11.0;--hi:21.0"}[]{.i-dot style="--v:16.0" title="16.0 points, 95% interval 11.0 to 21.0, 544 comparisons"}]{.i-plot} [16.0]{.m-val}
+:::
+
+::: {.interval}
+[Only comparisons decided in both arms]{.m-name} [[]{.i-dot style="--v:2.9" title="2.9 points on 411 comparisons; no interval in the record"}]{.i-plot} [2.9]{.m-val}
+:::
+
+::: {.i-axis}
+[]{.m-name} [[0]{style="--t:0"}[6]{style="--t:6"}[12]{style="--t:12"}[18]{style="--t:18"}[24]{style="--t:24"}]{.i-ticks} [points]{.i-unit}
+:::
+
+[The line is a 95% interval; the second row has none in the record. A content-closed split: 37 models, two MMLU-Pro domains, one judge, 544 comparisons (411 decided in both arms). The two arms differ by the reference block and the sentence announcing it together.]{.fig-note}
+:::
+
+### Routing by domain helped, and most of the gain came from one benchmark {.result}
+
+::: {.takeaway}
+Routing each question to the best model for its domain beat the best single model by 2.67 points. Most of that gain
+comes from BBH: without BBH the interval includes zero, and on MMLU-Pro alone one model is best in every category,
+so there is nothing to route.
+:::
+
+::: {.fig style="--max:8"}
+[Gain of per-domain routing over the best single model, in points, with 95% intervals]{.fig-title}
+
+::: {.interval}
+[First roster, 5,907 items]{.m-name} [[]{.i-range style="--lo:1.46;--hi:3.89"}[]{.i-dot style="--v:2.67" title="+2.67 points, 95% interval +1.46 to +3.89, 5,907 items"}]{.i-plot} [+2.67]{.m-val}
+:::
+
+::: {.interval}
+[BBH only, second roster of 342 models]{.m-name} [[]{.i-range style="--lo:2.95;--hi:7.55"}[]{.i-dot style="--v:5.25" title="+5.25 points, 95% interval +2.95 to +7.55, 342 Open LLM Leaderboard models"}]{.i-plot} [+5.25]{.m-val}
+:::
+
+::: {.i-axis}
+[]{.m-name} [[0]{style="--t:0"}[2]{style="--t:2"}[4]{style="--t:4"}[6]{style="--t:6"}[8]{style="--t:8"}]{.i-ticks} [points]{.i-unit}
+:::
+
+[The second row is a check on 342 Open LLM Leaderboard models, on a sealed side (not content-checked) read once. A placebo that permutes the subtask labels produced no gain.]{.fig-note}
+:::
+
+### The answer scorer alone can reorder the models {.result}
+
+On MATH, on answers stored by the Open LLM Leaderboard before its scorer was fixed (1,309 questions, 18 models; an
+id-disjoint split only, and a disclosed pilot rather than a blind test), replacing the stored scorer with a
+format-tolerant one reordered the 18 models, with rank shifts of up to 15. Most of the disagreements between the two
+scorers (90%) were about answer formats that the stored scorer could not read. Hugging Face found and fixed that
+scorer in February 2025.
+
+::: {.limits}
+**Negative and open results** are reported in the record, among them that the embedding taxonomy was not shown
+better than a simple per-source k-means baseline.
+:::
 
 ### Method {.section-label}
 
 An evaluation engine in Kotlin with Python analysis tools. The follow-up analysed published per-question results of
-12 to 342 models on MMLU-Pro, BBH, SuperGPQA, MATH and LiveCodeBench, with 95% intervals. Only some tests were registered before their data: for the thesis, the
-[errata](thesis-errata.qmd) (section 6) says which; in the follow-up, registration dates come from the project's own
-record and are not checked against an outside timestamp.
+12 to 342 models on MMLU-Pro, BBH, SuperGPQA, MATH and LiveCodeBench, with 95% intervals. Only some tests were
+registered before their data: for the thesis, the [errata](thesis-errata.qmd) (section 6) says which; in the
+follow-up, registration dates come from the project's own record and are not checked against an outside timestamp.
 
 ### Links {.section-label}
 

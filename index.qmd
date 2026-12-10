@@ -75,8 +75,22 @@ can start now.
 
 ### [TaxoArena: per-domain LLM evaluation](research.qmd)
 
-When does scoring language models per domain change which model you should use, or which comparison you can trust,
-compared with one pooled leaderboard?
+An arena where an LLM judge compares the answers of two models, and a measurement of that judge against the answer
+key. The judge agreed with the key about as often as a rule that never reads the answers.
+
+::: {.fig}
+[Agreement with the answer key, on the 2,590 comparisons where the judge named a winner]{.fig-title}
+
+::: {.meter}
+[LLM judge]{.m-name} [[]{.m-fill style="--v:86.0" title="LLM judge: 86.0% of 2,590 comparisons"}]{.m-track} [86.0%]{.m-val}
+:::
+
+::: {.meter}
+[Rule: pick the stronger model]{.m-name} [[]{.m-fill .ctx style="--v:85.3" title="Rule: 85.3% of the same 2,590 comparisons"}]{.m-track} [85.3%]{.m-val}
+:::
+
+[MMLU-Pro, eight models, one judge, one seed. To be read with the thesis's [errata](thesis-errata.qmd).]{.fig-note}
+:::
 
 ::: {.work-tags}
 - Kotlin
@@ -85,7 +99,7 @@ compared with one pooled leaderboard?
 - 95% intervals
 :::
 
-[[Summary and results](research.qmd) · [Code and public record](https://github.com/0ctave/taxoarena)]{.work-links}
+[[Results, figure by figure](research.qmd) · [Errata](thesis-errata.qmd) · [Code and public record](https://github.com/0ctave/taxoarena)]{.work-links}
 
 :::
 
@@ -93,12 +107,21 @@ compared with one pooled leaderboard?
 
 [Open-source project · 2026]{.work-meta}
 
-### [Ward: face unlock for Linux](https://github.com/0ctave/ward)
+### [Ward: face unlock for Linux](projects.qmd#ward)
 
-Face unlock for login, sudo and system prompts, built for privacy: the face data stays on the machine. It uses IR and
-RGB cameras, an anti-spoofing CNN that runs on the device, and a password fallback that always works. A GTK 4 app and
-a CLI, built with Claude Code. Each version tag is published by GitHub Actions to Fedora COPR and the Ubuntu PPA, and
-it is tested on five distributions.
+Face unlock for login, sudo and system prompts, built for privacy: the face data stays on the machine.
+
+::: {.fig}
+[From the cameras to the unlock]{.fig-title}
+
+::: {.flow}
+- **Cameras** Infrared and RGB images of the face
+- **On the device** Face recognition and an anti-spoofing CNN
+- **Unlock** Login, sudo and system prompts
+:::
+
+[The password always works as a fallback.]{.fig-note}
+:::
 
 ::: {.work-tags}
 - Python
@@ -107,7 +130,7 @@ it is tested on five distributions.
 - Linux packaging
 :::
 
-[[Code](https://github.com/0ctave/ward)]{.work-links}
+[[How it works](projects.qmd#ward) · [Code](https://github.com/0ctave/ward)]{.work-links}
 
 :::
 
@@ -115,12 +138,12 @@ it is tested on five distributions.
 
 [Open-source contribution · 2025]{.work-meta}
 
-### [Eclipse LMOS Arc](https://github.com/eclipse-lmos/arc/pull/337)
+### [Eclipse LMOS Arc](projects.qmd#eclipse-lmos-arc)
 
 Upgraded this Eclipse Foundation agent framework from LangChain4j 0.36 to 1.8, adapting the code across 15 files;
 merged upstream. I also proposed an architecture for multi-agent systems in its DSL.
 
-[[Pull request](https://github.com/eclipse-lmos/arc/pull/337) · [Proposal](https://github.com/eclipse-lmos/arc/discussions/344)]{.work-links}
+[[What I changed](projects.qmd#eclipse-lmos-arc) · [Pull request](https://github.com/eclipse-lmos/arc/pull/337) · [Proposal](https://github.com/eclipse-lmos/arc/discussions/344)]{.work-links}
 
 :::
 

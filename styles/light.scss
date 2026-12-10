@@ -39,5 +39,9 @@ $toc-color: $muted;
   --pi-rule: #{$rule};
   --pi-surface: #{$surface};
   --pi-accent-soft: rgba(0, 74, 173, 0.06);
+  // Chart marks (styles/figures.scss). The mark blue is the accent; checked with the dataviz validator on #fbfaf7.
+  --pi-mark: #004aad;
+  --pi-mark-ctx: #9aa1a9;
+  --pi-track: rgba(0, 74, 173, 0.10);
   color-scheme: light;
 }

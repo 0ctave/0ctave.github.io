@@ -30,6 +30,8 @@ website:
       #   text: Writing
       - href: research.qmd
         text: Research
+      - href: projects.qmd
+        text: Projects
     right:
       - icon: github
         href: https://github.com/0ctave
@@ -54,8 +56,8 @@ language:
 format:
   html:
     theme:
-      light: [cosmo, styles/light.scss, styles/base.scss]
-      dark: [cosmo, styles/dark.scss, styles/base.scss]
+      light: [cosmo, styles/light.scss, styles/base.scss, styles/figures.scss]
+      dark: [cosmo, styles/dark.scss, styles/base.scss, styles/figures.scss]
     respect-user-color-scheme: true
     highlight-style:
       light: a11y-light

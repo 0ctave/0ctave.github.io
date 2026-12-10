@@ -1,0 +1,67 @@
+---
+title: "Projects"
+---
+
+[Open-source work outside my research. The research project, TaxoArena, has [its own page](research.qmd).]{.page-meta}
+
+## Ward
+
+[Open-source project · 2026 · Python, OpenCV, dlib, ONNX Runtime]{.page-meta}
+
+::: {.lede}
+Face unlock for Linux: for login, sudo and system prompts. It is built for privacy, so the face data stays on the
+machine.
+:::
+
+### How it works {.section-label}
+
+::: {.fig}
+[From the cameras to the unlock]{.fig-title}
+
+::: {.flow}
+- **Cameras** Infrared and RGB images of the face
+- **Recognition** Face recognition with dlib
+- **Anti-spoofing** A CNN (MiniFASNet) run on the device with ONNX Runtime
+- **Unlock** Login, sudo and system prompts, through PAM
+:::
+
+[The face data stays on the machine. The password always works as a fallback.]{.fig-note}
+:::
+
+::: {.facts}
+Why
+:   Built for privacy: the face data stays local. The aim is an open tool held to the same scrutiny, reliability
+    and security as Windows Hello or Face ID.
+
+What you get
+:   A native GTK 4 app and a command-line tool.
+
+How it ships
+:   Packages for the Ubuntu PPA and Fedora COPR, and a .deb. GitHub Actions publishes to COPR and the PPA on each
+    version tag. It is tested on five distributions, with CI and CodeQL.
+
+How it was built
+:   With Claude Code.
+:::
+
+[[Code](https://github.com/0ctave/ward)]{.work-links}
+
+## Eclipse LMOS Arc
+
+[Open-source contribution · 2025 · Kotlin, LangChain4j]{.page-meta}
+
+::: {.lede}
+Arc is an agent framework of the Eclipse Foundation. This was a voluntary contribution of my own.
+:::
+
+::: {.facts}
+What I changed
+:   I upgraded Arc from LangChain4j 0.36 to 1.8 and adapted the code across 15 files. The pull request was merged
+    upstream.
+
+What I proposed
+:   An architecture for multi-agent systems in the Arc DSL: tool-agents with typed input and output contracts
+    between agents, based on a wrapper I used in my own agents. It is a design proposal, not a merged change.
+:::
+
+[[Pull request](https://github.com/eclipse-lmos/arc/pull/337) · [Proposal](https://github.com/eclipse-lmos/arc/discussions/344)]{.work-links}
