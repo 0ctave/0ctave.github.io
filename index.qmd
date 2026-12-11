@@ -57,7 +57,7 @@ My master's thesis at TU Berlin was about LLM evaluation, and it ended up being 
 MMLU-Pro, the judge did no better than always picking the stronger model, and it often missed the right answer when
 the weaker model had it. The follow-up after it was carried out by AI coding agents on my call, on published results
 of 12 to 342 models, and it taught me how fragile a score can be: on answers stored by a public leaderboard, changing
-nothing but the answer scorer reordered the models, mostly because the stored scorer could not read some answer
+nothing but the answer scorer reordered the models, mostly because the stored scorer did not accept some answer
 formats.
 
 Alongside that, I've been freelancing since 2021, in development and Linux infrastructure.
@@ -71,25 +71,26 @@ can start now.
 
 ::: {.work-item}
 
-[M.Sc. thesis and follow-up · Technische Universität Berlin · 2026]{.work-meta}
+[M.Sc. thesis (Technische Universität Berlin) and follow-up · 2026]{.work-meta}
 
 ### [TaxoArena: per-domain LLM evaluation](research.qmd)
 
 An arena where an LLM judge compares the answers of two models, and a measurement of that judge against the answer
-key. The judge agreed with the key about as often as a rule that never reads the answers.
+key. Where it named a winner, the judge agreed with the key about as often as a rule that never reads the answers;
+counting its ties, it did worse.
 
 ::: {.fig}
-[Agreement with the answer key, on the 2,590 comparisons where the judge named a winner]{.fig-title}
+[Agreement with the answer key on 2,590 comparisons: exactly one answer right, and the judge named a winner]{.fig-title}
 
 ::: {.meter}
-[LLM judge]{.m-name} [[]{.m-fill style="--v:86.0" title="LLM judge: 86.0% of 2,590 comparisons"}]{.m-track} [86.0%]{.m-val}
+[LLM judge]{.m-name} [[]{.m-fill style="--v:86.0" title="LLM judge: 2,227 of 2,590 comparisons"}]{.m-track} [86.0%]{.m-val}
 :::
 
 ::: {.meter}
-[Rule: pick the stronger model]{.m-name} [[]{.m-fill .ctx style="--v:85.3" title="Rule: 85.3% of the same 2,590 comparisons"}]{.m-track} [85.3%]{.m-val}
+[Rule: pick the stronger model]{.m-name} [[]{.m-fill .ctx style="--v:85.3" title="Rule: 2,208 of the same 2,590 comparisons"}]{.m-track} [85.3%]{.m-val}
 :::
 
-[MMLU-Pro, eight models, one judge, one seed. To be read with the thesis's [errata](thesis-errata.qmd).]{.fig-note}
+[MMLU-Pro, eight models, one judge, one seed; not registered. The difference is not significant (95% interval −1.1 to +2.5 points), and counting its ties the judge scores below the rule. To be read with the thesis's [errata](thesis-errata.qmd).]{.fig-note}
 :::
 
 ::: {.work-tags}
