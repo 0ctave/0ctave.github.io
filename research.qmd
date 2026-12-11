@@ -1,5 +1,6 @@
 ---
 title: "Research"
+toc-expand: true
 ---
 
 ## TaxoArena: per-domain LLM evaluation
@@ -17,8 +18,10 @@ would ask about geometry is not. A leaderboard gives each model one such average
 
 ### In short {.section-label}
 
-- I built an arena where an LLM judge compares the answers of two models to the same question. The judge never saw
-  the benchmark's answer key; the key was used afterwards to score the judge.
+- I built an arena where an LLM judge compares the answers of two models to the same question. The judge's prompt
+  did not contain the benchmark's answer key; the key was used afterwards to score the judge. The audit below
+  qualifies this: for 42.7% of the judged questions, the same model had seen the correct option when it wrote the
+  rubric.
 - Where it named a winner, the judge agreed with the key about as often as a rule that never reads the answers:
   always pick the model with the higher overall accuracy. Counting the comparisons where it named no winner, it did
   worse than that rule.
@@ -42,10 +45,11 @@ Terms such as *tie*, *content-closed* or *registered* are explained under [Words
   otherwise the result is a tie.
 - **Rank** Within each of the eight domains, the verdicts are fitted into one Bradley–Terry ranking of the eight
   models.
-- **Check, afterwards** The answer key scores the verdicts and the rankings. It never feeds the ranking.
+- **Check, afterwards** The answer key scores the verdicts and the rankings. It is not an input to the verdicts or
+  the ranking (the audit qualifies the rubric step).
 :::
 
-[The answers are those published by the benchmark's authors. 5,161 comparisons per setup, over 20,000 judge calls. The errata qualifies the first step: 70.4% of the judged questions had been used to build the topic tree, and for 42.7% the correct option had been shown to the judge model when it wrote their rubric.]{.fig-note}
+[The answers are those published by the benchmark's authors. 5,161 comparisons per setup, over 20,000 judge calls. The dashed step runs after the ranking and does not feed it. The errata qualifies the first step: 70.4% of the judged questions had been used to build the topic tree, and for 42.7% the correct option had been shown to the judge model when it wrote their rubric.]{.fig-note}
 :::
 
 ### The thesis: a measurement of an LLM judge {.section-label .chapter}
@@ -56,7 +60,7 @@ Terms such as *tie*, *content-closed* or *registered* are explained under [Words
 A comparison here is one question answered by two of the eight models, where the key marks exactly one answer right.
 Where the judge named a winner, the winner had the right answer 86.0% of the time. A rule that reads nothing, always
 picking the model with the higher overall accuracy, scored 85.3% on the same comparisons. The 0.7-point gap is not
-significant.
+significant: the judge was right where the rule was wrong 216 times, and the reverse happened 197 times.
 :::
 
 ::: {.fig}
@@ -70,7 +74,7 @@ significant.
 [Rule: pick the stronger model]{.m-name} [[]{.m-fill .ctx style="--v:85.3" title="Rule: 2,208 of the same 2,590 comparisons"}]{.m-track} [85.3%]{.m-val}
 :::
 
-[MMLU-Pro, eight models, one judge (Mistral-Large-3), one seed; not registered. "Stronger" means higher overall accuracy on the key. The difference is +0.7 points, 95% interval −1.1 to +2.5 (questions as clusters; exact McNemar test, 216 against 197, p = 0.38). No interval is drawn on the two rates. Both are on the same comparisons, as corrected by the errata.]{.fig-note}
+[MMLU-Pro, eight models, one judge (Mistral-Large-3), one seed; not registered. Not a held-out split: 70.4% of the judged questions had been used to build the topic tree, and for 42.7% the judge model had seen the correct option when writing their rubric (see the audit). Difference +0.7 points, 95% interval −1.1 to +2.5 (questions as clusters; exact McNemar p = 0.38); no interval is drawn on the two rates, which the errata put on the same comparisons.]{.fig-note}
 :::
 
 ### Counting its ties, the judge scored below the rule {.result}
@@ -119,7 +123,18 @@ information about which answer is right.
 [Only the weaker model right]{.m-name} [[]{.m-fill style="--v:56.5" title="216 of 382 comparisons; exact 95% interval 51.4 to 61.6"}[]{.m-ci style="--lo:51.4;--hi:61.6"}[]{.m-ref style="--ref:50"}]{.m-track} [56.5% [51.4–61.6]{.m-sub}]{.m-val}
 :::
 
-[The whisker is an exact 95% interval; the dashed line marks 50%. The first row has no interval in the public record. The judge's prompt never contained model names: the answers were labelled Model A and Model B, but their text can still carry signs of a model's strength. A descriptive readout, not registered, puts the whole excess above 50% where the right answer was also the longer one (errata §3). Without the comparisons that involve one model's bare answers, 56.5% becomes 53.6% (95% interval 47.7 to 59.8; descriptive). These measurements do not show whether the judge checks the answers, recalls the benchmark's key, or follows features of the text.]{.fig-note}
+[Same batch and qualifiers as above. The whisker is an exact 95% interval; the dashed line marks 50%. The first row has no interval in the public record. The judge's prompt never contained model names: the answers were labelled Model A and Model B.]{.fig-note}
+:::
+
+::: {.limits}
+**What this does not show.**
+
+- Whether the judge checks the answers, recalls the benchmark's key, or follows features of the text. The answer
+  text can still carry signs of a model's strength.
+- A descriptive readout, not registered, puts the whole excess above 50% where the right answer was also the longer
+  one (errata §3).
+- Without the comparisons that involve one model's bare answers, 56.5% becomes 53.6% (95% interval 47.7 to 59.8;
+  descriptive, errata §2).
 :::
 
 ### Also in the thesis {.result}
@@ -196,7 +211,8 @@ judged tests ran as Python analysis scripts with a different judge model, not in
 - **Registration** Before any code or data: a dated entry with the numbers that will decide the test, the predictions,
   and the result that would count against it. Data already looked at, such as a pilot, is declared.
 - **Review before the run** A reviewer agent checks the analysis script against the registration.
-- **Run** Once, from the reviewed script. The analysis scripts refuse to overwrite an outcome file.
+- **Run** The data are read, or the judge is called, once, from the reviewed script. The analysis scripts refuse to
+  overwrite an outcome file; a voided analysis stays on the record beside its re-run.
 - **Review after the run, and record** A second reviewer agent, with a separate sceptical brief, recomputes the
   deciding numbers and checks the wording. The outcome goes into the record with a list of what it does not show;
   later corrections are dated notes beside the text.
@@ -224,7 +240,7 @@ named a winner both with and without the solution, the drop is 2.9 points.
 [Drop in agreement with the answer key when the worked solution is removed, in points: 544 comparisons with exactly one right answer]{.fig-title}
 
 ::: {.interval}
-[All 544, a tie counts as a miss]{.m-name} [[]{.i-range style="--lo:11.0;--hi:21.0"}[]{.i-dot style="--v:16.0" title="16.0 points, 95% interval 11.0 to 21.0, 544 comparisons"}]{.i-plot} [16.0 [11.0 to 21.0]{.m-sub}]{.m-val}
+[All 544, tie = miss]{.m-name} [[]{.i-range style="--lo:11.0;--hi:21.0"}[]{.i-dot style="--v:16.0" title="16.0 points, 95% interval 11.0 to 21.0, 544 comparisons"}]{.i-plot} [16.0 [11.0 to 21.0]{.m-sub}]{.m-val}
 :::
 
 ::: {.interval}
@@ -255,18 +271,27 @@ questions, this beat the best single model by 2.67 points. Most of the gain come
 :::
 
 ::: {.interval}
-[Without the 420 items with a residual overlap (5,487)]{.m-name} [[]{.i-range .ctx style="--lo:1.06;--hi:3.46"}[]{.i-dot .ctx style="--v:2.26" title="+2.26 points, 95% interval +1.06 to +3.46, 5,487 items"}]{.i-plot} [+2.26 [1.06 to 3.46]{.m-sub}]{.m-val}
+[Without 420 near-overlap items]{.m-name} [[]{.i-range .ctx style="--lo:1.06;--hi:3.46"}[]{.i-dot .ctx style="--v:2.26" title="+2.26 points, 95% interval +1.06 to +3.46, 5,487 items"}]{.i-plot} [+2.26 [1.06 to 3.46]{.m-sub}]{.m-val}
 :::
 
 ::: {.interval}
-[Without BBH (4,191 items)]{.m-name} [[]{.i-range .ctx style="--lo:-0.27;--hi:2.32"}[]{.i-dot .ctx style="--v:1.03" title="+1.03 points, 95% interval -0.27 to +2.32, 4,191 items"}]{.i-plot} [+1.03 [−0.27 to 2.32]{.m-sub}]{.m-val}
+[Without BBH (4,191)]{.m-name} [[]{.i-range .ctx style="--lo:-0.27;--hi:2.32"}[]{.i-dot .ctx style="--v:1.03" title="+1.03 points, 95% interval -0.27 to +2.32, 4,191 items"}]{.i-plot} [+1.03 [−0.27 to 2.32]{.m-sub}]{.m-val}
 :::
 
 ::: {.i-axis}
 []{.m-name} [[−1]{style="--t:-1"}[0]{style="--t:0"}[1]{style="--t:1"}[2]{style="--t:2"}[3]{style="--t:3"}[4]{style="--t:4"}[5]{style="--t:5"}]{.i-ticks} [points]{.i-unit}
 :::
 
-[Registered test, run on 29 September 2026: a re-check on a content-closed split, not a replication. The policy was fitted on the training side; intervals are two-stage, with near-identical questions resampled together. 420 test items keep a disclosed near-overlap with the training side; the middle row leaves them out. On MMLU-Pro alone the gain is +0.18 points (95% interval −1.18 to +1.54; descriptive). On earlier rosters of 12 and 46 models (split checked by ID only), one model was best in every MMLU-Pro category, so there was nothing to route.]{.fig-note}
+[Registered test, run on 29 September 2026. Only the first row decides it; the other two are readouts declared in advance that decide nothing (descriptive). Content-closed split, a re-check, not a replication: 420 test items keep a disclosed near-overlap with the training side (left out in row 2, 5,487 items). Intervals two-stage, near-identical questions resampled together.]{.fig-note}
+:::
+
+::: {.limits}
+**What this does not show.**
+
+- A gain on every benchmark. On the 3,376 MMLU-Pro test items alone the gain is +0.18 points (95% interval −1.18 to
+  +1.54; descriptive).
+- A result on other rosters. On earlier rosters of 12 and 46 models (split checked by ID only), one model was best in
+  every MMLU-Pro category, so there was nothing to route.
 :::
 
 ### On 342 models, the BBH gain held on questions read once {.result}
@@ -381,24 +406,31 @@ disagreements between the two scorers (4,586 of 5,088) were answer formats the s
 </tbody></table></details>
 ```
 
-[Five models scored nothing under the stored scorer and share rank 16, drawn from one point; places moved are counted from 16 for them. Rank agreement between the two scorers: Kendall tau-b −0.05 (95% interval −0.10 to +0.01). The per-model accuracies on the 1,309 questions are not public; the table gives those of the public pilot table on 1,324 questions, whose ranks are the same.]{.fig-note}
+[Registered test confirming a disclosed pilot; split by ID only; answers stored by the Open LLM Leaderboard. Five models scored nothing under the stored scorer and share rank 16, drawn from one point; places moved are counted from 16. The table gives the accuracies of the public pilot table on 1,324 questions (the 1,309 plus 15 removed as near-copies or duplicates); the record states the ranks are the same, but the 1,309-question table is not public.]{.fig-note}
 :::
 
 ::: {.limits}
-**What this does not show.** This registered test confirms a pilot. The questions were split by ID only, not checked for duplicate text, and the same data
-had been looked at in that pilot, disclosed in advance, so it is not a blind test. The
-format-tolerant scorer only ever adds credit, so every disagreement goes its way by construction, and it is not
-ground truth: it also credits a bare last number (about 4.9% false credits in the pilot). Of the 5,088
-disagreements, 3,284 were answers the stored scorer could not find, 1,235 answers it found but did not match after
-normalisation, and 67 another numeric form (format share 95% interval 89.0 to 91.2%). Hugging Face found and fixed
-that scorer in February 2025.
+**What this does not show.**
+
+- A blind test. The same data had been looked at in the pilot, disclosed in advance, and the questions were split by
+  ID only, not checked for duplicate text.
+- Ground truth. The format-tolerant scorer only ever adds credit, so every disagreement goes its way by construction,
+  and it also credits a bare last number (about 4.9% false credits in the pilot).
+- What the disagreements were, beyond formats. Of the 5,088: 3,284 were answers the stored scorer could not find,
+  1,235 answers it found but did not match after normalisation, and 67 another numeric form (format share 90%,
+  95% interval 89.0 to 91.2%).
+- An exact measure of how unrelated the rankings are. Kendall tau-b between them is −0.05 (95% interval −0.10
+  to +0.01; descriptive, it decides nothing).
+
+Hugging Face found and fixed that scorer in February 2025.
 :::
 
 ::: {.limits}
 **Negative and open results** are reported in the record. Among them: a topic tree built separately for each
 benchmark was not shown better than plain k-means clustering run per benchmark with the same number of cells, for
 choosing among the 18 models (−0.45 points, 95% interval −1.31 to +0.41; registered, content-closed). An earlier
-tree's lead over k-means came from the benchmark's own category labels, not from the question text.
+tree's lead over k-means in filing questions came from the benchmark's own category labels it was seeded with;
+compared like for like, its own structure did worse.
 :::
 
 ### Method {.section-label .chapter}
@@ -412,7 +444,8 @@ follow-up, registration dates come from the project's own record and are not che
 
 ::: {.facts .glossary}
 Answer key
-: The benchmark's stored correct answer. Kept from the judge; used only afterwards, to score it.
+: The benchmark's stored correct answer. Not in the judge's prompt; used afterwards to score it. In the thesis, the
+  judge model had seen the correct option of 42.7% of the judged questions while writing rubrics (see the audit).
 
 Comparison
 : One question and the answers of two models. Only comparisons where the key marks exactly one answer right can

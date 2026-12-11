@@ -21,13 +21,14 @@
 //   .i-axis     the tick labels of that axis: [2]{style="--t:2"}
 //   .flow       a list drawn as steps joined by arrows
 //   .takeaway   the one-sentence reading placed before a figure
-//   .limits     what the result does not show, in small type
+//   .limits     what the result does not show, in small type; a paragraph or a bold lead line plus a short list
 //   .fig-data   <details class="fig-data"> holding the table of the same numbers (also inside a .fig)
 //
 // Options added on 2026-12-10 (same rules as above):
 //   --min       on the .fig frame of an .interval figure: the axis then runs from --min to --max, and a zero line
 //               is drawn where 0 falls: {.fig style="--min:-6;--max:8"}. Default 0.
-//   .m-sub      a muted second line inside .m-val, for the bounds of an interval: [+2.67 [1.46 to 3.89]{.m-sub}]{.m-val}
+//   .m-sub      muted bounds inside .m-val: [+2.67 [1.46 to 3.89]{.m-sub}]{.m-val}. On .interval rows they follow
+//               the value on the same line (every width); on a .meter.has-ci row they are a second line.
 //   .i-dot.no-ci  a hollow dot: an estimate the record gives without an interval (say so in the note)
 //   .m-ci       on a .meter row with .has-ci: an interval drawn under the bar, in ink (--lo, --hi in %)
 //   .m-ref      a dashed reference line across the bar at --ref % (say in the note what it marks)
@@ -38,7 +39,10 @@
 //               and point add .em; text classes .hd (column head), .mu (muted), .em (bold). Text is filled with
 //               --pi-ink / --pi-muted, never with a mark colour. viewBox 320 wide so text stays ~12 px at 390 px.
 //   .facts.glossary  the .facts list with plain-case terms, for a short glossary
-//   h3.section-label.chapter  a section label that opens a new part of the page (a rule above it)
+//   h3.section-label.chapter  a section label that opens a new part of the page (2px rule above, ink, larger
+//               than the plain muted .section-label, so the page reads chapter > result heading > label)
+// Fix round 1 (2026-12-11): grey --pi-mark-ctx raised to 3:1 on the track in both themes; .i-range 4px; zero line
+// 2px with a fainter baseline; interval value column 9.5rem with the bounds inline at every width.
 //
 // Rules kept from the chart guidelines used to design them: bars start at zero, one accent hue plus a grey for
 // the comparison, thin marks with a rounded data end, every value printed beside its mark, text in the text
@@ -140,6 +144,10 @@
   margin-bottom: 1.1rem;
 }
 
+.meter.has-ci .m-val {
+  align-self: start;
+}
+
 .m-ci {
   position: absolute;
   top: calc(100% + 6px);
@@ -182,7 +190,13 @@
 // The axis runs from --min (default 0) to --max, both set on the .fig frame. The zero line is drawn where 0 falls.
 .interval p,
 .i-axis p {
-  grid-template-columns: minmax(7.5rem, 13.5rem) minmax(0, 1fr) 6.6rem;
+  grid-template-columns: minmax(7.5rem, 12rem) minmax(0, 1fr) 9.5rem;
+}
+
+// Bounds on the same line as the value at every width, so the value stays level with its row.
+.interval .m-sub {
+  display: inline;
+  margin-left: 0.35rem;
 }
 
 .i-plot {
@@ -191,18 +205,19 @@
   height: 22px;
   background-image:
     linear-gradient(var(--pi-muted), var(--pi-muted)),
-    linear-gradient(color-mix(in srgb, var(--pi-muted) 40%, transparent), color-mix(in srgb, var(--pi-muted) 40%, transparent));
-  background-size: 1px 100%, 100% 1px;
+    linear-gradient(color-mix(in srgb, var(--pi-muted) 25%, transparent), color-mix(in srgb, var(--pi-muted) 25%, transparent));
+  background-size: 2px 100%, 100% 1px;
   background-position: calc((0 - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100%) 0, left center;
   background-repeat: no-repeat;
 }
 
 .i-range {
   position: absolute;
-  top: 10px;
+  top: 9px;
   left: calc((var(--lo) - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100%);
   width: calc((var(--hi) - var(--lo)) / (var(--max) - var(--min, 0)) * 100%);
-  height: 2px;
+  height: 4px;
+  border-radius: 2px;
   background: var(--pi-mark);
 
   &.ctx {
@@ -497,13 +512,35 @@ main.content .flow.is-steps li {
   line-height: 1.55;
 }
 
-.limits p {
+.limits {
   margin: 0.2rem 0 1.4rem;
   padding-left: 0.8rem;
   border-left: 2px solid var(--pi-rule);
-  font-size: 0.86rem;
-  line-height: 1.55;
-  color: var(--pi-muted);
+
+  p,
+  li {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--pi-muted);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  // A short list: one result per bullet, each with its denominator.
+  ul {
+    margin: 0.3rem 0 0;
+    padding-left: 1.1rem;
+  }
+
+  li {
+    margin: 0.15rem 0;
+  }
+
+  ul + p {
+    margin-top: 0.35rem;
+  }
 
   strong {
     font-weight: 600;
@@ -576,10 +613,14 @@ dl.facts {
 }
 
 // A section label that opens a new part of a long page.
+// Three levels: chapter label (ink, larger, 2px rule) > result heading > plain section label (muted).
 main.content h3.section-label.chapter {
-  margin-top: 3rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--pi-rule);
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--pi-rule);
+  font-size: 0.9rem;
+  color: var(--pi-ink);
+  letter-spacing: 0.08em;
 }
 
 // ---------- Home: a figure inside a work item ----------
@@ -633,11 +674,6 @@ main.content h3.section-label.chapter {
 
   .interval .m-val {
     grid-area: val;
-  }
-
-  .interval .m-sub {
-    display: inline;
-    margin-left: 0.4rem;
   }
 
   .interval .i-plot {

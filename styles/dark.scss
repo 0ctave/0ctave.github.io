@@ -41,7 +41,7 @@ $toc-color: $muted;
   // Chart marks (styles/figures.scss). A step darker than the link blue: #7aa7ff is too light for a filled mark
   // on #14171a (dataviz validator, lightness band); #6b98f2 passes.
   --pi-mark: #6b98f2;
-  --pi-mark-ctx: #6f757c;
+  --pi-mark-ctx: #7b8188; // 3.3:1 on the meter track, 4.2:1 on the surface; told from the accent by hue
   --pi-track: rgba(107, 152, 242, 0.16);
   color-scheme: dark;
 }
