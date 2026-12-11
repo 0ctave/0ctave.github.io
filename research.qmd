@@ -46,7 +46,7 @@ Terms such as *tie*, *content-closed* or *registered* are explained under [Words
 - **Rank** Within each of the eight domains, the verdicts are fitted into one Bradley–Terry ranking of the eight
   models.
 - **Check, afterwards** The answer key scores the verdicts and the rankings. It is not an input to the verdicts or
-  the ranking (the audit qualifies the rubric step).
+  the ranking (the audit qualifies step 1, where the rubrics were written).
 :::
 
 [The answers are those published by the benchmark's authors. 5,161 comparisons per setup, over 20,000 judge calls. The dashed step runs after the ranking and does not feed it. The errata qualifies the first step: 70.4% of the judged questions had been used to build the topic tree, and for 42.7% the correct option had been shown to the judge model when it wrote their rubric.]{.fig-note}
@@ -180,7 +180,7 @@ model when it wrote the rubrics.
 [Shown, correct option marked, to the judge model when it wrote their rubric]{.m-name} [[]{.m-fill style="--v:42.7" title="699 of 1,637 judged questions"}]{.m-track} [42.7%]{.m-val}
 :::
 
-[1,153 and 699 of the 1,637 questions. A question can be in both groups; the errata does not give the overlap, so the two shares are not added. The thesis's final judged batch is kept as history, not as evidence.]{.fig-note}
+[1,153 and 699 of the 1,637 questions. A question can be in both groups; the errata does not give the overlap, so the two shares are not added. No interval is drawn on the two shares: they count the whole judged batch. The thesis's final judged batch is kept as history, not as evidence.]{.fig-note}
 :::
 
 ::: {.limits}
@@ -211,8 +211,8 @@ judged tests ran as Python analysis scripts with a different judge model, not in
 - **Registration** Before any code or data: a dated entry with the numbers that will decide the test, the predictions,
   and the result that would count against it. Data already looked at, such as a pilot, is declared.
 - **Review before the run** A reviewer agent checks the analysis script against the registration.
-- **Run** The data are read, or the judge is called, once, from the reviewed script. The analysis scripts refuse to
-  overwrite an outcome file; a voided analysis stays on the record beside its re-run.
+- **Run** The data are read, or the judge is called, from the reviewed script, once unless the run is voided. The
+  analysis scripts refuse to overwrite an outcome file; a voided run's outcome stays on the record beside its re-run.
 - **Review after the run, and record** A second reviewer agent, with a separate sceptical brief, recomputes the
   deciding numbers and checks the wording. The outcome goes into the record with a list of what it does not show;
   later corrections are dated notes beside the text.
@@ -264,7 +264,7 @@ questions, this beat the best single model by 2.67 points. Most of the gain come
 :::
 
 ::: {.fig style="--min:-1;--max:5"}
-[Gain over the best single model, in points, with 95% intervals: 18 models, content-closed split]{.fig-title}
+[Gain over the best single model, in points, with 95% intervals: 18 models, 5,907 content-closed test items (rows 2 and 3 are subsets)]{.fig-title}
 
 ::: {.interval}
 [All 5,907 test items]{.m-name} [[]{.i-range style="--lo:1.46;--hi:3.89"}[]{.i-dot style="--v:2.67" title="+2.67 points, 95% interval +1.46 to +3.89, 5,907 items"}]{.i-plot} [+2.67 [1.46 to 3.89]{.m-sub}]{.m-val}
@@ -327,7 +327,7 @@ placebo, lost 2.78 points.
 A scorer is the program that pulls the final answer out of a model's worked solution and compares it with the key; an
 answer it does not accept counts as wrong. On MATH, on answers stored by the Open LLM Leaderboard before its scorer
 was fixed (1,309 questions, 18 models), replacing the stored scorer with a format-tolerant one reordered the models:
-Qwen2.5-32B-Instruct moved from joint 16th to 1st, and the two rankings were almost unrelated. 90% of the
+Qwen2.5-32B-Instruct moved from tied last (one of five models scoring 0%) to 1st, and the two rankings were almost unrelated. 90% of the
 disagreements between the two scorers (4,586 of 5,088) were answer formats the stored scorer did not accept.
 :::
 
@@ -416,22 +416,22 @@ disagreements between the two scorers (4,586 of 5,088) were answer formats the s
   ID only, not checked for duplicate text.
 - Ground truth. The format-tolerant scorer only ever adds credit, so every disagreement goes its way by construction,
   and it also credits a bare last number (about 4.9% false credits in the pilot).
-- What the disagreements were, beyond formats. Of the 5,088: 3,284 were answers the stored scorer could not find,
-  1,235 answers it found but did not match after normalisation, and 67 another numeric form (format share 90%,
-  95% interval 89.0 to 91.2%).
+- What the disagreements were, beyond formats. Of the 5,088, 4,586 were formats: 3,284 answers the stored scorer
+  could not find, 1,235 answers it found but did not match after normalisation, and 67 another numeric form (format
+  share 90%, 95% interval 89.0 to 91.2%). The other 502 were not classed as formats.
 - An exact measure of how unrelated the rankings are. Kendall tau-b between them is −0.05 (95% interval −0.10
   to +0.01; descriptive, it decides nothing).
 
 Hugging Face found and fixed that scorer in February 2025.
 :::
 
-::: {.limits}
-**Negative and open results** are reported in the record. Among them: a topic tree built separately for each
+### Negative and open results {.result}
+
+The record reports these beside the positive results. Two of them: a topic tree built separately for each
 benchmark was not shown better than plain k-means clustering run per benchmark with the same number of cells, for
-choosing among the 18 models (−0.45 points, 95% interval −1.31 to +0.41; registered, content-closed). An earlier
-tree's lead over k-means in filing questions came from the benchmark's own category labels it was seeded with;
-compared like for like, its own structure did worse.
-:::
+choosing among the 18 models (−0.45 points, 95% interval −1.31 to +0.41; content-closed; descriptive: too imprecise
+to decide). An earlier tree's lead over k-means in filing questions came from the benchmark's own category labels it
+was seeded with; compared like for like, its own structure did worse.
 
 ### Method {.section-label .chapter}
 
@@ -491,7 +491,8 @@ Pilot, placebo
   shuffled labels; it should find nothing.
 
 95% interval
-: The range of values compatible with the data, here resampling near-identical questions together. An interval that
+: The range of values compatible with the data. Most here keep near-identical questions, or each question's
+  comparisons, together; a few are exact binomial intervals, and their notes say so. An interval that
   includes zero means "not separated from zero", not "no effect".
 
 History, not evidence

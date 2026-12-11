@@ -140,12 +140,20 @@
 }
 
 // An interval under the bar (ink, so it never sits on the accent fill), and a dashed reference line.
+// The value stays level with its bar at every width; its bounds hang below it, in the row's bottom margin.
 .meter.has-ci {
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.4rem;
 }
 
 .meter.has-ci .m-val {
-  align-self: start;
+  position: relative;
+  align-self: center;
+}
+
+.meter.has-ci .m-val .m-sub {
+  position: absolute;
+  top: 100%;
+  right: 0;
 }
 
 .m-ci {

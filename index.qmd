@@ -90,7 +90,7 @@ counting its ties, it did worse.
 [Rule: pick the stronger model]{.m-name} [[]{.m-fill .ctx style="--v:85.3" title="Rule: 2,208 of the same 2,590 comparisons"}]{.m-track} [85.3%]{.m-val}
 :::
 
-[MMLU-Pro, eight models, one judge, one seed; not registered. Not a held-out split: 70.4% of the judged questions had been used to build the topic tree, and for 42.7% the judge model had seen the correct option when writing their rubric. The difference is not significant (95% interval −1.1 to +2.5 points), and counting its ties the judge scores below the rule. To be read with the thesis's [errata](thesis-errata.qmd).]{.fig-note}
+[MMLU-Pro, eight models, one judge, one seed; not registered; not a held-out split (70.4% of the judged questions had been used to build the topic tree; for 42.7% the judge model had seen the correct option when writing their rubric). Difference +0.7 points, 95% interval −1.1 to +2.5; no interval is drawn on the two rates. See the [errata](thesis-errata.qmd).]{.fig-note}
 :::
 
 ::: {.work-tags}
