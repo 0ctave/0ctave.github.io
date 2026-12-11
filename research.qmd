@@ -254,6 +254,118 @@ named a winner both with and without the solution, the drop is 2.9 points.
 [Registered test, run on 2 October 2026. The line is a 95% interval, with near-identical questions resampled together; the hollow dot has none, because none was computed. Content-closed split; 37 models; MMLU-Pro health and math; 544 comparisons in 160 groups of near-identical questions. The two versions differ by the solution block and the sentence announcing it, together.]{.fig-note}
 :::
 
+**Does the judge check the answer, or lean on a shortcut?** Later tests asked this with no new judge calls. They read
+the stored verdicts of an earlier pilot run with the same judge model, in the same setting as above: two models'
+answers to one multiple-choice question, exactly one of them right. Those verdicts are not the ones above. The judge's
+agreement with the answer key was compared with two shortcuts that never read the question: "the model that scored
+higher on training questions is right", and "the answer most of the other models gave is right". In that pilot run,
+each question was judged either with the worked solution or without it, never both, so the two groups are different
+questions and not a before-and-after.
+
+### With the worked solution, the judge narrowly beat a "stronger model is right" shortcut; without it, it fell below once its ties count as misses {.result}
+
+::: {.takeaway}
+With the worked solution, the judge agreed with the answer key more often than the shortcut did, by a small margin.
+Where only the weaker model was right, it named that model more often than the stronger one. Without a solution, it
+scored below the shortcut once its ties count as misses. That shortfall comes mostly from comparisons where it named no
+winner: where only the weaker model was right, the winners it did name were still mostly the right answer. On the
+comparisons where it named a winner, it was ahead of the shortcut scored on the same comparisons, but the judge chose
+that subset itself, so this decides nothing.
+On this evidence the margin over the shortcut is carried by the worked solution; whether the judge checks the answers
+itself is not established.
+:::
+
+::: {.fig style="--min:-12;--max:12"}
+[Judge minus the shortcut "stronger model is right", in points of agreement with the answer key, with 95% intervals: a tie counts as a miss]{.fig-title}
+
+::: {.interval}
+[With the solution (544)]{.m-name} [[]{.i-range style="--lo:1.5;--hi:9.9"}[]{.i-dot style="--v:5.9" title="+5.9 points, 95% interval +1.5 to +9.9, 544 comparisons"}]{.i-plot} [+5.9 [1.5 to 9.9]{.m-sub}]{.m-val}
+:::
+
+::: {.interval}
+[Without a solution (1,258)]{.m-name} [[]{.i-range .ctx style="--lo:-11.8;--hi:-5.4"}[]{.i-dot .ctx style="--v:-8.6" title="-8.6 points, 95% interval -11.8 to -5.4, 1,258 comparisons"}]{.i-plot} [−8.6 [−11.8 to −5.4]{.m-sub}]{.m-val}
+:::
+
+::: {.i-axis}
+[]{.m-name} [[−12]{style="--t:-12"}[−6]{style="--t:-6"}[0]{style="--t:0"}[6]{style="--t:6"}[12]{style="--t:12"}]{.i-ticks} [points]{.i-unit}
+:::
+
+[Registered test, run on 10 December 2026, no new judge calls: stored verdicts only. One judge recipe (grok-4-1-fast-non-reasoning, verdicts as the earlier pilot run stored them). Content-closed split; 37 models; MMLU-Pro, 2 of 14 categories (health, math); only comparisons where the key marks exactly one answer right: 544 in 160 groups of near-identical questions with the solution, 1,258 in 360 without; reference class fixed per item (in that pilot run, a question was judged with the solution or without it, never both). The shortcut orders the 37 models by their accuracy on 7,001 training-side questions. Each row scores the judge and the shortcut on the same comparisons; a tie or an invalid verdict counts as a miss. Intervals resample near-identical questions together. It does not show that the judge checks the answers, any effect of the solution (the two rows are different questions), or anything beyond this one recipe; the verdicts were not re-run. This test's result file is not in the public repository; its main numbers are quoted in the public registration of a later test.]{.fig-note}
+:::
+
+::: {.limits}
+**What this does not show.**
+
+- That the judge checks the answers itself. It follows the worked solution, which was right on most comparisons.
+- Any effect of the solution in this test: here the comparisons with and without it are different questions.
+- That the judge picks more wrong answers than the shortcut without a solution: its shortfall there comes mostly from
+  ties.
+- A wide margin. The gap with the solution is about the smallest this test could reliably detect, it is not
+  established at the precision planned before the run, and with the model pairs of nearly equal training accuracy
+  left out, it is no longer separated from zero (a descriptive check).
+- Anything beyond one judge recipe, two MMLU-Pro categories and multiple choice; the verdicts were not re-run.
+:::
+
+### With the worked solution, the judge could not be told apart from the most popular answer among the other models {.result}
+
+::: {.takeaway}
+The second shortcut picks the answer that more of the other models gave on the same question. With the worked
+solution, the judge's agreement with the answer key could not be told apart from this shortcut's. Without a solution,
+it scored below the shortcut once its ties count as misses. That shortfall comes mostly from comparisons where it named
+no winner: on the comparisons where it named one, it was level with the shortcut scored on the same comparisons.
+Where the popular answer was wrong, the judge mostly sided with the answer key, but there were too few such cases to
+decide.
+:::
+
+::: {.fig}
+[No chart yet: the registration of this test is public, its outcome numbers are not]{.fig-title}
+
+[Registered test, run on 11 December 2026, no new judge calls: the same stored verdicts and comparisons as the strength-shortcut figure (544 with the solution, 1,258 without; content-closed split; 37 models; MMLU-Pro health and math; reference class fixed per item). The shortcut lets the other 35 models vote by the text of the option they chose; a model whose answer is shorter than 40 characters abstains; so does one whose letter could not be read, which favours the shortcut. A tie or an invalid verdict counts as a miss.]{.fig-note}
+:::
+
+::: {.limits}
+**What this does not show.**
+
+- That the crowd beats the judge with a worked solution: the two are indistinguishable. The reading also rests on two
+  counting rules fixed in advance that pull in opposite directions. Counting the models whose answer letter could not
+  be read as votes for the wrong answer would put the judge ahead; and where the wrong answer itself carries no
+  readable letter, no model can vote for it, so the shortcut cannot lose there.
+- That the judge picks wrong answers the crowd gets right: without a solution its shortfall is ties, and the subset
+  where it named a winner is one the judge chose itself.
+- That the judge resists a popular wrong answer: those cases were too few to be scored.
+- That the judge checks the answers itself, or anything about a crowd vote used as the judge's reference.
+- The best possible shortcut. The test was also less precise than planned.
+:::
+
+### The judge's lean toward the stronger model is not explained by the length of the stored answers {.result}
+
+::: {.takeaway}
+The judge names the right answer far more often when it comes from the stronger model than when it comes from the
+weaker one. Holding fixed the length of the two answers removes only a small part of that contrast. This is an
+association in stored verdicts, not a causal test, and "stronger" here also reflects how hard the question was: where
+the weaker model was right, the stronger one had failed that question.
+:::
+
+::: {.fig}
+[No chart yet: the registration of this test is public, its outcome numbers are not]{.fig-title}
+
+[Registered test, run on 11 December 2026, no new judge calls: the same stored verdicts, all 1,802 comparisons of the strength-shortcut figure (544 with the solution, 1,258 without; content-closed split; 37 models; MMLU-Pro health and math; reference class fixed per item). A logistic model of the judge naming the right answer, with the log ratio of the two stored answer lengths in characters as a covariate; standard errors clustered by groups of near-identical questions. Observational.]{.fig-note}
+:::
+
+::: {.limits}
+**What this does not show.**
+
+- Any causal effect of length.
+- Strength apart from question difficulty.
+- Whether this judge prefers longer answers, or does not: the length association is weakly positive and depends on how
+  length is coded.
+- The length of what the judge saw. Lengths are those of the stored answers; the judge's copy also named the option an
+  answer had chosen, which brings the two lengths closer when both answers name one and can widen or narrow the gap
+  when only one does.
+- A hard test: the contrast was known before the test, which only asked how much of it length removes.
+- Anything beyond one judge recipe, two MMLU-Pro categories and multiple choice; the verdicts were not re-run.
+:::
+
 ### Choosing a model per benchmark and subject helped, mostly on one benchmark {.result}
 
 ::: {.takeaway}
