@@ -22,7 +22,23 @@
 //   .flow       a list drawn as steps joined by arrows
 //   .takeaway   the one-sentence reading placed before a figure
 //   .limits     what the result does not show, in small type
-//   .fig-data   <details class="fig-data"> holding the table of the same numbers
+//   .fig-data   <details class="fig-data"> holding the table of the same numbers (also inside a .fig)
+//
+// Options added on 2026-12-10 (same rules as above):
+//   --min       on the .fig frame of an .interval figure: the axis then runs from --min to --max, and a zero line
+//               is drawn where 0 falls: {.fig style="--min:-6;--max:8"}. Default 0.
+//   .m-sub      a muted second line inside .m-val, for the bounds of an interval: [+2.67 [1.46 to 3.89]{.m-sub}]{.m-val}
+//   .i-dot.no-ci  a hollow dot: an estimate the record gives without an interval (say so in the note)
+//   .m-ci       on a .meter row with .has-ci: an interval drawn under the bar, in ink (--lo, --hi in %)
+//   .m-ref      a dashed reference line across the bar at --ref % (say in the note what it marks)
+//   .flow.is-steps  a numbered vertical list of steps, one sentence each, at every width; add .last-after to draw
+//               the last step's number with a dashed ring (a step that comes afterwards, outside the loop)
+//   .slope      an inline SVG slope chart (two rank columns joined by lines), written as a raw HTML block inside
+//               a .fig: <svg class="slope" viewBox="0 0 320 H">; lines .ln, points .pt, the one emphasised line
+//               and point add .em; text classes .hd (column head), .mu (muted), .em (bold). Text is filled with
+//               --pi-ink / --pi-muted, never with a mark colour. viewBox 320 wide so text stays ~12 px at 390 px.
+//   .facts.glossary  the .facts list with plain-case terms, for a short glossary
+//   h3.section-label.chapter  a section label that opens a new part of the page (a rule above it)
 //
 // Rules kept from the chart guidelines used to design them: bars start at zero, one accent hue plus a grey for
 // the comparison, thin marks with a rounded data end, every value printed beside its mark, text in the text
@@ -95,6 +111,7 @@
 
 // ---------- Meter: a share of a whole ----------
 .m-track {
+  position: relative;
   display: block;
   height: 14px;
   background: var(--pi-track);
@@ -118,30 +135,82 @@
   }
 }
 
+// An interval under the bar (ink, so it never sits on the accent fill), and a dashed reference line.
+.meter.has-ci {
+  margin-bottom: 1.1rem;
+}
+
+.m-ci {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: calc(var(--lo) * 1%);
+  width: calc((var(--hi) - var(--lo)) * 1%);
+  height: 2px;
+  background: var(--pi-ink);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    width: 2px;
+    height: 8px;
+    background: var(--pi-ink);
+  }
+
+  &::before {
+    left: -1px;
+  }
+
+  &::after {
+    right: -1px;
+  }
+}
+
+.m-ref {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: calc(var(--ref) * 1%);
+  border-left: 1px dashed var(--pi-muted);
+}
+
 // ---------- Interval: an estimate and its interval on a shared axis ----------
-// The axis runs from 0 to --max, set on the .fig frame.
+// The axis runs from --min (default 0) to --max, both set on the .fig frame. The zero line is drawn where 0 falls.
+.interval p,
+.i-axis p {
+  grid-template-columns: minmax(7.5rem, 13.5rem) minmax(0, 1fr) 6.6rem;
+}
+
 .i-plot {
   position: relative;
   display: block;
   height: 22px;
-  border-left: 1px solid var(--pi-muted);
-  background:
-    linear-gradient(var(--pi-rule), var(--pi-rule)) left center / 100% 1px no-repeat;
+  background-image:
+    linear-gradient(var(--pi-muted), var(--pi-muted)),
+    linear-gradient(color-mix(in srgb, var(--pi-muted) 40%, transparent), color-mix(in srgb, var(--pi-muted) 40%, transparent));
+  background-size: 1px 100%, 100% 1px;
+  background-position: calc((0 - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100%) 0, left center;
+  background-repeat: no-repeat;
 }
 
 .i-range {
   position: absolute;
   top: 10px;
-  left: calc(var(--lo) / var(--max) * 100%);
-  width: calc((var(--hi) - var(--lo)) / var(--max) * 100%);
+  left: calc((var(--lo) - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100%);
+  width: calc((var(--hi) - var(--lo)) / (var(--max) - var(--min, 0)) * 100%);
   height: 2px;
   background: var(--pi-mark);
+
+  &.ctx {
+    background: var(--pi-mark-ctx);
+  }
 }
 
 .i-dot {
   position: absolute;
   top: 5px;
-  left: calc(var(--v) / var(--max) * 100% - 6px);
+  left: calc((var(--v) - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100% - 6px);
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -151,6 +220,21 @@
   &.ctx {
     background: var(--pi-mark-ctx);
   }
+
+  // No interval in the record: a hollow dot.
+  &.no-ci {
+    background: var(--pi-surface);
+    box-shadow: inset 0 0 0 2px var(--pi-mark), 0 0 0 2px var(--pi-surface);
+  }
+}
+
+// Bounds printed under the value.
+.m-sub {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--pi-muted);
 }
 
 .i-axis {
@@ -164,7 +248,7 @@
 
   .i-ticks span {
     position: absolute;
-    left: calc(var(--t) / var(--max) * 100%);
+    left: calc((var(--t) - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100%);
     transform: translateX(-50%);
     font-size: 0.72rem;
     font-variant-numeric: tabular-nums;
@@ -222,6 +306,12 @@
   }
 }
 
+// base.scss spaces list items in running text (main.content li + li); steps keep their own spacing.
+main.content .flow li,
+main.content .flow li + li {
+  margin: 0;
+}
+
 .flow li + li::before {
   content: "→";
   position: absolute;
@@ -230,6 +320,156 @@
   transform: translateY(-50%);
   font-size: 0.95rem;
   color: var(--pi-muted);
+}
+
+// ---------- Steps: a numbered vertical list (.flow.is-steps) ----------
+// For five steps or longer sentences, where boxes side by side would break words.
+.flow.is-steps ul {
+  display: block;
+  counter-reset: step;
+}
+
+main.content .flow.is-steps li {
+  padding: 0 0 1.05rem 2.75rem;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  counter-increment: step;
+
+  strong {
+    display: block;
+    margin-bottom: 0.05rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--pi-ink);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.flow.is-steps li::before,
+.flow.is-steps li + li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: none;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 2px solid var(--pi-mark);
+  border-radius: 50%;
+  background: var(--pi-surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--pi-ink);
+}
+
+.flow.is-steps li::after {
+  content: "";
+  position: absolute;
+  left: calc(0.9rem - 1px);
+  top: 1.95rem;
+  bottom: 0.2rem;
+  border-left: 2px solid var(--pi-mark-ctx);
+}
+
+.flow.is-steps li:last-child::after {
+  display: none;
+}
+
+.flow.is-steps.last-after li:last-child::before {
+  border-style: dashed;
+}
+
+// ---------- Slope chart (inline SVG, .slope) ----------
+.slope {
+  display: block;
+  width: 100%;
+  max-width: 25rem;
+  height: auto;
+  margin: 0 auto;
+  font-family: "Inter", system-ui, sans-serif;
+
+  text {
+    fill: var(--pi-ink);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hd {
+    font-weight: 600;
+  }
+
+  .mu {
+    fill: var(--pi-muted);
+  }
+
+  text.em {
+    font-weight: 700;
+    fill: var(--pi-ink);
+  }
+
+  .ln {
+    fill: none;
+    stroke: var(--pi-mark-ctx);
+    stroke-width: 1.4;
+  }
+
+  .ln.em {
+    stroke: var(--pi-mark);
+    stroke-width: 3;
+  }
+
+  .pt {
+    fill: var(--pi-mark-ctx);
+  }
+
+  .pt.em {
+    fill: var(--pi-mark);
+  }
+}
+
+// A data table inside a figure frame.
+.fig details.fig-data {
+  margin: 0.9rem 0 0;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: 0.2rem 0.4rem;
+    text-align: right;
+    border-bottom: 1px solid var(--pi-rule);
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--pi-muted);
+  }
+
+  th:first-child,
+  td:first-child {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+}
+
+.fig-note a {
+  color: var(--pi-ink);
+  text-decoration: underline;
 }
 
 // ---------- Reading aids around a figure ----------
@@ -300,6 +540,30 @@ dl.facts {
   }
 }
 
+// A short glossary: the .facts list with plain-case terms.
+.facts.glossary dl {
+  grid-template-columns: 11rem minmax(0, 1fr);
+
+  dt {
+    font-size: 0.86rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--pi-ink);
+  }
+
+  dd {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+}
+
+// A section label that opens a new part of a long page.
+main.content h3.section-label.chapter {
+  margin-top: 3rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--pi-rule);
+}
+
 // ---------- Home: a figure inside a work item ----------
 .work-item .fig {
   margin: 0.9rem 0 0.9rem;
@@ -322,6 +586,10 @@ dl.facts {
 
 // ---------- Small screens ----------
 @media (max-width: 575.98px) {
+  .fig {
+    padding: 0.95rem 0.85rem 0.85rem;
+  }
+
   .meter p,
   .interval p,
   .i-axis p {
@@ -331,6 +599,39 @@ dl.facts {
 
   .m-name {
     grid-column: 1 / -1;
+  }
+
+  // Interval rows: name and value on one line, the plot full width below, so the axis keeps its room.
+  .interval p {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name val" "plot plot";
+    align-items: end;
+  }
+
+  .interval .m-name {
+    grid-area: name;
+    align-self: center;
+  }
+
+  .interval .m-val {
+    grid-area: val;
+  }
+
+  .interval .m-sub {
+    display: inline;
+    margin-left: 0.4rem;
+  }
+
+  .interval .i-plot {
+    grid-area: plot;
+  }
+
+  .i-axis p {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .i-axis .m-name {
+    display: none;
   }
 
   .i-axis .i-unit {
@@ -345,5 +646,9 @@ dl.facts {
     dd {
       margin-bottom: 0.6rem;
     }
+  }
+
+  .facts.glossary dl {
+    grid-template-columns: 1fr;
   }
 }
