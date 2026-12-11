@@ -167,12 +167,15 @@
   }
 }
 
+// 2px in ink and longer than the bar, so it stays visible where it crosses the accent fill in both themes.
 .m-ref {
   position: absolute;
-  top: -4px;
-  bottom: -4px;
+  z-index: 1;
+  top: -6px;
+  bottom: -6px;
   left: calc(var(--ref) * 1%);
-  border-left: 1px dashed var(--pi-muted);
+  margin-left: -1px;
+  border-left: 2px dashed var(--pi-ink);
 }
 
 // ---------- Interval: an estimate and its interval on a shared axis ----------
@@ -460,10 +463,25 @@ main.content .flow.is-steps li {
     color: var(--pi-muted);
   }
 
+  // Names break at their hyphens first (break-word, unlike anywhere, keeps the longest segment as the column's
+  // minimum width, so the number columns cannot squeeze the names to one letter per line on a phone).
   th:first-child,
   td:first-child {
     text-align: left;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: 0.72rem;
+
+    table {
+      font-size: 0.72rem;
+    }
+
+    th,
+    td {
+      padding: 0.2rem 0.2rem;
+    }
   }
 }
 
