@@ -44,9 +44,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-66cdc12b34ad9e69a1b4aa9760b40221.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-564958f89fe4bc66afabda95f17da745.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f0c81cfbca6e9afe633f1e933b47e46b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-564958f89fe4bc66afabda95f17da745.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dd0d2c3b167762bb007345920ea93642.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-583eb6f7f04c42877822fb2acf404a88.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dd0d2c3b167762bb007345920ea93642.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -279,6 +279,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./research.html"> 
 <span class="menu-text">Research</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -354,8 +358,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
   </div>
   <div class="about-contents"><div id="hero">
+<p>AI models are now often graded by other AI models, called LLM judges. My master’s thesis at TU Berlin set out to evaluate LLMs per domain and ended up measuring the judge instead: on MMLU-Pro, a multiple-choice exam benchmark, it did no better than always picking the stronger model. AI coding agents then carried the work further under my direction, on published results of 12 to 342 models, with registered tests and an audit of the thesis that I published as an errata page.</p>
+<p>In one registered test, two LLM judges (<a href="./research.html#w-judge-recipe">one recipe each</a>: one model with one fixed prompt) compared answers to MMLU-Pro questions where exactly one of the two answers was right. The judges were also given an answer sheet that gave only a final answer. Some of those sheets were made wrong on purpose. The answer key, the benchmark’s stored answer, was used only to score the judges afterwards. When the sheet named the wrong answer, both judges agreed with the answer key far less often than when it named the right one: on this evidence, both defer to the sheet over the content of the answers. Another lesson: on answers stored by a public leaderboard, changing only the program that marks the answers reordered the models, mostly because the stored one rejected some answer formats.</p>
 <p>I taught myself to program in Java, writing Minecraft mods and then a whole server network, long before engineering school gave me the theory.</p>
-<p>My master’s thesis at TU Berlin was about LLM evaluation, and it ended up being a measurement of an LLM judge: on MMLU-Pro, the judge did no better than always picking the stronger model, and it often missed the right answer when the weaker model had it. The follow-up after it was carried out by AI coding agents on my call, on published results of 12 to 342 models, and it taught me how fragile a score can be: on answers stored by a public leaderboard, changing nothing but the answer scorer reordered the models, mostly because the stored scorer could not read some answer formats.</p>
 <p>Alongside that, I’ve been freelancing since 2021, in development and Linux infrastructure.</p>
 <p>I’m looking for a full-time role in AI evaluation, research engineering or infrastructure, in Paris or remote, and I can start now.</p>
 </div></div>
@@ -364,43 +369,72 @@ ul.task-list li input[type="checkbox"] {
 <section id="selected-work" class="level2">
 <h2 data-anchor-id="selected-work">Selected work</h2>
 <div class="work-item">
-<p><span class="work-meta">M.Sc. thesis and follow-up · Technische Universität Berlin · 2026</span></p>
-<section id="taxoarena-per-domain-llm-evaluation" class="level3">
-<h3 data-anchor-id="taxoarena-per-domain-llm-evaluation"><a href="./research.html">TaxoArena: per-domain LLM evaluation</a></h3>
-<p>When does scoring language models per domain change which model you should use, or which comparison you can trust, compared with one pooled leaderboard?</p>
+<p><span class="work-meta">M.Sc. thesis, TU Berlin, and follow-up · 2026</span></p>
+<section id="taxoarena-an-llm-judge-against-a-rule-that-never-reads-the-answers" class="level3">
+<h3 data-anchor-id="taxoarena-an-llm-judge-against-a-rule-that-never-reads-the-answers"><a href="./research.html">TaxoArena: an LLM judge against a rule that never reads the answers</a></h3>
+<p>An arena where an LLM judge compares the answers of two models, and a measurement of that judge against the answer key. Where it named a winner, the judge agreed with the key about as often as a rule that never reads the answers, like a marker who sides with the usual top student without opening the paper; counting its ties, it did worse. In a later registered test, two judges (one recipe each) given an answer-only sheet made wrong on purpose deferred to it, on MMLU-Pro questions with exactly one right answer (<a href="./research.html#key-dose">more</a>).</p>
+<div class="fig">
+<p><span class="fig-title">The judge matched the rule where it named a winner, and fell below it once its ties count <span class="fig-sub">Agreement with the answer key, MMLU-Pro comparisons with exactly one right answer</span></span></p>
+<div class="meter">
+<p><span class="m-name">LLM judge, where it named a winner <span class="m-sub">2,227 of 2,590</span></span> <span class="m-track"><span class="m-fill" style="--v:86.0" title="LLM judge: 2,227 of 2,590 comparisons"></span></span> <span class="m-val">86.0%</span></p>
+</div>
+<div class="meter">
+<p><span class="m-name">Rule: pick the stronger model, same comparisons <span class="m-sub">2,208 of 2,590</span></span> <span class="m-track"><span class="m-fill ctx" style="--v:85.3" title="Rule: 2,208 of the same 2,590 comparisons"></span></span> <span class="m-val">85.3%</span></p>
+</div>
+<div class="meter">
+<p><span class="m-name">Judge, a tie counts as a miss <span class="m-sub">2,227 of 2,978</span></span> <span class="m-track"><span class="m-fill" style="--v:74.8" title="Judge: 2,227 of all 2,978 comparisons, a tie counted as a miss"></span></span> <span class="m-val">74.8%</span></p>
+</div>
+<div class="meter">
+<p><span class="m-name">Rule, all comparisons <span class="m-sub">2,488 of 2,978</span></span> <span class="m-track"><span class="m-fill ctx" style="--v:83.5" title="Rule: 2,488 of all 2,978 comparisons"></span></span> <span class="m-val">83.5%</span></p>
+</div>
+<p><span class="fig-note">MMLU-Pro (a multiple-choice exam benchmark), eight models, one judge, one seed; not registered; not a held-out split (<a href="./thesis-errata.html">errata</a>). Where it named a winner, judge minus rule +0.7 points, 95% interval −1.1 to +2.5 (within chance).</span></p>
+</div>
 <div class="work-tags">
 <ul>
 <li>Kotlin</li>
 <li>Python</li>
 <li>Negative results reported</li>
-<li>95% intervals</li>
+<li>Registered follow-up tests</li>
+<li>Own-thesis audit</li>
 </ul>
 </div>
-<p><span class="work-links"><a href="./research.html">Summary and results</a> · <a href="https://github.com/0ctave/taxoarena">Code and public record</a></span></p>
+<p><span class="work-links"><a href="./research.html">Results, figure by figure</a> · <a href="./thesis-errata.html">Errata</a> · <a href="https://github.com/0ctave/taxoarena">Code and public record</a></span></p>
 </section>
 </div>
 <div class="work-item">
 <p><span class="work-meta">Open-source project · 2026</span></p>
 <section id="ward-face-unlock-for-linux" class="level3">
-<h3 data-anchor-id="ward-face-unlock-for-linux"><a href="https://github.com/0ctave/ward">Ward: face unlock for Linux</a></h3>
-<p>Face unlock for login, sudo and system prompts, built for privacy: the face data stays on the machine. It uses IR and RGB cameras, an anti-spoofing CNN that runs on the device, and a password fallback that always works. A GTK 4 app and a CLI, built with Claude Code. Each version tag is published by GitHub Actions to Fedora COPR and the Ubuntu PPA, and it is tested on five distributions.</p>
+<h3 data-anchor-id="ward-face-unlock-for-linux"><a href="./projects.html#ward">Ward: face unlock for Linux</a></h3>
+<p>Face unlock for login, sudo and system prompts, built for privacy: the face data stays on the machine.</p>
+<div class="fig">
+<p><span class="fig-title">From the cameras to the unlock</span></p>
+<div class="flow">
+<ul>
+<li><strong>Cameras</strong> Infrared and RGB images of the face</li>
+<li><strong>On the device</strong> Face recognition, plus a check meant to tell a real face from a photo</li>
+<li><strong>Unlock</strong> Login, sudo and system prompts</li>
+</ul>
+</div>
+<p><span class="fig-note">The password always works as a fallback.</span></p>
+</div>
 <div class="work-tags">
 <ul>
 <li>Python</li>
 <li>OpenCV</li>
+<li>dlib</li>
 <li>ONNX Runtime</li>
 <li>Linux packaging</li>
 </ul>
 </div>
-<p><span class="work-links"><a href="https://github.com/0ctave/ward">Code</a></span></p>
+<p><span class="work-links"><a href="./projects.html#ward">How it works</a> · <a href="https://github.com/0ctave/ward">Code</a></span></p>
 </section>
 </div>
 <div class="work-item">
 <p><span class="work-meta">Open-source contribution · 2025</span></p>
 <section id="eclipse-lmos-arc" class="level3">
-<h3 data-anchor-id="eclipse-lmos-arc"><a href="https://github.com/eclipse-lmos/arc/pull/337">Eclipse LMOS Arc</a></h3>
-<p>Upgraded this Eclipse Foundation agent framework from LangChain4j 0.36 to 1.8, adapting the code across 15 files; merged upstream. I also proposed an architecture for multi-agent systems in its DSL.</p>
-<p><span class="work-links"><a href="https://github.com/eclipse-lmos/arc/pull/337">Pull request</a> · <a href="https://github.com/eclipse-lmos/arc/discussions/344">Proposal</a></span></p>
+<h3 data-anchor-id="eclipse-lmos-arc"><a href="./projects.html#eclipse-lmos-arc">Eclipse LMOS Arc</a></h3>
+<p>Upgraded the LangChain4j integration of this Eclipse Foundation agent framework from 0.36 to 1.8, adapting the code across 15 files; merged upstream. I also proposed an architecture for multi-agent systems in its DSL.</p>
+<p><span class="work-links"><a href="./projects.html#eclipse-lmos-arc">What I changed</a> · <a href="https://github.com/eclipse-lmos/arc/pull/337">Pull request</a> · <a href="https://github.com/eclipse-lmos/arc/discussions/344">Proposal</a></span></p>
 </section>
 </div>
 
@@ -408,7 +442,7 @@ ul.task-list li input[type="checkbox"] {
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

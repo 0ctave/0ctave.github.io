@@ -46,9 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-66cdc12b34ad9e69a1b4aa9760b40221.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-564958f89fe4bc66afabda95f17da745.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f0c81cfbca6e9afe633f1e933b47e46b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-564958f89fe4bc66afabda95f17da745.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dd0d2c3b167762bb007345920ea93642.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-583eb6f7f04c42877822fb2acf404a88.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dd0d2c3b167762bb007345920ea93642.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -281,6 +281,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./research.html"> 
 <span class="menu-text">Research</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -357,20 +361,33 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><span class="page-meta">Errata to <em>Query-Adaptive Multidimensional Ranking for Agents in Dynamic Domains</em> (TaxoArena), M.Sc. thesis, TU Berlin, build of 2 August 2026. Written 17 November 2026.</span></p>
+<p><span class="page-meta">Errata to <em>Query-Adaptive Multidimensional Ranking for Agents in Dynamic Domains</em> (TaxoArena), TU Berlin. Written 17 November 2026.</span></p>
+<p>Summary of results: <a href="./research.html">Research</a> · Terms: <a href="./research.html#words">Words used on Research</a></p>
 <p>This page corrects the <a href="files/thesis.pdf">thesis PDF</a>. Page numbers are the printed ones.</p>
 <p>Every figure below was recomputed from the thesis’s own stored data, code and logs; no model was called. Most recomputations are descriptive readouts that were not registered in advance, and they are labelled as such. Where a later experiment is cited, it is marked <em>[history, not evidence]</em>, because it ran on the same question pool as the thesis’s batch. The thesis’s text is unchanged; where this page and the thesis differ, this page applies.</p>
+<div class="plain-box">
+<p><strong>In plain words.</strong> The thesis said its test questions were kept apart from earlier steps; most were not, and for many the judge model had seen the right option marked while writing its marking guides. The judge was not better than a simple rule that never reads the answers. Several claims were stated more strongly than the evidence allows. What still holds is listed at the end.</p>
+</div>
 <section id="in-brief" class="level2">
 <h2 class="anchored" data-anchor-id="in-brief">In brief</h2>
 <ul>
 <li><strong>Hold-out.</strong> The arena did not judge held-out questions. 70.4% of the judged questions were construction questions, and 42.7% had been shown, with the correct option marked, to the model that wrote the rubric judging them. The checks the thesis cites could not have detected this.</li>
 <li><strong>Missing text.</strong> No model in the final batch had missing response text. Appendix D.3’s description of the six excluded models is wrong. One model’s bare answers explain one of the four ranking misses.</li>
 <li><strong>Judge versus a simple rule.</strong> On the same comparisons, the judge agrees with the answer key no more often than always picking the more accurate model (86.0% against 85.3%). The claim that the verdicts track “answer correctness rather than reasoning quality” is overstated.</li>
-<li><strong>The two arms.</strong> They differ in a bundle of prompt, format, parser and run order, not only in the rubric. The bundle included anti-tie instructions and a developer comment that the thesis does not print.</li>
+<li><strong>The two arms</strong> (the two judging setups). They differ in a bundle of prompt, format, parser and run order, not only in the rubric. The bundle included anti-tie instructions and a developer comment that the thesis does not print.</li>
 <li><strong>Parse failures and “abstention”.</strong> Parse failures were counted, not silently dropped, and they cannot explain the arm difference. The “abstentions” are disagreements between the two presentation orders.</li>
 <li><strong>Pre-registration.</strong> It holds for P3 and for P2’s random-arm predictions. The granularity null (P1) was planned in advance but not pre-registered. The reported eight-model batch was not registered.</li>
 <li><strong>Length.</strong> The tie signature does not rule out length or worked reasoning as a main driver of the verdicts.</li>
 <li><strong>Other corrections.</strong> The two arms rank identically in six of eight domains, not seven. Smaller corrections are listed in section 8.</li>
+</ul>
+<p>See also <a href="#what-still-holds">what still holds</a> and <a href="#how-this-was-checked">how this was checked</a>.</p>
+<p><strong>Terms used here.</strong></p>
+<ul>
+<li><em>Arm</em>: one of the two judging setups (the topic-rubric “cell-scoped” arm and the generic-prompt arm).</li>
+<li><em>Committed</em>: the judge named a winner (the same answer in both presentation orders).</li>
+<li><em>Key-decidable</em>: the answer key marks exactly one of the two answers right.</li>
+<li><em>Construction questions</em>: questions used to build the topic tree.</li>
+<li><em>Rubric induction</em>: the step in which the judge model wrote the marking guides (rubrics) from example questions.</li>
 </ul>
 </section>
 <section id="the-judged-questions-were-not-held-out-from-construction-or-rubric-writing" class="level2">
@@ -425,6 +442,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p><strong>Effect on the results.</strong> One of the four misses behind 196/200 comes from bare answers, not from a near-tie. In law, arx_0314 against gpt-4o is a pair the key separates firmly (45 to 15 discordant questions). Yet gpt-4o won 33 of the 35 comparisons in which arx_0314’s answer was bare.</p>
 <p>Leaving out every comparison with a bare side (descriptive, not registered):</p>
+<div class="stack-sm cols-measure">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -461,6 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <p>The conclusions of §5.2.1–5.2.3 stand, apart from two corrections:</p>
 <ul>
 <li>The near-tie explanation in §5.2.1 does not hold for the law miss.</li>
@@ -475,7 +494,7 @@ ul.task-list li input[type="checkbox"] {
 <li>On the same 2,590 comparisons the rule scores 85.3%. The judge’s 0.7-point lead is not significant (216 against 197 discordant comparisons, exact McNemar p = 0.38; 95% interval −1.1 to +2.5 points with questions as clusters).</li>
 <li>On all 2,978 decidable comparisons the judge scores below the rule: counting a tie as a miss, 74.8% against 83.5%; counting a tie as half a win, 81.3%, with a 95% interval for the difference of −4.0 to −0.5 points.</li>
 </ul>
-<p><strong>When the weaker model is right.</strong> The judge’s 56.5% (216 of 382; exact 95% interval 51.4–61.6%) rules out a pure strength prior, which would score 0%. It is still only 6.5 points above the 50% of a judge with no information about correctness. A descriptive length readout (not registered) puts the whole excess where the correct response is the longer one: 76.1% (140 of 184) against 38.4% (76 of 198) where it is the shorter. The judge never sees model names, so any strength prior can act only through the response text.</p>
+<p><strong>When the weaker model is right.</strong> The judge’s 56.5% (216 of 382; exact 95% interval 51.4–61.6%) rules out a pure strength prior, which would score 0%. It is still only 6.5 points above the 50% of a judge with no information about correctness. A descriptive length readout (not registered) puts the whole excess where the correct response is the longer one: 76.1% (140 of 184) against 38.4% (76 of 198) where it is the shorter. The judge’s prompt never contained model names (the answers were labelled Model A and Model B), so any strength prior can act only through the response text.</p>
 <p><strong>What the five measurements can and cannot show.</strong> The tie signature (Table 5.4) shows that some correctness information enters the verdicts. But none of the five measurements of §5.2.9 can tell checking the stated answers apart from recalling the public benchmark’s key (§6.4.3). Only two of them are partial controls, and the options-blind arm (P5) was never run.</p>
 <p>§5.2.9 and §6.1 already call the account a hypothesis or an inference. The Abstract, §1.4, §5.2.3, Table 5.11 and §6.5 state it as established. These phrases should all be replaced by the sentence below:</p>
 <ul>
@@ -519,6 +538,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="what-pre-registered-covers">6. What “pre-registered” covers</h2>
 <p>The registration commits are independently dated by GitHub’s server-side push log, but run times come from the project’s own databases and logs. No registration is shown to have been publicly visible before its run: the repository was public by 2 August 2026 at the latest, and its visibility in July is unknown. On that record:</p>
 <p><em>Note added on 10 December 2026: the repository was republished on 10 December 2026 as a single snapshot. The commits and push dates cited in this section belong to the development history, which is archived privately and is available on request.</em></p>
+<div class="stack-sm">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -557,6 +577,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <p>Further corrections:</p>
 <ul>
 <li>Appendix A.3’s “every amendment predating the runs it governs” (p.&nbsp;121) contradicts A.6, whose fifth addendum was written after seven runs had results.</li>
@@ -610,12 +631,12 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="how-this-was-checked" class="level2">
 <h2 class="anchored" data-anchor-id="how-this-was-checked">How this was checked</h2>
-<p>An audit run on 17 November 2026 (six researchers, five checkers, two classifiers and one claim-table checker, all of them AI agents working from the thesis’s stored data, code and logs, with no call to the judge or to any evaluated model). The claim-by-claim table for the Abstract, §1.4, Table 5.11 and §6.5 (223 rows) and the per-item evidence (file and line, commands and outputs) are kept with the run.</p>
+<p>The audit ran on 17 November 2026. Fourteen AI agents did it (six research agents, five checkers, two classifiers and a claim-table checker), working only from the thesis’s stored data, code and logs, with no call to the judge or to any evaluated model. The claim-by-claim table for the Abstract, §1.4, Table 5.11 and §6.5 (223 rows) and the per-item evidence (file and line, commands and outputs) are kept with the run.</p>
 
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
