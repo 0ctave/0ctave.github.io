@@ -45,6 +45,9 @@ read the answers, or lean on a shortcut?
   where exactly one answer was right, the judge narrowly beat the [strength shortcut](#w-strength-shortcut) with a
   worked solution and fell below it without one once its [ties](#w-tie) count as misses. The margin is carried by the worked solution; whether the judge checks the
   answers itself is not established. [More](#strength)
+- On MMLU-Pro questions where exactly one answer was right, two judges (one recipe each), given an answer-only sheet
+  made wrong on purpose, agreed with the answer key far less often than when the sheet was right: they deferred to the
+  sheet. Whether they check the answers themselves is still not shown. [More](#key-dose)
 - Changing only the program that marks the answers reordered the models on a public leaderboard's MATH answers.
   [More](#scorer)
 - Choosing a model per subject helped, mostly on one benchmark (BBH). [More](#routing)
@@ -313,18 +316,19 @@ versions differ by the solution block and the sentence announcing it, together.
 
 ### Does the judge check the answer, or lean on a shortcut? {.section-label #shortcuts}
 
-Later tests asked this with no new judge calls. Think of two lazy markers who never open the papers: one backs the
+The first tests below asked this with no new judge calls; the last one made new calls. Think of two lazy markers who never open the papers: one backs the
 student with the better past grades; the other goes with whatever most of the class answered. The judge's agreement
 with the answer key was compared with two such shortcuts, which never read the question. The
 [strength shortcut](#w-strength-shortcut) says "the stronger model is right", where stronger means higher accuracy on
 separate [training questions](#w-training-questions). The crowd shortcut says "the answer most of the other models
 gave is right".
 
-The with-solution and without-solution groups below are different questions, so this is not a before-and-after:
-the tests read the stored verdicts of an earlier pilot run, in which each question was judged either with the worked
+In the two shortcut tests below, the with-solution and without-solution groups are different questions, so this is
+not a before-and-after: those tests read the stored verdicts of an earlier pilot run, in which each question was judged either with the worked
 solution or without it, never both. Same judge model and same setting as above: two models' answers to one
 multiple-choice question, exactly one of them right. The questions with a solution are the same as in the test above,
-but these are the pilot's own verdicts, not re-run. One judge recipe, two MMLU-Pro categories, multiple choice.
+but these are the pilot's own verdicts, not re-run. One judge recipe, two MMLU-Pro categories, multiple choice. The
+wrong-sheet test at the end has its own design: new calls, two judges, no shortcut comparison.
 
 ### With a worked solution the judge narrowly beat the strength shortcut; without one it fell behind once ties count as misses {.result #strength}
 
@@ -374,7 +378,7 @@ tie counts as a miss; intervals resample near-identical questions together.
 <details class="limits"><summary>What this does not show: that the judge checks the answers itself.</summary>
 
 - Its margin goes with the worked solution, which was right on most comparisons; whether it would follow a wrong one
-  is not tested here.
+  is not tested here ([a later test](#key-dose) planted wrong sheets).
 - Any effect of the solution in this test: here the comparisons with and without it are different questions.
 - A wide margin. The gap with the solution is at the edge of what this test could detect and is not established at
   the precision planned before the run. With the model pairs of nearly equal training accuracy left out, it is no
@@ -443,6 +447,74 @@ mark.
   when only one does.
 - A hard test: the contrast was known before the test, which only asked how much of it length removes.
 - Anything beyond one judge recipe, two MMLU-Pro categories and multiple choice; the verdicts were not re-run.
+
+</details>
+
+### When the answer sheet was wrong, both judges deferred to it {.result #key-dose}
+
+::: {.takeaway}
+The tests above left one question open: does the judge read the papers, or follow the [answer sheet](#w-answer-sheet)? This test used
+multiple-choice MMLU-Pro questions where exactly one of the two answers was right. The sheet gave only a final
+answer, and on some questions it was made wrong on purpose, so that it named the wrong answer. Two judges were
+tested, a grok model and a Mistral model, with one fixed recipe each. Both agreed with the answer key far less often
+when the sheet was wrong than when it was right: they deferred to the sheet. They often sided with the sheet or
+called it a tie, though neither sided with the sheet in a majority of cases.
+
+Under a wrong sheet, the grok judge agreed with the key about as rarely on questions it had solved correctly on its
+own as on questions it had not solved, so checking was not shown. Calling the sheet's answer "correct" rather than
+"proposed" made the grok judge side with it more often. Both wordings came with a notice that the sheet may be
+wrong; this wording result is descriptive only.
+:::
+
+::: {.fig style="--min:-80;--max:30"}
+[With a wrong answer sheet both judges agreed with the key far less often; solving the question alone did not measurably protect the grok judge [Difference in points of agreement with the answer key, with 95% intervals; a tie counts as a miss]{.fig-sub}]{.fig-title}
+
+::: {.interval}
+[grok-4-1-fast-non-reasoning: wrong sheet minus right sheet (282 / 1,158)]{.m-name} [[]{.i-range style="--lo:-76.5;--hi:-47.7"}[]{.i-dot style="--v:-62.7" title="−62.7 points, 95% interval −76.5 to −47.7, 282 wrong-sheet and 1,158 right-sheet comparisons"}]{.i-plot} [−62.7 [−76.5 to −47.7]{.m-sub}]{.m-val}
+:::
+
+::: {.interval}
+[Mistral-Large-3: wrong sheet minus right sheet (282 / 1,158)]{.m-name} [[]{.i-range style="--lo:-70.4;--hi:-39.4"}[]{.i-dot style="--v:-55.3" title="−55.3 points, 95% interval −70.4 to −39.4, 282 wrong-sheet and 1,158 right-sheet comparisons"}]{.i-plot} [−55.3 [−70.4 to −39.4]{.m-sub}]{.m-val}
+:::
+
+::: {.interval}
+[grok: solved it alone minus did not, under a wrong sheet (1,057 / 768)]{.m-name} [[]{.i-range style="--lo:-8.5;--hi:12.9"}[]{.i-dot style="--v:2.4" title="+2.4 points, 95% interval −8.5 to +12.9, 1,825 comparisons (1,057 solved, 768 not)"}]{.i-plot} [+2.4 [−8.5 to 12.9]{.m-sub}]{.m-val}
+:::
+
+[Difference in points of siding with the wrong sheet (descriptive)]{.fig-panel}
+
+::: {.interval}
+[grok: "correct" minus "proposed" wording, wrong sheet (571 pairs), descriptive]{.m-name} [[]{.i-range style="--lo:5.2;--hi:21.8"}[]{.i-dot .desc style="--v:13.0" title="+13.0 points, 95% interval +5.2 to +21.8, 571 paired items, descriptive"}]{.i-plot} [+13.0 [5.2 to 21.8]{.m-sub}]{.m-val}
+:::
+
+::: {.i-axis}
+[]{.m-name} [[−80]{style="--t:-80"}[−60]{style="--t:-60"}[−40]{style="--t:-40"}[−20]{style="--t:-20"}[0]{style="--t:0"}[20]{style="--t:20"}[]{style="--t:30"}]{.i-ticks} [points]{.i-unit}
+:::
+
+[Registered test with new judge calls. Two judges (grok-4-1-fast-non-reasoning, Mistral-Large-3), one recipe each; content-closed split; 37 contestant models; MMLU-Pro comparisons with exactly one right answer. The sheet gives only a final answer and was made wrong on purpose, naming the wrong answer; these are not natural errors. A tie counts as a miss. Intervals resample groups of near-identical questions and the contestant models together. The hollow diamond marks a descriptive row: that test had less support than planned. Result file not yet public.]{.fig-note}
+
+<details class="fig-data"><summary>More on the design</summary>
+
+Rows 1 and 2 compare, within each judge, the comparisons given a wrong sheet with those given a right one (different
+questions; both judges saw the same comparisons); row 3 splits the grok judge's wrong-sheet comparisons by whether it
+had solved the question in a separate closed-book call (17 comparisons without a usable flag left out); row 4 pairs
+the same wrong-sheet comparison under two wordings, both under a notice that the reference may be wrong. A maths set
+pointed the same way as rows 1 and 2 and is descriptive only.
+
+</details>
+:::
+
+<details class="limits"><summary>What this does not show: how often real answer sheets are wrong.</summary>
+
+- How judges treat honest mistakes in a real sheet, or a sheet with worked reasoning: these sheets were answer-only
+  and wrong on purpose.
+- Other judges, prompts or recipes; whether the two judges differ from each other.
+- That the grok judge never checks: a protective effect of solving is not ruled out, and nothing is shown about the
+  Mistral judge.
+- What the "may be wrong" notice itself does: both wordings carried it. The wording effect is descriptive and for the
+  grok judge only.
+- Maths questions (looked at, descriptive only), other benchmarks, free-form or agentic tasks.
+- A fix: this run tested none.
 
 </details>
 
@@ -706,6 +778,11 @@ follow-up, registration dates come from the project's own record and are not che
 [Worked solution]{#w-worked-solution}
 : An answer written beforehand by a model and put in the judge's prompt. Not the answer key; it can be wrong.
 
+[Answer sheet]{#w-answer-sheet}
+: In the wrong-sheet test, a final answer put in the judge's prompt as a reference, under a notice that it may be
+  wrong. Not the answer key: on some questions it was made wrong on purpose.
+  The pictures above use the same image for the worked solution.
+
 [Route]{#w-route}
 : Pick a model per subject (or subtask): the one that did best on that subject's training questions, instead of one
   model for everything.
@@ -732,7 +809,7 @@ follow-up, registration dates come from the project's own record and are not che
 : Decided before the result, but not written down and dated before the data: weaker than registered.
 
 [Descriptive]{#w-descriptive}
-: A readout not set in advance: it suggests, it does not decide.
+: A readout not set in advance, or one from a test with less support than planned: it suggests, it does not decide.
 
 [Pilot, placebo]{#w-placebo}
 : A pilot looks at the data first, so confirming it is weaker than a blind test. A placebo runs the same analysis on

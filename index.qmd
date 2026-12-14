@@ -78,7 +78,9 @@ can start now.
 
 An arena where an LLM judge compares the answers of two models, and a measurement of that judge against the answer
 key. Where it named a winner, the judge agreed with the key about as often as a rule that never reads the answers,
-like a marker who sides with the usual top student without opening the paper; counting its ties, it did worse.
+like a marker who sides with the usual top student without opening the paper; counting its ties, it did worse. In a
+later registered test, two judges (one recipe each) given an answer-only sheet made wrong on purpose deferred to
+it, on MMLU-Pro questions with exactly one right answer ([more](research.qmd#key-dose)).
 
 ::: {.fig}
 [The judge matched the rule where it named a winner, and fell below it once its ties count [Agreement with the answer key, MMLU-Pro comparisons with exactly one right answer]{.fig-sub}]{.fig-title}
