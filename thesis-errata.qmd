@@ -3,8 +3,10 @@ title: "Thesis errata"
 description: "Corrections to the TaxoArena M.Sc. thesis (build of 2 August 2026)"
 ---
 
-[Errata to *Query-Adaptive Multidimensional Ranking for Agents in Dynamic Domains* (TaxoArena), M.Sc. thesis, TU Berlin,
-build of 2 August 2026. Written 17 November 2026.]{.page-meta}
+[Errata to *Query-Adaptive Multidimensional Ranking for Agents in Dynamic Domains* (TaxoArena), TU Berlin. Written
+17 November 2026.]{.page-meta}
+
+Summary of results: [Research](research.qmd) · Terms: [Words used on Research](research.qmd#words)
 
 This page corrects the [thesis PDF](files/thesis.pdf). Page numbers are the printed ones.
 
@@ -12,6 +14,13 @@ Every figure below was recomputed from the thesis's own stored data, code and lo
 recomputations are descriptive readouts that were not registered in advance, and they are labelled as such. Where a
 later experiment is cited, it is marked *[history, not evidence]*, because it ran on the same question pool as the
 thesis's batch. The thesis's text is unchanged; where this page and the thesis differ, this page applies.
+
+::: {.plain-box}
+**In plain words.** The thesis said its test questions were kept apart from earlier steps; most were not, and for
+many the judge model had seen the right option marked while writing its marking guides. The judge was not better than
+a simple rule that never reads the answers. Several claims were stated more strongly than the evidence allows. What
+still holds is listed at the end.
+:::
 
 ## In brief
 
@@ -23,7 +32,7 @@ thesis's batch. The thesis's text is unchanged; where this page and the thesis d
 - **Judge versus a simple rule.** On the same comparisons, the judge agrees with the answer key no more often than
   always picking the more accurate model (86.0% against 85.3%). The claim that the verdicts track "answer correctness
   rather than reasoning quality" is overstated.
-- **The two arms.** They differ in a bundle of prompt, format, parser and run order, not only in the rubric. The
+- **The two arms** (the two judging setups). They differ in a bundle of prompt, format, parser and run order, not only in the rubric. The
   bundle included anti-tie instructions and a developer comment that the thesis does not print.
 - **Parse failures and "abstention".** Parse failures were counted, not silently dropped, and they cannot explain
   the arm difference. The "abstentions" are disagreements between the two presentation orders.
@@ -32,6 +41,16 @@ thesis's batch. The thesis's text is unchanged; where this page and the thesis d
 - **Length.** The tie signature does not rule out length or worked reasoning as a main driver of the verdicts.
 - **Other corrections.** The two arms rank identically in six of eight domains, not seven. Smaller corrections are
   listed in section 8.
+
+See also [what still holds](#what-still-holds) and [how this was checked](#how-this-was-checked).
+
+**Terms used here.**
+
+- *Arm*: one of the two judging setups (the topic-rubric "cell-scoped" arm and the generic-prompt arm).
+- *Committed*: the judge named a winner (the same answer in both presentation orders).
+- *Key-decidable*: the answer key marks exactly one of the two answers right.
+- *Construction questions*: questions used to build the topic tree.
+- *Rubric induction*: the step in which the judge model wrote the marking guides (rubrics) from example questions.
 
 ## 1. The judged questions were not held out from construction or rubric writing
 
@@ -119,12 +138,14 @@ the 35 comparisons in which arx_0314's answer was bare.
 
 Leaving out every comparison with a bare side (descriptive, not registered):
 
+::: {.stack-sm .cols-measure}
 | measure | as printed | without bare sides |
 |---|---|---|
 | decidable pairs ordered as the key | 196/200 | 197/200 (a different set of misses) |
 | agreement with the key | 86.0% | 88.7% |
 | correct answer from the stronger model | 91.1% | 94.4% |
 | correct answer from the weaker model | 56.5% | 53.6% (95% CI 47.7–59.8%) |
+:::
 
 The conclusions of §5.2.1–5.2.3 stand, apart from two corrections:
 
@@ -238,6 +259,7 @@ repository was public by 2 August 2026 at the latest, and its visibility in July
 and push dates cited in this section belong to the development history, which is archived privately and is available
 on request.*
 
+::: {.stack-sm}
 | registration | status |
 |---|---|
 | P3, identification-cost bands | **Pre-registered.** On GitHub on 27 July 2026, 11:02 UTC, four days before the batch they are applied to. |
@@ -246,6 +268,7 @@ on request.*
 | P4, rubric vs generic baseline (RQ2) | **Design registered; the reported batch is not.** The design and void conditions were registered for a twelve-model batch that was later withdrawn. The decision threshold was withdrawn on 31 July. The registered secondary outcome was promoted to primary while the batch was running. The abstention difference had no registered prediction. The settled eight-model batch is an unregistered replication. |
 | P5, options-blind arm | **Registered; never run.** |
 | The domain screen and leaf-substructure null (App. C.4, "registered direction") | **No registration found.** |
+:::
 
 Further corrections:
 
@@ -335,8 +358,8 @@ Cross-references: the length limitation is cross-referenced as §6.4.4 on pp. 36
   value, and one seed.
 
 ## How this was checked
-An audit run on 17 November 2026 (six researchers, five checkers, two classifiers and one claim-table checker, all of
-them AI agents working from the thesis's stored data, code and logs, with no call to the judge or to any evaluated
-model). The
-claim-by-claim table for the Abstract, §1.4, Table 5.11 and §6.5 (223 rows) and the per-item evidence (file and line,
+
+The audit ran on 17 November 2026. Fourteen AI agents did it (six research agents, five checkers, two classifiers
+and a claim-table checker), working only from the thesis's stored data, code and logs, with no call to the judge or
+to any evaluated model. The claim-by-claim table for the Abstract, §1.4, Table 5.11 and §6.5 (223 rows) and the per-item evidence (file and line,
 commands and outputs) are kept with the run.

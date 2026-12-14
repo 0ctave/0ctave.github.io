@@ -41,6 +41,9 @@
 //   .facts.glossary  the .facts list with plain-case terms, for a short glossary
 //   h3.section-label.chapter  a section label that opens a new part of the page (2px rule above, ink, larger
 //               than the plain muted .section-label, so the page reads chapter > result heading > label)
+// Critique round (2026-12-14): .fig-sub (muted second title line), .fig.is-pending (frame with no chart yet),
+//   .m-ref[data-label] (label above the reference line), .i-dot.alt (second scored arm: ring with a centre dot),
+//   .i-axis.m-axis (0-100 axis under meters), <details class="limits"> (folded limits with a visible summary).
 // Fix round 1 (2026-12-11): grey --pi-mark-ctx raised to 3:1 on the track in both themes; .i-range 4px; zero line
 // 2px with a fainter baseline; interval value column 9.5rem with the bounds inline at every width.
 //
@@ -70,6 +73,15 @@
     color: var(--pi-ink);
   }
 
+  // Two-part title: the reading in bold, then metric, unit and n in a muted second line.
+  .fig-sub {
+    display: block;
+    margin-top: 0.15rem;
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: var(--pi-muted);
+  }
+
   .fig-note {
     display: block;
     margin-top: 0.85rem;
@@ -80,6 +92,27 @@
     line-height: 1.45;
     color: var(--pi-muted);
   }
+}
+
+// A frame that holds no chart yet (results not published): dashed, no surface, muted title.
+.fig.is-pending {
+  background: transparent;
+  border: 1px dashed var(--pi-rule);
+  padding: 0.8rem 1rem;
+
+  .fig-title {
+    font-weight: 500;
+    color: var(--pi-muted);
+    margin-bottom: 0.5rem;
+  }
+}
+
+// Secondary statistics folded under a figure note.
+.fig details.fig-data p {
+  margin: 0.35rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--pi-muted);
 }
 
 // ---------- Shared row: name | plot | value ----------
@@ -192,6 +225,35 @@
   left: calc(var(--ref) * 1%);
   margin-left: -1px;
   border-left: 2px dashed var(--pi-ink);
+
+  // Optional label above the line: []{.m-ref style="--ref:50" data-label="coin toss, 50%"}
+  &[data-label]::before {
+    content: attr(data-label);
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    transform: translateX(-50%);
+    padding-bottom: 0.1rem;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--pi-muted);
+  }
+}
+
+.meter:has(.m-ref[data-label]) {
+  margin-top: 1.5rem;
+}
+
+// On phones the label would sit on the row's sub-label line; the figure note names the mark instead.
+@media (max-width: 575.98px) {
+  .m-ref[data-label]::before {
+    display: none;
+  }
+
+  .meter:has(.m-ref[data-label]) {
+    margin-top: 0;
+  }
 }
 
 // ---------- Interval: an estimate and its interval on a shared axis ----------
@@ -252,6 +314,12 @@
     background: var(--pi-surface);
     box-shadow: inset 0 0 0 2px var(--pi-mark), 0 0 0 2px var(--pi-surface);
   }
+
+  // A second scored arm in the accent colour: a ring with a centre dot, so it differs from .no-ci (hollow).
+  &.alt {
+    background: radial-gradient(circle, var(--pi-mark) 0 2.5px, var(--pi-surface) 3px);
+    box-shadow: inset 0 0 0 2px var(--pi-mark), 0 0 0 2px var(--pi-surface);
+  }
 }
 
 // Bounds printed under the value.
@@ -285,10 +353,20 @@
     transform: none;
   }
 
+  // The last label ends at the axis end, so it never overflows into the value column.
+  .i-ticks span:last-child {
+    transform: translateX(-100%);
+  }
+
   .i-unit {
     font-size: 0.72rem;
     color: var(--pi-muted);
   }
+}
+
+// A 0-100 axis under meter rows: ::: {.i-axis .m-axis} on a frame with style="--max:100".
+.i-axis.m-axis p {
+  grid-template-columns: minmax(7.5rem, 13.5rem) minmax(0, 1fr) 4.2rem;
 }
 
 // ---------- Flow: steps joined by arrows ----------
@@ -520,6 +598,11 @@ main.content .flow.is-steps li {
   line-height: 1.55;
 }
 
+// A takeaway split into several paragraphs keeps a visible gap between them.
+.takeaway p + p {
+  margin-top: 0.7rem;
+}
+
 .limits {
   margin: 0.2rem 0 1.4rem;
   padding-left: 0.8rem;
@@ -540,10 +623,20 @@ main.content .flow.is-steps li {
   ul {
     margin: 0.3rem 0 0;
     padding-left: 1.1rem;
+    line-height: 1.45;
   }
 
-  li {
-    margin: 0.15rem 0;
+  li, main.content & li + li {
+    margin: 0.1rem 0;
+    line-height: 1.45;
+  }
+
+  // Folded version: <details class="limits"><summary>What this does not show: ...</summary> ... </details>
+  &:is(details) > summary {
+    margin: 0;
+  }
+  &:is(details)[open] > summary {
+    margin-bottom: 0.2rem;
   }
 
   ul + p {
@@ -696,8 +789,33 @@ main.content h3.section-label.chapter {
     display: none;
   }
 
+  .i-axis p {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
   .i-axis .i-unit {
-    display: none;
+    display: block;
+    text-align: right;
+  }
+
+  // A taller zero line in ink, so the zero still reads on a narrow plot.
+  .i-plot {
+    height: 26px;
+    background-image:
+      linear-gradient(var(--pi-ink), var(--pi-ink)),
+      linear-gradient(color-mix(in srgb, var(--pi-muted) 25%, transparent), color-mix(in srgb, var(--pi-muted) 25%, transparent));
+  }
+
+  .i-range { top: 11px; }
+  .i-dot { top: 7px; }
+
+  .limits p,
+  .limits li {
+    font-size: 0.82rem;
+  }
+
+  .i-axis.m-axis p {
+    grid-template-columns: minmax(0, 1fr) 4.2rem;
   }
 
   .facts dl,

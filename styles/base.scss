@@ -219,6 +219,86 @@ main.content h3.section-label {
   margin-bottom: 0.7rem;
 }
 
+// Chapters of a long page (Research): serif H2 in ink with a rule above. Results stay H3;
+// h3.section-label stays the small-caps label for labels inside a chapter.
+main.content h2.chapter,
+#quarto-document-content h2.chapter {
+  font-family: $font-family-serif;
+  font-size: 1.5rem;
+  color: var(--pi-ink);
+  margin-top: 3rem;
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--pi-rule);
+}
+
+// In-page contents and key-word lines under "In short" (Research), visible at every width.
+.contents {
+  font-family: $font-family-sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--pi-muted);
+  margin: 0.4rem 0 1.4rem;
+  p { margin: 0 0 0.35rem; }
+  .contents-label {
+    font-weight: 600;
+    color: var(--pi-ink);
+    margin-right: 0.3rem;
+  }
+}
+
+// "In plain words" box (Thesis errata).
+div.plain-box {
+  border: 1px solid var(--pi-rule);
+  border-left: 3px solid var(--pi-accent);
+  border-radius: 4px;
+  background: var(--pi-surface);
+  padding: 0.8rem 1rem;
+  margin: 1rem 0 1.6rem;
+  p { margin: 0; }
+  p + p { margin-top: 0.4rem; }
+}
+
+// Folded details (figure data tables and "What this does not show" lists): one summary style.
+details.fig-data > summary,
+details.limits > summary {
+  cursor: pointer;
+  font-family: $font-family-sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--pi-accent);
+  list-style: revert;   // keep the caret visible
+  &::marker { color: var(--pi-accent); }
+  &:focus-visible {
+    outline: 2px solid var(--pi-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+// Tables that stack into one block per row on phones (Thesis errata §2 and §6). Prefixes come from CSS only.
+@include media-breakpoint-down(sm) {
+  .stack-sm table,
+  .stack-sm thead,
+  .stack-sm tbody,
+  .stack-sm tr,
+  .stack-sm td {
+    display: block;
+    width: 100%;
+  }
+  .stack-sm thead { display: none; }
+  .stack-sm tr {
+    border-bottom: 1px solid var(--pi-rule);
+    padding: 0.5rem 0;
+  }
+  .stack-sm td {
+    border: none !important;
+    padding: 0.1rem 0 !important;
+  }
+  .stack-sm td:first-child { font-weight: 600; }
+  .stack-sm.cols-measure td:nth-child(2)::before { content: "As printed: "; color: var(--pi-muted); }
+  .stack-sm.cols-measure td:nth-child(3)::before { content: "Without bare sides: "; color: var(--pi-muted); }
+}
+
 blockquote {
   font-size: 1rem;
   border-left: 3px solid var(--pi-accent);
@@ -391,7 +471,17 @@ div.quarto-about-trestles {
     font-size: 1.3rem;
     margin: 0 0 0.45rem;
     a { color: var(--pi-ink); }
-    a:hover { color: var(--pi-accent); }
+    a:hover, a:focus-visible {
+      color: var(--pi-accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+    a:focus-visible {
+      outline: 2px solid var(--pi-accent);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
     .anchorjs-link { display: none; }
   }
 
@@ -627,4 +717,22 @@ footer.footer .nav-footer {
   .work-item {
     padding: 1.05rem 1.1rem 1rem;
   }
+}
+
+// ---------- Reduced motion and print ----------
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  // Folded lists print expanded.
+  details::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  details > summary { list-style: none; }
+  #quarto-header, #quarto-back-to-top, .quarto-back-to-top { display: none !important; }
 }

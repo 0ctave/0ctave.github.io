@@ -9,8 +9,7 @@ title: "Projects"
 [Open-source project · 2026 · Python, OpenCV, dlib, ONNX Runtime]{.page-meta}
 
 ::: {.lede}
-Face unlock for Linux: for login, sudo and system prompts. It is built for privacy, so the face data stays on the
-machine.
+Face unlock for Linux login, sudo and system prompts. It is built for privacy, so the face data stays on the machine.
 :::
 
 ### How it works {.section-label}
@@ -21,8 +20,9 @@ machine.
 ::: {.flow}
 - **Cameras** Infrared and RGB images of the face
 - **Recognition** Face recognition with dlib
-- **Anti-spoofing** A CNN (MiniFASNet) run on the device with ONNX Runtime
-- **Unlock** Login, sudo and system prompts, through PAM
+- **Anti-spoofing** A check meant to tell a live face from a photo (a small neural
+  network, MiniFASNet, run on the device with ONNX Runtime)
+- **Unlock** Login, sudo (administrator prompts) and system prompts, through PAM, Linux's standard login system
 :::
 
 [The face data stays on the machine. The password always works as a fallback.]{.fig-note}
@@ -41,7 +41,7 @@ How it ships
     version tag. It is tested on five distributions, with CI and CodeQL.
 
 How it was built
-:   With Claude Code.
+:   It was built with Claude Code.
 :::
 
 [[Code](https://github.com/0ctave/ward)]{.work-links}
@@ -51,17 +51,18 @@ How it was built
 [Open-source contribution · 2025 · Kotlin, LangChain4j]{.page-meta}
 
 ::: {.lede}
-Arc is an agent framework of the Eclipse Foundation. This was a voluntary contribution of my own.
+Arc is an agent framework of the Eclipse Foundation; I contributed to it as a volunteer.
 :::
 
 ::: {.facts}
 What I changed
-:   I upgraded Arc from LangChain4j 0.36 to 1.8 and adapted the code across 15 files. The pull request was merged
-    upstream.
+:   I upgraded Arc's LangChain4j integration from 0.36 to 1.8 (a major version), adapting the code across 15 files. The pull
+    request was merged upstream.
 
 What I proposed
-:   An architecture for multi-agent systems in the Arc DSL: tool-agents with typed input and output contracts
-    between agents, based on a wrapper I used in my own agents. It is a design proposal, not a merged change.
+:   A proposal for how several agents could hand work to each other with clearly defined inputs and outputs: in the
+    Arc DSL, tool-agents with typed input and output contracts between agents, based on a wrapper I used in my own
+    agents. It is a design proposal, not a merged change.
 :::
 
 [[Pull request](https://github.com/eclipse-lmos/arc/pull/337) · [Proposal](https://github.com/eclipse-lmos/arc/discussions/344)]{.work-links}

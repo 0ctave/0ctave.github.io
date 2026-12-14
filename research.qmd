@@ -1,11 +1,15 @@
 ---
 title: "Research"
+subtitle: "TaxoArena: per-domain LLM evaluation"
 toc-expand: true
+# Social and search cards only (not shown on the page); digit-free.
+open-graph:
+  description: "TaxoArena: a master's thesis that measured an LLM judge against a rule that never reads the answers, an audit of that thesis, and registered follow-up tests."
+twitter-card:
+  description: "TaxoArena: a master's thesis that measured an LLM judge against a rule that never reads the answers, an audit of that thesis, and registered follow-up tests."
 ---
 
-## TaxoArena: per-domain LLM evaluation
-
-[M.Sc. thesis, Technische Universität Berlin, August 2026 (Prof. Odej Kao's group). Grade 1.3. Then follow-up work on the same project, carried out by AI coding agents on my call.]{.page-meta}
+[M.Sc. thesis, Technische Universität Berlin, August 2026 (Prof. Odej Kao's group). Grade 1.3. Then follow-up work on the same project, carried out by AI coding agents under my direction.]{.page-meta}
 
 ::: {.lede}
 **Question.** When does scoring language models per domain change which model you should use, or which comparison
@@ -16,88 +20,127 @@ A class average of 14 out of 20 can come from a class where everyone is middling
 are strong in algebra and weak in geometry and the other half the reverse. The average is the same; the student you
 would ask about geometry is not. A leaderboard gives each model one such average.
 
-### In short {.section-label}
+To score models subject by subject without a person marking every answer, the thesis used an automatic grader:
+another AI model, called an LLM judge. Measuring that judge against the answer key became the main finding: does it
+read the answers, or lean on a shortcut?
 
-- I built an arena where an LLM judge compares the answers of two models to the same question. The judge's prompt
-  did not contain the benchmark's answer key; the key was used afterwards to score the judge. The audit below
-  qualifies this: for 42.7% of the judged questions, the same model had seen the correct option when it wrote the
-  rubric.
+## In short {.chapter #in-short}
+
+**The thesis**
+
+- I built an arena where an LLM judge compares the answers of two models to the same question. The answer key was
+  not in the judge's prompt; it was used afterwards to score the judge. But for 42.7% of the judged questions, the
+  same model had seen the correct option when it wrote their marking guide ([see the audit](#audit)).
 - Where it named a winner, the judge agreed with the key about as often as a rule that never reads the answers:
-  always pick the model with the higher overall accuracy. Counting the comparisons where it named no winner, it did
-  worse than that rule.
-- A later audit of the thesis found errors, which I published in an errata. The follow-up work stays on the same
-  question: when can a score be trusted?
+  always pick the model with the higher overall accuracy, like a marker who sides with the usual top student without
+  opening the papers. Counting the comparisons where it named no winner, it did worse than that rule.
+- A later audit of the thesis found errors, which I corrected on an [errata page](thesis-errata.qmd). The follow-up
+  work stays on the same question: when can a score be trusted?
 
-Terms such as *tie*, *content-closed* or *registered* are explained under [Words used on this page](#words).
+**After the thesis**
 
-### How the thesis arena worked {.section-label}
+- Given a worked solution, a later judge agreed with the answer key more often, mostly because it left fewer
+  comparisons undecided. [More](#worked-solution)
+- On a [content-closed split](#w-content-closed) covering two MMLU-Pro categories, for one [judge recipe](#w-judge-recipe), and only
+  where exactly one answer was right, the judge narrowly beat the [strength shortcut](#w-strength-shortcut) with a
+  worked solution and fell below it without one once its [ties](#w-tie) count as misses. The margin is carried by the worked solution; whether the judge checks the
+  answers itself is not established. [More](#strength)
+- Changing only the program that marks the answers reordered the models on a public leaderboard's MATH answers.
+  [More](#scorer)
+- Choosing a model per subject helped, mostly on one benchmark (BBH). [More](#routing)
+
+::: {.contents #contents}
+[Contents]{.contents-label} [In short](#in-short) · [How the thesis arena worked](#arena) · [The thesis](#thesis) ·
+[The audit](#audit) · [After the thesis](#after) · [Method](#method) · [Words used on this page](#words)
+
+[Key words]{.contents-label} [LLM judge](#w-llm-judge) · [answer key](#w-answer-key) · [tie](#w-tie) ·
+[strength shortcut](#w-strength-shortcut)
+
+[In the charts, blue marks the judge or the main estimate; grey marks a rule, a shortcut, a placebo or a readout
+that decides nothing.]{.colour-rule}
+:::
+
+## How the thesis arena worked {.chapter #arena}
 
 ::: {.fig}
 [The thesis arena, from a question to a checked ranking, in five steps]{.fig-title}
 
 ::: {.flow .is-steps .last-after}
-- **Sort** A topic tree puts each MMLU-Pro question into a topic cell. For each cell, the judge model wrote a rubric
-  from questions of that cell.
+- **Sort** A topic tree groups the [MMLU-Pro](#w-mmlu-pro) questions by topic, into topic cells. For each cell, the
+  judge model wrote a marking guide ([rubric](#w-rubric)) from questions of that cell.
 - **Compare** The judge, Mistral-Large-3, reads one question and the stored answers of two of the eight models,
-  labelled Model A and Model B. Its prompt holds no answer key and no model names. A second setup replaced the rubric
-  with MT-Bench's generic judge prompt.
+  labelled Model A and Model B. Its prompt holds no answer key and no model names. A second setup used a standard,
+  general-purpose judge prompt (MT-Bench's) in place of the marking guide.
 - **Decide** Each pair is judged twice, with the answers swapped. The same winner both times is the verdict;
-  otherwise the result is a tie.
-- **Rank** Within each of the eight domains, the verdicts are fitted into one Bradley–Terry ranking of the eight
-  models.
-- **Check, afterwards** The answer key scores the verdicts and the rankings. It is not an input to the verdicts or
-  the ranking (the audit qualifies step 1, where the rubrics were written).
+  otherwise the result is a [tie](#w-tie).
+- **Rank** Within each of the eight domains, wins and losses become a ranking of the eight models, much as chess
+  results become ratings ([Bradley–Terry](#w-bradley-terry)).
+- **Check, afterwards** The answer key scores the verdicts and the rankings. It never feeds the verdicts or the
+  ranking directly; the audit found that it reached step 1, where the marking guides were written.
 :::
 
-[The answers are those published by the benchmark's authors. 5,161 comparisons per setup, over 20,000 judge calls. The dashed step runs after the ranking and does not feed it. The errata qualifies the first step: 70.4% of the judged questions had been used to build the topic tree, and for 42.7% the correct option had been shown to the judge model when it wrote their rubric.]{.fig-note}
+[The answers are those published by the benchmark's authors. 5,161 comparisons per setup, over 20,000 judge calls. The dashed step runs after the ranking and does not feed it. Not a held-out split: see [the audit](#audit).]{.fig-note}
 :::
 
-### The thesis: a measurement of an LLM judge {.section-label .chapter}
+Think of a teacher marking two exam papers. The honest way is to read both and give the point to the right answer.
+The lazy way is never to open them and side with whichever student usually tops the class. The judge is measured
+against that lazy marker. In the thesis the judge never saw which model wrote which answer, so a model's reputation
+could reach it only through the answer text, the way a teacher might recognise a strong student's style.
+
+## The thesis: a measurement of an LLM judge {.chapter #thesis}
 
 ### The judge did no better than a simple rule {.result}
 
 ::: {.takeaway}
 A comparison here is one question answered by two of the eight models, where the key marks exactly one answer right.
 Where the judge named a winner, the winner had the right answer 86.0% of the time. A rule that reads nothing, always
-picking the model with the higher overall accuracy, scored 85.3% on the same comparisons. The 0.7-point gap is not
-significant: the judge was right where the rule was wrong 216 times, and the reverse happened 197 times.
+picking the model with the higher overall accuracy (the lazy marker above), scored 85.3% on the same comparisons.
+The 0.7-point gap is within chance: the judge beat the rule on 216 comparisons and lost to it on 197.
 :::
 
 ::: {.fig}
-[Agreement with the answer key on 2,590 comparisons: exactly one answer right, and the judge named a winner]{.fig-title}
+[The judge matched the rule, no better [Agreement with the answer key on 2,590 comparisons: exactly one answer right, and the judge named a winner]{.fig-sub}]{.fig-title}
 
 ::: {.meter}
-[LLM judge]{.m-name} [[]{.m-fill style="--v:86.0" title="LLM judge: 2,227 of 2,590 comparisons"}]{.m-track} [86.0%]{.m-val}
+[LLM judge [2,227 of 2,590]{.m-sub}]{.m-name} [[]{.m-fill style="--v:86.0" title="LLM judge: 2,227 of 2,590 comparisons"}]{.m-track} [86.0%]{.m-val}
 :::
 
 ::: {.meter}
-[Rule: pick the stronger model]{.m-name} [[]{.m-fill .ctx style="--v:85.3" title="Rule: 2,208 of the same 2,590 comparisons"}]{.m-track} [85.3%]{.m-val}
+[Rule: pick the stronger model [2,208 of the same 2,590]{.m-sub}]{.m-name} [[]{.m-fill .ctx style="--v:85.3" title="Rule: 2,208 of the same 2,590 comparisons"}]{.m-track} [85.3%]{.m-val}
 :::
 
-[MMLU-Pro, eight models, one judge (Mistral-Large-3), one seed; not registered. Not a held-out split: 70.4% of the judged questions had been used to build the topic tree, and for 42.7% the judge model had seen the correct option when writing their rubric (see the audit). Difference +0.7 points, 95% interval −1.1 to +2.5 (questions as clusters; exact McNemar p = 0.38); no interval is drawn on the two rates, which the errata put on the same comparisons.]{.fig-note}
+[MMLU-Pro, eight models, one judge (Mistral-Large-3), one seed; not registered. Not a held-out split ([see the audit](#audit)). Difference +0.7 [points](#w-point), 95% interval −1.1 to +2.5 (within chance).]{.fig-note}
+
+<details class="fig-data"><summary>More on the statistics</summary>
+
+Questions as clusters; exact McNemar p = 0.38. No interval is drawn on the two rates, which the errata put on the
+same comparisons.
+
+</details>
 :::
 
 ### Counting its ties, the judge scored below the rule {.result}
 
 ::: {.takeaway}
-The 2,590 comparisons above leave out 388 where the judge named no winner, because its two verdicts disagreed when the
-answers swapped places. On all 2,978 comparisons where exactly one answer was right, the judge scored 74.8% with a tie
-counted as a miss and 81.3% with a tie counted as half, against 83.5% for the rule.
+In 388 comparisons the judge changed its mind when the two answers swapped places, so it named no winner. Put those
+undecided comparisons back in and the judge falls below the rule however they are counted: as wrong, or as half
+right. On all 2,978 comparisons where exactly one answer was right, the judge scored 74.8% with an undecided
+comparison counted as wrong and 81.3% with it counted as half right, against 83.5% for the rule.
 :::
 
 ::: {.fig}
-[Agreement with the answer key on all 2,978 comparisons with exactly one right answer, by how a tie is counted]{.fig-title}
+[With its ties counted, the judge fell below the rule [Agreement with the answer key on all 2,978 comparisons with exactly one right answer, by how a tie is counted]{.fig-sub}]{.fig-title}
 
 ::: {.meter}
-[Judge, a tie counts as a miss]{.m-name} [[]{.m-fill style="--v:74.8" title="2,227 of 2,978 comparisons"}]{.m-track} [74.8%]{.m-val}
+[Judge (undecided = wrong) [2,227 of 2,978]{.m-sub}]{.m-name} [[]{.m-fill style="--v:74.8" title="2,227 of 2,978 comparisons"}]{.m-track} [74.8%]{.m-val}
 :::
 
 ::: {.meter}
-[Judge, a tie counts as half]{.m-name} [[]{.m-fill style="--v:81.3" title="2,421 of 2,978 comparisons"}]{.m-track} [81.3%]{.m-val}
+[Judge (undecided = half right) [2,421 of 2,978]{.m-sub}]{.m-name} [[]{.m-fill style="--v:81.3" title="2,421 of 2,978 comparisons"}]{.m-track} [81.3%]{.m-val}
 :::
 
 ::: {.meter}
-[Rule: pick the stronger model]{.m-name} [[]{.m-fill .ctx style="--v:83.5" title="2,488 of 2,978 comparisons"}]{.m-track} [83.5%]{.m-val}
+[Rule: pick the stronger model [2,488 of 2,978]{.m-sub}]{.m-name} [[]{.m-fill .ctx style="--v:83.5" title="2,488 of 2,978 comparisons"}]{.m-track} [83.5%]{.m-val}
 :::
 
 [Same batch and qualifiers as above. With a tie counted as half, the judge minus the rule is −2.2 points, 95% interval −4.0 to −0.5. No interval is drawn on the three rates. Every tie of this setup came from the two presentation orders disagreeing.]{.fig-note}
@@ -107,23 +150,28 @@ counted as a miss and 81.3% with a tie counted as half, against 83.5% for the ru
 
 ::: {.takeaway}
 The same 2,590 comparisons, split by which model had the right answer. When only the stronger model was right, the
-judge sided with it 91.1% of the time. When only the weaker model was right, it did so 56.5% of the time. That rules
-out judging by strength alone, which would give 0%, but it is only 6.5 points above the 50% of a judge with no
-information about which answer is right.
+judge sided with it 91.1% of the time. When only the weaker model was right, it sided with the right answer 56.5% of the time. These are
+the papers that tell an honest marker from the lazy one: the usual top student got it wrong. A judge that always
+backed the stronger model would score 0% here, and a coin toss 50%. The judge's 56.5% rules out judging by strength
+alone, but it is much closer to the coin.
 :::
 
-::: {.fig}
-[Share of comparisons where the judge sided with the right answer, by which model had it: 2,208 and 382 of the 2,590]{.fig-title}
+::: {.fig style="--max:100"}
+[When only the weaker model was right, the judge did a little better than a coin toss [Share of comparisons where the judge sided with the right answer, by which model had it: 2,208 and 382 of the 2,590]{.fig-sub}]{.fig-title}
 
 ::: {.meter}
-[Only the stronger model right]{.m-name} [[]{.m-fill .ctx style="--v:91.1" title="2,011 of 2,208 comparisons"}]{.m-track} [91.1%]{.m-val}
+[Only the stronger model right [2,011 of 2,208]{.m-sub}]{.m-name} [[]{.m-fill style="--v:91.1" title="2,011 of 2,208 comparisons"}]{.m-track} [91.1%]{.m-val}
 :::
 
 ::: {.meter .has-ci}
-[Only the weaker model right]{.m-name} [[]{.m-fill style="--v:56.5" title="216 of 382 comparisons; exact 95% interval 51.4 to 61.6"}[]{.m-ci style="--lo:51.4;--hi:61.6"}[]{.m-ref style="--ref:50"}]{.m-track} [56.5% [51.4–61.6]{.m-sub}]{.m-val}
+[Only the weaker model right [216 of 382]{.m-sub}]{.m-name} [[]{.m-fill style="--v:56.5" title="216 of 382 comparisons; exact 95% interval 51.4 to 61.6"}[]{.m-ci style="--lo:51.4;--hi:61.6"}[]{.m-ref style="--ref:50" data-label="coin toss, 50%"}]{.m-track} [56.5% [95% CI 51.4–61.6]{.m-sub}]{.m-val}
 :::
 
-[Same batch and qualifiers as above. The whisker is an exact 95% interval; the dashed line marks 50%. The first row has no interval in the public record. The judge's prompt never contained model names: the answers were labelled Model A and Model B.]{.fig-note}
+::: {.i-axis .m-axis}
+[]{.m-name} [[0]{style="--t:0"}[50]{style="--t:50"}[100]{style="--t:100"}]{.i-ticks} []{.i-unit}
+:::
+
+[Same batch and qualifiers as above. The whisker is an exact 95% interval; the vertical mark at 50% is a coin toss. The first row has no interval in the public record. The judge's prompt never contained model names: the answers were labelled Model A and Model B.]{.fig-note}
 :::
 
 ::: {.limits}
@@ -137,15 +185,15 @@ information about which answer is right.
   descriptive, errata §2).
 :::
 
-### Also in the thesis {.result}
+### Rankings, rubrics and finer cells: what else the thesis found {.result}
 
 - **Rankings.** In each of the eight domains, the judge's ranking of the eight models was compared, pair by pair,
   with the order of their accuracies on the key. A pair counts only when the key itself separates the two models
   clearly (accuracies more than two standard errors apart): 200 of the 224 pairs qualify. The judge ordered 196 of
-  those 200 as the key does. It is one shared ordering found again in each domain, on questions most of which had
+  those 200 as the key does. In effect, the same ordering shows up in every domain, and most of its questions had
   been used to build the topic tree.
 - **Topic rubrics against a generic prompt.** The same 5,161 comparisons were judged twice: once with a rubric
-  written for the question's topic cell, once with MT-Bench's generic judge prompt, copied word for word. Agreement
+  (marking guide) written for the question's topic cell, once with MT-Bench's generic judge prompt, copied word for word. Agreement
   with the key was the same in seven of eight domains, and the rankings were identical in six. The rubric version gave
   more ties (13.0% of the 2,978 comparisons with one right answer, against 10.9%). Where the two versions disagreed,
   the generic one was right more often (26 against 11; at worst 26 against 12 once lost parses are counted). This
@@ -160,24 +208,25 @@ information about which answer is right.
 Bradley–Terry intervals are reported.
 :::
 
-### The audit: what did not hold {.section-label .chapter}
+## The audit: what did not hold {.chapter #audit}
 
 ::: {.takeaway}
 A later audit of the thesis's own stored data (November 2026, run by AI agents, with no model called) found errors
 that the PDF does not mention. The most important: the judged questions had not been kept apart from earlier steps.
 Most had been used to build the topic tree, and many had been shown, with the correct option marked, to the judge
-model when it wrote the rubrics.
+model when it wrote the rubrics. In exam terms: many of the exam questions had been in front of the person writing
+the marking guide, answers circled, and most of the "unseen" exam came from the practice set.
 :::
 
 ::: {.fig}
-[Share of the 1,637 judged questions that had been used in an earlier step]{.fig-title}
+[Most judged questions had been used before [Share of the 1,637 judged questions that had been used in an earlier step]{.fig-sub}]{.fig-title}
 
 ::: {.meter}
-[Used to build the topic tree]{.m-name} [[]{.m-fill style="--v:70.4" title="1,153 of 1,637 judged questions"}]{.m-track} [70.4%]{.m-val}
+[Used to build the topic tree [1,153 of 1,637]{.m-sub}]{.m-name} [[]{.m-fill style="--v:70.4" title="1,153 of 1,637 judged questions"}]{.m-track} [70.4%]{.m-val}
 :::
 
 ::: {.meter}
-[Shown, correct option marked, to the judge model when it wrote their rubric]{.m-name} [[]{.m-fill style="--v:42.7" title="699 of 1,637 judged questions"}]{.m-track} [42.7%]{.m-val}
+[Shown, correct option marked, to the judge model when it wrote their rubric [699 of 1,637]{.m-sub}]{.m-name} [[]{.m-fill style="--v:42.7" title="699 of 1,637 judged questions"}]{.m-track} [42.7%]{.m-val}
 :::
 
 [1,153 and 699 of the 1,637 questions. A question can be in both groups; the errata does not give the overlap, so the two shares are not added. No interval is drawn on the two shares: they count the whole judged batch. The thesis's final judged batch is kept as history, not as evidence.]{.fig-note}
@@ -194,14 +243,14 @@ eight domains, not seven.
 
 **[Read the errata](thesis-errata.qmd)**: what was wrong, how it was found, and what still holds.
 
-### After the thesis {.section-label .chapter}
+## After the thesis {.chapter #after}
 
-After the thesis, the project continued on more benchmarks and larger model rosters, using published per-question
-results. The follow-up was carried out by AI coding agents on my call: I set the direction and chose or approved the
-questions (some were proposed and registered by the agents under my standing authorisation), wrote their
-instructions, designed the agents and the rules they work under (including the independent reviews they run on each
-other's work), and verified the results through tests I designed or approved, run by the agents at my request. Its
-judged tests ran as Python analysis scripts with a different judge model, not in the thesis's Kotlin arena.
+After the thesis, I directed AI coding agents to continue the work on more benchmarks and larger model rosters, using
+published per-question results. I chose or approved each question (agents proposed and registered some under a
+standing authorisation I gave), wrote their instructions, and designed the agents and the rules they work under,
+including the separate reviews they run on each other's work. The results were checked by tests I designed or
+approved, run by the agents. The judged tests ran as Python analysis scripts with a different judge model, not in the
+thesis's Kotlin arena.
 
 ::: {.fig}
 [How a registered follow-up test goes from a question to the record]{.fig-title}
@@ -218,98 +267,126 @@ judged tests ran as Python analysis scripts with a different judge model, not in
   later corrections are dated notes beside the text.
 :::
 
-[The reviewers are AI agents, not human peers. Not every test had both reviews, and some readouts were exploratory and never registered; those are called descriptive. Registration works like a prediction sealed in an envelope before the match, but the dates come from the project's own record, not from an outside timestamp. The result files are in the public repository; the review files are not.]{.fig-note}
+[The reviewers are AI agents, not human peers. Not every test had both reviews, and some readouts were exploratory and never registered; those are called descriptive. Registration works like a prediction sealed in an envelope before the match, except that the project seals and dates the envelope itself, with no notary. Some result files, the newest among them, are not public yet; the review files are not public.]{.fig-note}
 :::
 
-Each result below says how its test questions were kept apart from the data used to fit it: *content-closed*
-(checked by question text, so near-copies are caught; any overlap left is disclosed), *id-disjoint only* (checked by
-question ID, not by text), or *sealed, not content-checked* (set aside before the test and opened once, but not
-checked for near-copies).
+Each test checks that its exam questions were not already in the data used to fit it, like a teacher making sure
+the exam is not the homework. Three levels are used: checked by question text, so near-copies are caught, with any
+overlap left disclosed ([content-closed](#w-content-closed)); checked by question ID only
+([ID-disjoint only](#w-id-disjoint)); or set aside and opened once without a text check
+([sealed, not content-checked](#w-sealed)).
 
-### A worked solution in the judge's prompt helped, mostly by preventing ties {.result}
+### A worked solution helped, mostly by preventing ties {.result #worked-solution}
 
 ::: {.takeaway}
-In a later test, a different judge, grok-4-1-fast-non-reasoning, was given a worked solution written beforehand by a
-related model, grok-4-1-fast-reasoning. That solution is not the answer key: it was right in 506 of the 544
+In a later test, a different judge (a fast Grok model) was given a [worked solution](#w-worked-solution) written
+beforehand by its reasoning sibling. That solution is not the answer key: it was right in 506 of the 544
 comparisons. Removing it lowered the judge's agreement with the key by 16.0 points when a tie counts as a miss. Most
 of the loss is verdicts turning into ties (82 of the 97 lost right answers). On the 411 comparisons where the judge
 named a winner both with and without the solution, the drop is 2.9 points.
 :::
 
 ::: {.fig style="--max:24"}
-[Drop in agreement with the answer key when the worked solution is removed, in points: 544 comparisons with exactly one right answer]{.fig-title}
+[Without the solution, agreement with the key dropped, mostly through ties [Drop in agreement with the answer key when the worked solution is removed, in points: 544 comparisons with exactly one right answer]{.fig-sub}]{.fig-title}
 
 ::: {.interval}
-[All 544, tie = miss]{.m-name} [[]{.i-range style="--lo:11.0;--hi:21.0"}[]{.i-dot style="--v:16.0" title="16.0 points, 95% interval 11.0 to 21.0, 544 comparisons"}]{.i-plot} [16.0 [11.0 to 21.0]{.m-sub}]{.m-val}
+[All 544 (undecided = wrong)]{.m-name} [[]{.i-range style="--lo:11.0;--hi:21.0"}[]{.i-dot style="--v:16.0" title="16.0 points, 95% interval 11.0 to 21.0, 544 comparisons"}]{.i-plot} [16.0 [11.0 to 21.0]{.m-sub}]{.m-val}
 :::
 
 ::: {.interval}
-[The 411 with a winner in both versions]{.m-name} [[]{.i-dot .no-ci style="--v:2.9" title="2.9 points on 411 comparisons; no interval was computed"}]{.i-plot} [2.9 [no interval]{.m-sub}]{.m-val}
+[Winner named in both (411)]{.m-name} [[]{.i-dot .no-ci style="--v:2.9" title="2.9 points on 411 comparisons; no interval was computed"}]{.i-plot} [2.9 [no interval]{.m-sub}]{.m-val}
 :::
 
 ::: {.i-axis}
 []{.m-name} [[0]{style="--t:0"}[6]{style="--t:6"}[12]{style="--t:12"}[18]{style="--t:18"}[24]{style="--t:24"}]{.i-ticks} [points]{.i-unit}
 :::
 
-[Registered test, run on 2 October 2026. The line is a 95% interval, with near-identical questions resampled together; the hollow dot has none, because none was computed. Content-closed split; 37 models; MMLU-Pro health and math; 544 comparisons in 160 groups of near-identical questions. The two versions differ by the solution block and the sentence announcing it, together.]{.fig-note}
+[Registered test, run on 2 October 2026. Judge grok-4-1-fast-non-reasoning; worked solutions by grok-4-1-fast-reasoning. Content-closed split; 37 models; MMLU-Pro health and math. The line is a 95% interval; the hollow dot has none, because none was computed.]{.fig-note}
+
+<details class="fig-data"><summary>More on the design</summary>
+
+544 comparisons in 160 groups of near-identical questions; the interval resamples those groups together. The two
+versions differ by the solution block and the sentence announcing it, together.
+
+</details>
 :::
 
-**Does the judge check the answer, or lean on a shortcut?** Later tests asked this with no new judge calls. They read
-the stored verdicts of an earlier pilot run with the same judge model, in the same setting as above: two models'
-answers to one multiple-choice question, exactly one of them right. Those verdicts are not the ones above. The judge's
-agreement with the answer key was compared with two shortcuts that never read the question: "the model that scored
-higher on training questions is right", and "the answer most of the other models gave is right". In that pilot run,
-each question was judged either with the worked solution or without it, never both, so the two groups are different
-questions and not a before-and-after.
+### Does the judge check the answer, or lean on a shortcut? {.section-label #shortcuts}
 
-### With the worked solution, the judge narrowly beat a "stronger model is right" shortcut; without it, it fell below once its ties count as misses {.result}
+Later tests asked this with no new judge calls. Think of two lazy markers who never open the papers: one backs the
+student with the better past grades; the other goes with whatever most of the class answered. The judge's agreement
+with the answer key was compared with two such shortcuts, which never read the question. The
+[strength shortcut](#w-strength-shortcut) says "the stronger model is right", where stronger means higher accuracy on
+separate [training questions](#w-training-questions). The crowd shortcut says "the answer most of the other models
+gave is right".
+
+The with-solution and without-solution groups below are different questions, so this is not a before-and-after:
+the tests read the stored verdicts of an earlier pilot run, in which each question was judged either with the worked
+solution or without it, never both. Same judge model and same setting as above: two models' answers to one
+multiple-choice question, exactly one of them right. The questions with a solution are the same as in the test above,
+but these are the pilot's own verdicts, not re-run. One judge recipe, two MMLU-Pro categories, multiple choice.
+
+### With a worked solution the judge narrowly beat the strength shortcut; without one it fell behind once ties count as misses {.result #strength}
 
 ::: {.takeaway}
-With the worked solution, the judge agreed with the answer key more often than the shortcut did, by a small margin.
-Where only the weaker model was right, it named that model more often than the stronger one. Without a solution, it
-scored below the shortcut once its ties count as misses. That shortfall comes mostly from comparisons where it named no
-winner: where only the weaker model was right, the winners it did name were still mostly the right answer. On the
-comparisons where it named a winner, it was ahead of the shortcut scored on the same comparisons, but the judge chose
-that subset itself, so this decides nothing.
-On this evidence the margin over the shortcut is carried by the worked solution; whether the judge checks the answers
+On a content-closed split covering two MMLU-Pro categories, for one judge recipe, and only on comparisons where
+exactly one answer was right: with the worked solution, the judge agreed with the answer key more often than the
+strength shortcut did, by a small margin. Where only the weaker model was right, it named that model more often than
+the stronger one. Without a solution, it scored below the shortcut once its ties count as misses.
+
+That shortfall comes mostly from comparisons where it named no winner: where only the weaker model was right, the
+winners it did name were still mostly the right answer. Counting only the comparisons where it named a winner would flatter it: the
+judge picked that subset itself, like a student graded only on the questions they chose to answer, so that
+comparison decides nothing.
+
+Picture the marker handed a model answer sheet written by a colleague, right on most questions. With the sheet, the
+marking edged past the lazy marker; without it, more papers were left unmarked. Good marks with a mostly right sheet
+fit a marker who follows the sheet; they do not show the papers are being read. On this evidence the margin over the shortcut is carried by the worked solution; whether the judge checks the answers
 itself is not established.
 :::
 
 ::: {.fig style="--min:-12;--max:12"}
-[Judge minus the shortcut "stronger model is right", in points of agreement with the answer key, with 95% intervals: a tie counts as a miss]{.fig-title}
+[With the solution the judge was ahead of the strength shortcut; without one, behind [Judge minus the strength shortcut, in points of agreement with the answer key, with 95% intervals: a tie counts as a miss]{.fig-sub}]{.fig-title}
 
 ::: {.interval}
 [With the solution (544)]{.m-name} [[]{.i-range style="--lo:1.5;--hi:9.9"}[]{.i-dot style="--v:5.9" title="+5.9 points, 95% interval +1.5 to +9.9, 544 comparisons"}]{.i-plot} [+5.9 [1.5 to 9.9]{.m-sub}]{.m-val}
 :::
 
 ::: {.interval}
-[Without a solution (1,258)]{.m-name} [[]{.i-range .ctx style="--lo:-11.8;--hi:-5.4"}[]{.i-dot .ctx style="--v:-8.6" title="-8.6 points, 95% interval -11.8 to -5.4, 1,258 comparisons"}]{.i-plot} [−8.6 [−11.8 to −5.4]{.m-sub}]{.m-val}
+[Without a solution (1,258)]{.m-name} [[]{.i-range style="--lo:-11.8;--hi:-5.4"}[]{.i-dot .alt style="--v:-8.6" title="-8.6 points, 95% interval -11.8 to -5.4, 1,258 comparisons"}]{.i-plot} [−8.6 [−11.8 to −5.4]{.m-sub}]{.m-val}
 :::
 
 ::: {.i-axis}
 []{.m-name} [[−12]{style="--t:-12"}[−6]{style="--t:-6"}[0]{style="--t:0"}[6]{style="--t:6"}[12]{style="--t:12"}]{.i-ticks} [points]{.i-unit}
 :::
 
-[Registered test on stored verdicts, no new judge calls. One judge (grok-4-1-fast-non-reasoning); content-closed split; 37 models; MMLU-Pro health and math; comparisons with exactly one right answer. Judge and shortcut are scored on the same comparisons; a tie counts as a miss; intervals resample near-identical questions together. Result file not yet public.]{.fig-note}
+[Registered test on stored verdicts, no new judge calls. One judge (grok-4-1-fast-non-reasoning); content-closed split; 37 models; MMLU-Pro health and math; comparisons with exactly one right answer. Both rows carry intervals; the ring marks the test without a solution. Result file not yet public.]{.fig-note}
+
+<details class="fig-data"><summary>More on the design</summary>
+
+The questions with a solution are the same 544 as in the test above (544 comparisons in 160 groups; 1,258 without a
+solution in 360); these are the pilot's original verdicts. Judge and shortcut are scored on the same comparisons; a
+tie counts as a miss; intervals resample near-identical questions together.
+
+</details>
 :::
 
-::: {.limits}
-**What this does not show.**
+<details class="limits"><summary>What this does not show: that the judge checks the answers itself.</summary>
 
-- That the judge checks the answers itself. It follows the worked solution, which was right on most comparisons.
+- Its margin goes with the worked solution, which was right on most comparisons; whether it would follow a wrong one
+  is not tested here.
 - Any effect of the solution in this test: here the comparisons with and without it are different questions.
-- That the judge picks more wrong answers than the shortcut without a solution: its shortfall there comes mostly from
-  ties.
-- A wide margin. The gap with the solution is about the smallest this test could reliably detect, it is not
-  established at the precision planned before the run, and with the model pairs of nearly equal training accuracy
-  left out, it is no longer separated from zero (a descriptive check).
+- A wide margin. The gap with the solution is at the edge of what this test could detect and is not established at
+  the precision planned before the run. With the model pairs of nearly equal training accuracy left out, it is no
+  longer separated from zero (a descriptive check).
 - Anything beyond one judge recipe, two MMLU-Pro categories and multiple choice; the verdicts were not re-run.
-:::
 
-### With the worked solution, the judge could not be told apart from the most popular answer among the other models {.result}
+</details>
+
+### The crowd shortcut: the answer most other models gave {.result #crowd}
 
 ::: {.takeaway}
-The second shortcut picks the answer that more of the other models gave on the same question. With the worked
+This is the "ask the audience" lifeline: side with the answer most of the other models gave. With the worked
 solution, the judge's agreement with the answer key could not be told apart from this shortcut's. Without a solution,
 it scored below the shortcut once its ties count as misses. That shortfall comes mostly from comparisons where it named
 no winner: on the comparisons where it named one, it was level with the shortcut scored on the same comparisons.
@@ -317,45 +394,47 @@ Where the popular answer was wrong, the judge mostly sided with the answer key, 
 decide.
 :::
 
-::: {.fig}
-[No chart yet: the registration of this test is public, its outcome numbers are not]{.fig-title}
+::: {.fig .is-pending}
+[No chart yet: the plan of this test is public; its result numbers are not published yet.]{.fig-title}
 
 [Registered test on the same stored verdicts. The other 35 models vote by the option they chose; a model whose answer is shorter than 40 characters abstains, and so does one whose letter could not be read, which favours the shortcut. A tie counts as a miss.]{.fig-note}
 :::
 
-::: {.limits}
-**What this does not show.**
+<details class="limits"><summary>What this does not show: that the judge checks the answers itself.</summary>
 
-- That the crowd beats the judge with a worked solution: the two are indistinguishable. The reading also rests on two
-  counting rules fixed in advance that pull in opposite directions. Counting the models whose answer letter could not
-  be read as votes for the wrong answer would put the judge ahead; and where the wrong answer itself carries no
-  readable letter, no model can vote for it, so the shortcut cannot lose there.
-- That the judge picks wrong answers the crowd gets right: without a solution its shortfall is ties, and the subset
-  where it named a winner is one the judge chose itself.
+- That the crowd beats the judge with a worked solution: the two are indistinguishable. Two counting rules fixed in
+  advance pull in opposite directions. Counting the models whose answer letter could not be read as votes for the
+  wrong answer would put the judge ahead. And where the wrong answer itself carries no readable letter, no model can
+  vote for it, so the shortcut cannot lose there.
+- That the judge picks wrong answers the crowd gets right: the subset where it named a winner is one the judge chose
+  itself.
 - That the judge resists a popular wrong answer: those cases were too few to be scored.
-- That the judge checks the answers itself, or anything about a crowd vote used as the judge's reference.
+- Anything about a crowd vote used as the judge's reference.
 - The best possible shortcut. The test was also less precise than planned.
-:::
 
-### The judge's lean toward the stronger model is not explained by the length of the stored answers {.result}
+</details>
+
+### Answer length and the lean toward the stronger model {.result #length}
 
 ::: {.takeaway}
-The judge names the right answer far more often when it comes from the stronger model than when it comes from the
-weaker one. Holding fixed the length of the two answers removes only a small part of that contrast. This is an
-association in stored verdicts, not a causal test, and "stronger" here also reflects how hard the question was: where
-the weaker model was right, the stronger one had failed that question.
+The question: how much of the judge's lean toward the stronger model is a preference for the longer essay? The judge
+names the right answer far more often when it comes from the stronger model than when it comes from the weaker one.
+Holding fixed the length of the two answers removes only a small part of that contrast. This is an association in
+stored verdicts, not a causal test, and "stronger" here also reflects how hard the question was: where the weaker
+model was right, the stronger one had failed that question. If the class's top student got a question wrong, that
+question was probably unusually hard, so the papers where only the weaker model was right are probably also harder to
+mark.
 :::
 
-::: {.fig}
-[No chart yet: the registration of this test is public, its outcome numbers are not]{.fig-title}
+::: {.fig .is-pending}
+[No chart yet: the plan of this test is public; its result numbers are not published yet.]{.fig-title}
 
-[Registered test on the same 1,802 stored verdicts. A logistic model of the judge naming the right answer, with the ratio of the two stored answer lengths as a covariate; errors clustered by groups of near-identical questions. Observational.]{.fig-note}
+[Registered test on the same 1,802 stored verdicts. A regression of the judge's correct verdicts on the ratio of the two answers' stored lengths (logistic); errors clustered by groups of near-identical questions. Observational.]{.fig-note}
 :::
 
-::: {.limits}
-**What this does not show.**
+<details class="limits"><summary>What this does not show: any causal effect of length.</summary>
 
-- Any causal effect of length.
+
 - Strength apart from question difficulty.
 - Whether this judge prefers longer answers, or does not: the length association is weakly positive and depends on how
   length is coded.
@@ -364,19 +443,23 @@ the weaker model was right, the stronger one had failed that question.
   when only one does.
 - A hard test: the contrast was known before the test, which only asked how much of it length removes.
 - Anything beyond one judge recipe, two MMLU-Pro categories and multiple choice; the verdicts were not re-run.
-:::
 
-### Choosing a model per benchmark and subject helped, mostly on one benchmark {.result}
+</details>
+
+Back to the opening question: instead of asking the best student overall, ask the best student in each subject.
+
+### Choosing a model per benchmark and subject helped, mostly on one benchmark {.result #routing}
 
 ::: {.takeaway}
 On a content-closed split, the model that did best on the training questions of each benchmark and subject (a
-category the benchmark itself declares) was chosen for that subject's test questions. Across 18 models and 5,907 test
-questions, this beat the best single model by 2.67 points. Most of the gain comes from one benchmark, BBH
+category the benchmark itself declares) was chosen for that subject's test questions; this is called
+[routing](#w-route): picking a model per subject. Across 18 models and 5,907 test questions, this beat the best single
+model by 2.67 percentage points of accuracy. Most of the gain comes from one benchmark, BBH
 (BIG-Bench Hard): without it, the gain is 1.03 points, and its interval includes zero.
 :::
 
 ::: {.fig style="--min:-1;--max:5"}
-[Gain over the best single model, in points, with 95% intervals: 18 models, 5,907 content-closed test items (rows 2 and 3 are subsets)]{.fig-title}
+[Picking a model per subject beat the best single model, mostly through BBH [Gain over the best single model, in percentage points of accuracy, with 95% intervals: 18 models, 5,907 content-closed test items (rows 2 and 3 are subsets)]{.fig-sub}]{.fig-title}
 
 ::: {.interval}
 [All 5,907 test items]{.m-name} [[]{.i-range style="--lo:1.46;--hi:3.89"}[]{.i-dot style="--v:2.67" title="+2.67 points, 95% interval +1.46 to +3.89, 5,907 items"}]{.i-plot} [+2.67 [1.46 to 3.89]{.m-sub}]{.m-val}
@@ -394,29 +477,37 @@ questions, this beat the best single model by 2.67 points. Most of the gain come
 []{.m-name} [[−1]{style="--t:-1"}[0]{style="--t:0"}[1]{style="--t:1"}[2]{style="--t:2"}[3]{style="--t:3"}[4]{style="--t:4"}[5]{style="--t:5"}]{.i-ticks} [points]{.i-unit}
 :::
 
-[Registered test, run on 29 September 2026. Only the first row decides it; the other two are readouts declared in advance that decide nothing (descriptive). Content-closed split, a re-check, not a replication: 420 test items keep a disclosed near-overlap with the training side (left out in row 2, 5,487 items). Intervals two-stage, near-identical questions resampled together.]{.fig-note}
+[Registered test, run on 29 September 2026. Only the first row decides it; the other two are readouts declared in advance that decide nothing ([descriptive](#w-descriptive)). Content-closed split, a re-check, not a replication.]{.fig-note}
+
+<details class="fig-data"><summary>More on the design</summary>
+
+420 test items keep a disclosed near-overlap with the training side (left out in row 2, 5,487 items). Intervals
+two-stage, near-identical questions resampled together.
+
+</details>
 :::
 
-::: {.limits}
-**What this does not show.**
+<details class="limits"><summary>What this does not show: a gain on every benchmark or roster.</summary>
 
 - A gain on every benchmark. On the 3,376 MMLU-Pro test items alone the gain is +0.18 points (95% interval −1.18 to
   +1.54; descriptive).
 - A result on other rosters. On earlier rosters of 12 and 46 models (split checked by ID only), one model was best in
   every MMLU-Pro category, so there was nothing to route.
-:::
+
+</details>
 
 ### On 342 models, the BBH gain held on questions read once {.result}
 
 ::: {.takeaway}
 A second registered test used BBH alone and the published results of 342 Open LLM Leaderboard models. A model was
 chosen for each of BBH's 24 subtasks on 3,457 working questions, then scored once on 2,304 questions set aside
-beforehand. It beat the best single model by 5.25 points. The same analysis with the subtask labels shuffled, a
-placebo, lost 2.78 points.
+beforehand. It beat the best single model by 5.25 percentage points of accuracy. With the subtask labels shuffled at
+random, a [placebo](#w-placebo), picking a model per (meaningless) subtask did worse than the single best model (73.1%
+against 75.9% accuracy), so the gain depends on the real labels.
 :::
 
 ::: {.fig style="--min:-6;--max:8"}
-[Gain over the best single model, in points, with 95% intervals: 342 models, 2,304 sealed BBH items]{.fig-title}
+[On questions read once, the gain held; shuffled labels lost [Gain over the best single model, in percentage points of accuracy, with 95% intervals: 342 models, 2,304 sealed BBH items]{.fig-sub}]{.fig-title}
 
 ::: {.interval}
 [Model chosen per subtask]{.m-name} [[]{.i-range style="--lo:2.95;--hi:7.55"}[]{.i-dot style="--v:5.25" title="+5.25 points, 95% interval +2.95 to +7.55, 2,304 items"}]{.i-plot} [+5.25 [2.95 to 7.55]{.m-sub}]{.m-val}
@@ -433,18 +524,21 @@ placebo, lost 2.78 points.
 [Registered test, opened once (10 November 2026). Sealed, not content-checked: 561 of the 2,304 items have a near-twin among the working items. BBH only, and a different roster and item set from the figure above, so the two figures are not compared.]{.fig-note}
 :::
 
-### The answer scorer alone can reorder the models {.result}
+### The answer scorer alone can reorder the models {.result #scorer}
 
 ::: {.takeaway}
 A scorer is the program that pulls the final answer out of a model's worked solution and compares it with the key; an
 answer it does not accept counts as wrong. On MATH, on answers stored by the Open LLM Leaderboard before its scorer
 was fixed (1,309 questions, 18 models), replacing the stored scorer with a format-tolerant one reordered the models:
-Qwen2.5-32B-Instruct moved from tied last (one of five models scoring 0%) to 1st, and the two rankings were almost unrelated. 90% of the
-disagreements between the two scorers (4,586 of 5,088) were answer formats the stored scorer did not accept.
+Qwen2.5-32B-Instruct moved from tied last (one of five models scoring 0%) to first place, and the two rankings were
+almost unrelated. 90% of the disagreements between the two scorers (4,586 of 5,088) were answer formats the stored
+scorer did not accept. Think of an exam scanner that reads only answers written the way it expects: a right result in
+another format is marked wrong. Swapping in a more forgiving scanner, without changing a single answer, moved one
+model from tied last to first. A forgiving scanner only ever adds marks, so it is not the truth either (see below).
 :::
 
 ::: {.fig}
-[Rank of 18 models on 1,309 MATH questions under the stored scorer and under a format-tolerant scorer]{.fig-title}
+[Changing only the answer scorer moved Qwen2.5-32B from tied last to first [Rank of 18 models on 1,309 MATH questions under the stored scorer and under a format-tolerant scorer]{.fig-sub}]{.fig-title}
 
 ```{=html}
 <svg class="slope" viewBox="0 0 320 452" role="img" aria-labelledby="math-slope-t math-slope-d">
@@ -518,11 +612,10 @@ disagreements between the two scorers (4,586 of 5,088) were answer formats the s
 </tbody></table></details>
 ```
 
-[Registered test confirming a disclosed pilot; split by ID only; answers stored by the Open LLM Leaderboard. Five models scored nothing under the stored scorer and share rank 16, drawn from one point; places moved are counted from 16. The table gives the accuracies of the public pilot table on 1,324 questions (the 1,309 plus 15 removed as near-copies or duplicates); the record states the ranks are the same, but the 1,309-question table is not public.]{.fig-note}
+[=16: five models scored 0% under the stored scorer and tie for places 14 to 18 (rank 16 on average); they are drawn from one point, and places moved are counted from 16. Registered test confirming a disclosed pilot; split by ID only; answers stored by the Open LLM Leaderboard. The table gives the accuracies of the public pilot table on 1,324 questions (the 1,309 plus 15 removed as near-copies or duplicates); the record states the ranks are the same, but the 1,309-question table is not public.]{.fig-note}
 :::
 
-::: {.limits}
-**What this does not show.**
+<details class="limits"><summary>What this does not show: which scorer is right.</summary>
 
 - A blind test. The same data had been looked at in the pilot, disclosed in advance, and the questions were split by
   ID only, not checked for duplicate text.
@@ -535,81 +628,133 @@ disagreements between the two scorers (4,586 of 5,088) were answer formats the s
   to +0.01; descriptive, it decides nothing).
 
 Hugging Face found and fixed that scorer in February 2025.
-:::
 
-### Negative and open results {.result}
+</details>
 
-The record reports these beside the positive results. Two of them: a topic tree built separately for each
-benchmark was not shown better than plain k-means clustering run per benchmark with the same number of cells, for
-choosing among the 18 models (−0.45 points, 95% interval −1.31 to +0.41; content-closed; descriptive: too imprecise
-to decide). An earlier tree's lead over k-means in filing questions came from the benchmark's own category labels it
-was seeded with; compared like for like, its own structure did worse.
+### Two negative results {.result #negative}
 
-### Method {.section-label .chapter}
+The record reports these beside the positive results.
+
+- A topic tree built for each benchmark was not shown to beat plain automatic grouping (k-means) with the same number
+  of groups at choosing among the 18 models (−0.45 points, 95% interval −1.31 to +0.41; content-closed; descriptive,
+  too imprecise to decide).
+- An earlier tree's lead over k-means in filing questions came from the benchmark's own category labels it was given
+  at the start; compared like for like (a tree grown without those labels against k-means), its own structure was not
+  shown to be better.
+
+## Method {.chapter #method}
 
 An evaluation engine in Kotlin with Python analysis tools. The follow-up analysed published per-question results of
 12 to 342 models on MMLU-Pro, BBH, SuperGPQA, MATH and LiveCodeBench, with 95% intervals. Only some tests were
 registered before their data: for the thesis, the [errata](thesis-errata.qmd) (section 6) says which; in the
 follow-up, registration dates come from the project's own record and are not checked against an outside timestamp.
 
-### Words used on this page {.section-label #words}
+## Words used on this page {.chapter #words}
 
 ::: {.facts .glossary}
-Answer key
-: The benchmark's stored correct answer. Not in the judge's prompt; used afterwards to score it. In the thesis, the
-  judge model had seen the correct option of 42.7% of the judged questions while writing rubrics (see the audit).
+[LLM judge]{#w-llm-judge}
+: A language model used to grade other models' answers; here it picks the better of two answers to the same question.
 
-Comparison
+[Judge recipe]{#w-judge-recipe}
+: One judge model used with one fixed prompt. A result for one recipe may not hold for another model or prompt.
+
+[Answer key]{#w-answer-key}
+: The benchmark's stored correct answer. Not in the judge's prompt; used afterwards to score it.
+
+[MMLU-Pro]{#w-mmlu-pro}
+: A public multiple-choice exam benchmark covering many subjects.
+
+[Comparison]{#w-comparison}
 : One question and the answers of two models. Only comparisons where the key marks exactly one answer right can
   score a judge.
 
-Stronger, weaker model
-: Of the two models in a comparison, the one with the higher or lower overall accuracy on the key.
+[Stronger, weaker model]{#w-stronger}
+: Of the two models in a comparison, the one with the higher or lower overall accuracy on the key. In the follow-up
+  tests, accuracy on separate training questions.
 
-Tie
-: No winner. Here a tie arises when the judge picks different winners in the two presentation orders. Each figure
-  says whether a tie counts as a miss, as half, or is left out.
+[Strength shortcut]{#w-strength-shortcut}
+: The rule "always pick the stronger model", called a shortcut because it never reads the answers. The thesis
+  section calls it the rule; the project's records call it a prior.
 
-Domain, topic cell
+[Training questions]{#w-training-questions}
+: In the follow-up, the questions on the fitting side of a split. They measure which model is stronger, or which
+  model to pick per subject; the test questions are kept apart from them.
+
+[Tie]{#w-tie}
+: No winner. Here a tie arises when the judge picks different winners in the two presentation orders, like a taster
+  who, given the same two glasses in the other order, prefers whichever is poured second: in most of the thesis's
+  ties the judge picked the second-shown answer both times (errata §5). Each figure says whether a tie counts as a
+  miss, as half, or is left out: counting a tie as a miss is like scoring a blank answer zero; as half, like giving
+  it half a mark.
+
+[Named a winner]{#w-named-a-winner}
+: The judge picked the same answer in both presentation orders. A score counted only on these comparisons leaves
+  out the ties, a subset the judge chose itself, so it can flatter the judge.
+
+[Rubric (marking guide)]{#w-rubric}
+: Written instructions on what a good answer looks like. In the thesis, the judge model wrote one for each topic
+  cell, from questions of that cell.
+
+[Domain, topic cell]{#w-domain}
 : The eight domains are MMLU-Pro subject categories. The topic tree splits each into smaller groups of questions with
   similar text, its cells, like a library splitting a shelf into finer sections.
 
-Bradley–Terry
-: A standard model that turns many win-or-lose results into one score per model, and so a ranking.
+[Bradley–Terry]{#w-bradley-terry}
+: A standard model that turns many win-or-lose results into one score per model, and so a ranking: the same family
+  of ideas as chess ratings, where many wins and losses become one rating per player.
 
-Worked solution
+[Worked solution]{#w-worked-solution}
 : An answer written beforehand by a model and put in the judge's prompt. Not the answer key; it can be wrong.
 
-Content-closed split
+[Route]{#w-route}
+: Pick a model per subject (or subtask): the one that did best on that subject's training questions, instead of one
+  model for everything.
+
+[Content-closed split]{#w-content-closed}
 : Test questions checked against the fitting data by text, not only by ID, so near-copies are caught; any overlap
-  left is disclosed.
+  left is disclosed. It catches a homework question copied with small changes under a new number by comparing the
+  wording.
 
-Id-disjoint only
-: Test questions with different IDs from the fitting data; the text was not checked.
+[ID-disjoint only]{#w-id-disjoint}
+: Test questions with different IDs from the fitting data; the text was not checked. Like checking that no exam
+  question has the same number as a homework question: a homework question copied with small changes under a new
+  number would pass.
 
-Sealed side
+[Sealed side]{#w-sealed}
 : Questions set aside before a test and opened once, after the test was registered; here not checked for
   near-copies.
 
-Registered test
+[Registered test]{#w-registered}
 : Written into a dated file before its code or data, with the numbers that will decide it, the predictions and the
   result that would count against it. The dates are the project's own.
 
-Planned in advance
+[Planned in advance]{#w-planned}
 : Decided before the result, but not written down and dated before the data: weaker than registered.
 
-Pilot, placebo
+[Descriptive]{#w-descriptive}
+: A readout not set in advance: it suggests, it does not decide.
+
+[Pilot, placebo]{#w-placebo}
 : A pilot looks at the data first, so confirming it is weaker than a blind test. A placebo runs the same analysis on
-  shuffled labels; it should find nothing.
+  shuffled labels; it should find no gain.
 
-95% interval
-: The range of values compatible with the data. Most here keep near-identical questions, or each question's
-  comparisons, together; a few are exact binomial intervals, and their notes say so. An interval that
-  includes zero means "not separated from zero", not "no effect".
+[Seed]{#w-seed}
+: The starting value of a run's random choices. One seed means one such draw, so how much the result varies between
+  draws is not measured.
 
-History, not evidence
+[Point]{#w-point}
+: One percentage point of agreement or accuracy.
+
+[95% interval]{#w-interval}
+: The range of values compatible with the data, like a poll's margin of error. Most here keep near-identical
+  questions, or each question's comparisons, together; a few are exact binomial intervals, and their notes say so.
+  An interval that includes zero means "not separated from zero", not "no effect".
+
+[History, not evidence]{#w-history}
 : Kept on the record, but not used to support a claim, because its test questions were not kept apart.
 :::
+
+[Back to contents](#contents)
 
 ### Links {.section-label}
 
