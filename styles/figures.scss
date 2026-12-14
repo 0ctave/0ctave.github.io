@@ -270,7 +270,8 @@
 }
 
 // ---------- Interval: an estimate and its interval on a shared axis ----------
-// The axis runs from --min (default 0) to --max, both set on the .fig frame. The zero line is drawn where 0 falls.
+// The axis runs from --min (default 0) to --max, both set on the .fig frame. The reference line is drawn at --ref-line
+// (default 0, the zero line); a ratio figure sets --ref-line:100.
 .interval p,
 .i-axis p {
   grid-template-columns: minmax(7.5rem, 12rem) minmax(0, 1fr) 9.5rem;
@@ -290,7 +291,7 @@
     linear-gradient(var(--pi-muted), var(--pi-muted)),
     linear-gradient(color-mix(in srgb, var(--pi-muted) 25%, transparent), color-mix(in srgb, var(--pi-muted) 25%, transparent));
   background-size: 2px 100%, 100% 1px;
-  background-position: calc((0 - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100%) 0, left center;
+  background-position: calc((var(--ref-line, 0) - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100%) 0, left center;
   background-repeat: no-repeat;
 }
 

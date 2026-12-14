@@ -169,8 +169,8 @@ On the same comparisons, under every tie convention:
 **When the weaker model is right.** The judge's 56.5% (216 of 382; exact 95% interval 51.4–61.6%) rules out a pure
 strength prior, which would score 0%. It is still only 6.5 points above the 50% of a judge with no information about
 correctness. A descriptive length readout (not registered) puts the whole excess where the correct response is the
-longer one: 76.1% (140 of 184) against 38.4% (76 of 198) where it is the shorter. The judge never sees model names, so
-any strength prior can act only through the response text.
+longer one: 76.1% (140 of 184) against 38.4% (76 of 198) where it is the shorter. The judge's prompt never contained model
+names (the answers were labelled Model A and Model B), so any strength prior can act only through the response text.
 
 **What the five measurements can and cannot show.** The tie signature (Table 5.4) shows that some correctness
 information enters the verdicts. But none of the five measurements of §5.2.9 can tell checking the stated answers

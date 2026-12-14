@@ -52,11 +52,18 @@ about:
 
 AI models are now often graded by other AI models, called LLM judges. My master's thesis at TU Berlin set out to
 evaluate LLMs per domain and ended up measuring the judge instead: on MMLU-Pro, a multiple-choice exam benchmark, it
-did no better than always picking the stronger model, and it often missed the right answer when the weaker model had
-it. AI coding agents then carried the work further under my direction, on published results of 12 to 342 models,
-with registered tests and an audit of the thesis that I published as an errata page. One lesson: on answers stored by
-a public leaderboard, changing only the program that marks the answers reordered the models, mostly because the
-stored one rejected some answer formats.
+did no better than always picking the stronger model. AI coding agents then carried the work further under my
+direction, on published results of 12 to 342 models, with registered tests and an audit of the thesis that I
+published as an errata page.
+
+In one registered test, two LLM judges ([one recipe each](research.qmd#w-judge-recipe): one model with one fixed
+prompt) compared answers to MMLU-Pro questions where exactly one of the two answers was right. The judges were also
+given an answer sheet that gave only a final answer. Some of those sheets were made wrong on purpose. The answer key,
+the benchmark's stored answer, was used only to score the judges afterwards. When the sheet named the wrong answer,
+both judges agreed with the answer key far less often than when it named the right one: on this evidence, both defer
+to the sheet over the content of the answers. Another lesson: on answers stored by a public leaderboard,
+changing only the program that marks the answers reordered the models, mostly because the stored one rejected some
+answer formats.
 
 I taught myself to program in Java, writing Minecraft mods and then a whole server network, long before engineering
 school gave me the theory.
@@ -139,6 +146,7 @@ Face unlock for login, sudo and system prompts, built for privacy: the face data
 ::: {.work-tags}
 - Python
 - OpenCV
+- dlib
 - ONNX Runtime
 - Linux packaging
 :::
@@ -153,8 +161,8 @@ Face unlock for login, sudo and system prompts, built for privacy: the face data
 
 ### [Eclipse LMOS Arc](projects.qmd#eclipse-lmos-arc)
 
-Upgraded this Eclipse Foundation agent framework from LangChain4j 0.36 to 1.8, adapting the code across 15 files;
-merged upstream. I also proposed an architecture for multi-agent systems in its DSL.
+Upgraded the LangChain4j integration of this Eclipse Foundation agent framework from 0.36 to 1.8, adapting the code
+across 15 files; merged upstream. I also proposed an architecture for multi-agent systems in its DSL.
 
 [[What I changed](projects.qmd#eclipse-lmos-arc) · [Pull request](https://github.com/eclipse-lmos/arc/pull/337) · [Proposal](https://github.com/eclipse-lmos/arc/discussions/344)]{.work-links}
 

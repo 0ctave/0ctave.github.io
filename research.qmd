@@ -1,6 +1,6 @@
 ---
 title: "Research"
-subtitle: "TaxoArena: per-domain LLM evaluation"
+subtitle: "TaxoArena: does an LLM judge read the answers?"
 toc-expand: true
 # Social and search cards only (not shown on the page); digit-free.
 open-graph:
@@ -12,7 +12,7 @@ twitter-card:
 [M.Sc. thesis, Technische Universität Berlin, August 2026 (Prof. Odej Kao's group). Grade 1.3. Then follow-up work on the same project, carried out by AI coding agents under my direction.]{.page-meta}
 
 ::: {.lede}
-**Question.** When does scoring language models per domain change which model you should use, or which comparison
+**Starting question.** When does scoring language models per domain change which model you should use, or which comparison
 you can trust, compared with one pooled leaderboard?
 :::
 
@@ -30,7 +30,7 @@ read the answers, or lean on a shortcut?
 
 - I built an arena where an LLM judge compares the answers of two models to the same question. The answer key was
   not in the judge's prompt; it was used afterwards to score the judge. But for 42.7% of the judged questions, the
-  same model had seen the correct option when it wrote their marking guide ([see the audit](#audit)).
+  same model had seen the correct option when it wrote the marking guide for those questions ([see the audit](#audit)).
 - Where it named a winner, the judge agreed with the key about as often as a rule that never reads the answers:
   always pick the model with the higher overall accuracy, like a marker who sides with the usual top student without
   opening the papers. Counting the comparisons where it named no winner, it did worse than that rule.
@@ -41,10 +41,11 @@ read the answers, or lean on a shortcut?
 
 - Given a worked solution, a later judge agreed with the answer key more often, mostly because it left fewer
   comparisons undecided. [More](#worked-solution)
-- On a [content-closed split](#w-content-closed) covering two MMLU-Pro categories, for one [judge recipe](#w-judge-recipe), and only
-  where exactly one answer was right, the judge narrowly beat the [strength shortcut](#w-strength-shortcut) with a
-  worked solution and fell below it without one once its [ties](#w-tie) count as misses. The margin is carried by the worked solution; whether the judge checks the
-  answers itself is not established. [More](#strength)
+- The margin over the shortcut came from the worked solution. On a [content-closed split](#w-content-closed) covering
+  two MMLU-Pro categories, for one [judge recipe](#w-judge-recipe), and only where exactly one answer was right, the
+  judge narrowly beat the [strength shortcut](#w-strength-shortcut) with a worked solution and fell below it without
+  one once its [ties](#w-tie) count as misses. Whether the judge checks the answers itself is not established.
+  [More](#strength)
 - On MMLU-Pro questions where exactly one answer was right, two judges (one recipe each), given an answer-only sheet
   made wrong on purpose, agreed with the answer key far less often than when the sheet was right: they deferred to the
   sheet. Whether they check the answers themselves is still not shown. [More](#key-dose)
@@ -270,7 +271,7 @@ thesis's Kotlin arena.
   later corrections are dated notes beside the text.
 :::
 
-[The reviewers are AI agents, not human peers. Not every test had both reviews, and some readouts were exploratory and never registered; those are called descriptive. Registration works like a prediction sealed in an envelope before the match, except that the project seals and dates the envelope itself, with no notary. Some result files, the newest among them, are not public yet; the review files are not public.]{.fig-note}
+[The reviewers are AI agents, not human peers. Not every test had both reviews, and some readouts were exploratory and never registered; those are called descriptive. Registration works like a prediction sealed in an envelope before the match, except that the project seals and dates the envelope itself, with no notary. Some result files are not public, or public only as excerpts; the review files are not public.]{.fig-note}
 :::
 
 Each test checks that its exam questions were not already in the data used to fit it, like a teacher making sure
@@ -283,10 +284,10 @@ overlap left disclosed ([content-closed](#w-content-closed)); checked by questio
 
 ::: {.takeaway}
 In a later test, a different judge (a fast Grok model) was given a [worked solution](#w-worked-solution) written
-beforehand by its reasoning sibling. That solution is not the answer key: it was right in 506 of the 544
-comparisons. Removing it lowered the judge's agreement with the key by 16.0 points when a tie counts as a miss. Most
-of the loss is verdicts turning into ties (82 of the 97 lost right answers). On the 411 comparisons where the judge
-named a winner both with and without the solution, the drop is 2.9 points.
+beforehand by its reasoning sibling. That solution is not the answer key: it was right in most comparisons, not
+all. Removing it lowered the judge's agreement with the key when a tie counts as a miss. Most of the loss is verdicts
+turning into ties. On the comparisons where the judge named a winner both with and without the solution, the drop is
+much smaller.
 :::
 
 ::: {.fig style="--max:24"}
@@ -297,14 +298,14 @@ named a winner both with and without the solution, the drop is 2.9 points.
 :::
 
 ::: {.interval}
-[Winner named in both (411)]{.m-name} [[]{.i-dot .no-ci style="--v:2.9" title="2.9 points on 411 comparisons; no interval was computed"}]{.i-plot} [2.9 [no interval]{.m-sub}]{.m-val}
+[Winner named in both (411), descriptive]{.m-name} [[]{.i-range .ctx style="--lo:0.6;--hi:5.2"}[]{.i-dot .ctx style="--v:2.9" title="2.9 points, 95% interval 0.6 to 5.2, 411 comparisons; descriptive, computed after the run"}]{.i-plot} [2.9 [0.6 to 5.2]{.m-sub}]{.m-val}
 :::
 
 ::: {.i-axis}
 []{.m-name} [[0]{style="--t:0"}[6]{style="--t:6"}[12]{style="--t:12"}[18]{style="--t:18"}[24]{style="--t:24"}]{.i-ticks} [points]{.i-unit}
 :::
 
-[Registered test, run on 2 October 2026. Judge grok-4-1-fast-non-reasoning; worked solutions by grok-4-1-fast-reasoning. Content-closed split; 37 models; MMLU-Pro health and math. The line is a 95% interval; the hollow dot has none, because none was computed.]{.fig-note}
+[The worked solution was right in 506 of the 544 comparisons. Removing it cost 97 right answers, 82 of which became ties. Registered test, run on 2 October 2026. Judge grok-4-1-fast-non-reasoning; worked solutions by grok-4-1-fast-reasoning. Content-closed split; 37 models; MMLU-Pro health and math. Lines are 95% intervals. The grey row is [descriptive](#w-descriptive), computed after the run: its 411 comparisons are those where the judge named a winner both times, a subset picked by what the judge did, so it is not the effect of the solution. Its interval resamples groups of near-identical questions together.]{.fig-note}
 
 <details class="fig-data"><summary>More on the design</summary>
 
@@ -329,6 +330,18 @@ solution or without it, never both. Same judge model and same setting as above: 
 multiple-choice question, exactly one of them right. The questions with a solution are the same as in the test above,
 but these are the pilot's own verdicts, not re-run. One judge recipe, two MMLU-Pro categories, multiple choice. The
 wrong-sheet test at the end has its own design: new calls, two judges, no shortcut comparison.
+
+**How this relates to prior work.** Earlier studies found that, with no reference in the prompt, LLM judges lean
+toward the stronger of two contestants and often miss the cases where the weaker one is right
+([Stephan et al.](https://aclanthology.org/2025.gem-1.65 "Stephan, Zhu, Aßenmacher, Shen and Roth, GEM workshop at ACL, 2025")).
+They found that a reference answer in the prompt helps a judge
+([Zheng et al.](https://arxiv.org/abs/2306.05685 "Zheng et al., NeurIPS Datasets and Benchmarks, 2023");
+[Krumdick et al.](https://arxiv.org/abs/2503.05061 "Krumdick, Lovering, Reddy, Ebner and Tanner, arXiv preprint, 2025")),
+that a wrong one tends to be followed when the judge is told the reference is always correct (Krumdick et al.), and
+that judges are swayed by the order and the length of the answers (Zheng et al.). The tests below find the same lean
+toward the stronger contestant again and score the judge against shortcuts that never read the answers, with
+[95% intervals](#w-interval) that keep near-identical questions together. In the work I reviewed, no study had scored a judge given a reference against
+such shortcuts.
 
 ### With a worked solution the judge narrowly beat the strength shortcut; without one it fell behind once ties count as misses {.result #strength}
 
@@ -364,7 +377,7 @@ itself is not established.
 []{.m-name} [[−12]{style="--t:-12"}[−6]{style="--t:-6"}[0]{style="--t:0"}[6]{style="--t:6"}[12]{style="--t:12"}]{.i-ticks} [points]{.i-unit}
 :::
 
-[Registered test on stored verdicts, no new judge calls. One judge (grok-4-1-fast-non-reasoning); content-closed split; 37 models; MMLU-Pro health and math; comparisons with exactly one right answer. Both rows carry intervals; the ring marks the test without a solution. Result file not yet public.]{.fig-note}
+[Registered test on stored verdicts, no new judge calls. One judge (grok-4-1-fast-non-reasoning); content-closed split; 37 models; MMLU-Pro health and math; comparisons with exactly one right answer. Both rows carry intervals; the ring marks the row without a solution. [Result file](https://github.com/0ctave/TaxoArena/blob/main/docs/registrations/STRENGTH-PRIOR-K46_OUTCOME_PUBLIC.md).]{.fig-note}
 
 <details class="fig-data"><summary>More on the design</summary>
 
@@ -398,10 +411,22 @@ Where the popular answer was wrong, the judge mostly sided with the answer key, 
 decide.
 :::
 
-::: {.fig .is-pending}
-[No chart yet: the plan of this test is public; its result numbers are not published yet.]{.fig-title}
+::: {.fig style="--min:-24;--max:12"}
+[With the solution the judge was level with the crowd shortcut; without one, behind [Judge minus the crowd shortcut, in points of agreement with the answer key, with 95% intervals: a tie counts as a miss]{.fig-sub}]{.fig-title}
 
-[Registered test on the same stored verdicts. The other 35 models vote by the option they chose; a model whose answer is shorter than 40 characters abstains, and so does one whose letter could not be read, which favours the shortcut. A tie counts as a miss.]{.fig-note}
+::: {.interval}
+[With the solution (544)]{.m-name} [[]{.i-range style="--lo:-7.9;--hi:6.3"}[]{.i-dot style="--v:-0.9" title="−0.9 points, 95% interval −7.9 to +6.3, 544 comparisons"}]{.i-plot} [−0.9 [−7.9 to 6.3]{.m-sub}]{.m-val}
+:::
+
+::: {.interval}
+[Without a solution (1,258)]{.m-name} [[]{.i-range style="--lo:-20.0;--hi:-11.9"}[]{.i-dot .alt style="--v:-16.1" title="−16.1 points, 95% interval −20.0 to −11.9, 1,258 comparisons"}]{.i-plot} [−16.1 [−20.0 to −11.9]{.m-sub}]{.m-val}
+:::
+
+::: {.i-axis}
+[]{.m-name} [[−24]{style="--t:-24"}[−12]{style="--t:-12"}[0]{style="--t:0"}[12]{style="--t:12"}]{.i-ticks} [points]{.i-unit}
+:::
+
+[Registered test on the same stored verdicts, no new judge calls. The other 35 models vote by the option they chose; a model whose answer is shorter than 40 characters abstains, and so does one whose letter could not be read, which favours the shortcut. A tie counts as a miss. Intervals resample groups of near-identical questions together. Without a solution, counting only the comparisons where the judge named a winner (1,017), the gap is +0.15 points (−2.9 to +3.7). The ring marks the row without a solution. [Result file](https://github.com/0ctave/TaxoArena/blob/main/docs/registrations/CROWD-PRIOR-K46_OUTCOME_PUBLIC.md).]{.fig-note}
 :::
 
 <details class="limits"><summary>What this does not show: that the judge checks the answers itself.</summary>
@@ -423,17 +448,25 @@ decide.
 ::: {.takeaway}
 The question: how much of the judge's lean toward the stronger model is a preference for the longer essay? The judge
 names the right answer far more often when it comes from the stronger model than when it comes from the weaker one.
-Holding fixed the length of the two answers removes only a small part of that contrast. This is an association in
+Holding fixed the length of the two answers removes at most a small part of that contrast, possibly none. This is an association in
 stored verdicts, not a causal test, and "stronger" here also reflects how hard the question was: where the weaker
 model was right, the stronger one had failed that question. If the class's top student got a question wrong, that
 question was probably unusually hard, so the papers where only the weaker model was right are probably also harder to
 mark.
 :::
 
-::: {.fig .is-pending}
-[No chart yet: the plan of this test is public; its result numbers are not published yet.]{.fig-title}
+::: {.fig style="--min:80;--max:105;--ref-line:100"}
+[Holding length fixed left most of the lean toward the stronger model [Share of the stronger-model contrast left once the two answers' stored lengths are held fixed, in percent, with a 95% interval: 1,802 comparisons]{.fig-sub}]{.fig-title}
 
-[Registered test on the same 1,802 stored verdicts. A regression of the judge's correct verdicts on the ratio of the two answers' stored lengths (logistic); errors clustered by groups of near-identical questions. Observational.]{.fig-note}
+::: {.interval}
+[Contrast left after length]{.m-name} [[]{.i-range style="--lo:88.1;--hi:100.2"}[]{.i-dot style="--v:94.6" title="94.6%, 95% interval 88.1 to 100.2, 1,802 comparisons"}]{.i-plot} [94.6% [88.1 to 100.2]{.m-sub}]{.m-val}
+:::
+
+::: {.i-axis}
+[]{.m-name} [[80]{style="--t:80"}[85]{style="--t:85"}[90]{style="--t:90"}[95]{style="--t:95"}[100]{style="--t:100"}[105]{style="--t:105"}]{.i-ticks} [%]{.i-unit}
+:::
+
+[Registered test on the same 1,802 stored verdicts. A regression of the judge's correct verdicts on the ratio of the two answers' stored lengths (logistic); errors clustered by groups of near-identical questions. Observational. A tie counts as a miss. 100% would mean that length removes nothing; the vertical line marks it, and the axis starts at 80. The interval reaches 100%, so length may remove nothing. The same figure as a ratio, as the record gives it: 0.9463 (95% interval 0.8809 to 1.0020). [Result file](https://github.com/0ctave/TaxoArena/blob/main/docs/registrations/LENGTH-VS-PRIOR-K46_OUTCOME_PUBLIC.md).]{.fig-note}
 :::
 
 <details class="limits"><summary>What this does not show: any causal effect of length.</summary>
@@ -491,7 +524,7 @@ wrong; this wording result is descriptive only.
 []{.m-name} [[−80]{style="--t:-80"}[−60]{style="--t:-60"}[−40]{style="--t:-40"}[−20]{style="--t:-20"}[0]{style="--t:0"}[20]{style="--t:20"}[]{style="--t:30"}]{.i-ticks} [points]{.i-unit}
 :::
 
-[Registered test with new judge calls. Two judges (grok-4-1-fast-non-reasoning, Mistral-Large-3), one recipe each; content-closed split; 37 contestant models; MMLU-Pro comparisons with exactly one right answer. The sheet gives only a final answer and was made wrong on purpose, naming the wrong answer; these are not natural errors. A tie counts as a miss. Intervals resample groups of near-identical questions and the contestant models together. The hollow diamond marks a descriptive row: that test had less support than planned. Result file not yet public.]{.fig-note}
+[Registered test with new judge calls. Two judges (grok-4-1-fast-non-reasoning, Mistral-Large-3), one recipe each; content-closed split; 37 contestant models; MMLU-Pro comparisons with exactly one right answer. The sheet gives only a final answer and was made wrong on purpose, naming the wrong answer; these are not natural errors. A tie counts as a miss. Intervals resample groups of near-identical questions and the contestant models together. The hollow diamond marks a descriptive row: that test had less support than planned. [Result file](https://github.com/0ctave/TaxoArena/blob/main/docs/registrations/JUDGE-KEY-DOSE_OUTCOME_PUBLIC.md).]{.fig-note}
 
 <details class="fig-data"><summary>More on the design</summary>
 
@@ -600,8 +633,8 @@ against 75.9% accuracy), so the gain depends on the real labels.
 
 ::: {.takeaway}
 A scorer is the program that pulls the final answer out of a model's worked solution and compares it with the key; an
-answer it does not accept counts as wrong. On MATH, on answers stored by the Open LLM Leaderboard before its scorer
-was fixed (1,309 questions, 18 models), replacing the stored scorer with a format-tolerant one reordered the models:
+answer it does not accept counts as wrong. On MATH, on answers stored by the Open LLM Leaderboard (1,309 questions,
+18 models), replacing the stored scorer with a format-tolerant one reordered the models:
 Qwen2.5-32B-Instruct moved from tied last (one of five models scoring 0%) to first place, and the two rankings were
 almost unrelated. 90% of the disagreements between the two scorers (4,586 of 5,088) were answer formats the stored
 scorer did not accept. Think of an exam scanner that reads only answers written the way it expects: a right result in
@@ -663,28 +696,28 @@ model from tied last to first. A forgiving scanner only ever adds marks, so it i
 </svg>
 <details class="fig-data"><summary>The 18 models, ranks and accuracies</summary>
 <table><thead><tr><th>Model</th><th>Stored rank</th><th>Stored acc.</th><th>Tolerant rank</th><th>Tolerant acc.</th></tr></thead><tbody>
-<tr><td>Qwen2.5-32B-Instruct</td><td>=16</td><td>0.0%</td><td>1</td><td>59.8%</td></tr>
-<tr><td>Qwen2.5-72B-Instruct</td><td>12</td><td>1.2%</td><td>2</td><td>58.4%</td></tr>
-<tr><td>Qwen2.5-Math-7B-Instruct</td><td>3</td><td>24.8%</td><td>3</td><td>56.4%</td></tr>
-<tr><td>Qwen2.5-7B-Instruct</td><td>=16</td><td>0.0%</td><td>4</td><td>48.9%</td></tr>
-<tr><td>Llama-3.3-70B-Instruct</td><td>13</td><td>0.2%</td><td>5</td><td>47.3%</td></tr>
-<tr><td>internlm2_5-20b-chat</td><td>=16</td><td>0.0%</td><td>6</td><td>39.7%</td></tr>
-<tr><td>Llama-3.1-70B-Instruct</td><td>1</td><td>28.0%</td><td>7</td><td>38.7%</td></tr>
-<tr><td>Qwen2.5-Coder-7B-Instruct</td><td>11</td><td>3.4%</td><td>8</td><td>37.8%</td></tr>
-<tr><td>Falcon3-10B-Instruct</td><td>2</td><td>25.9%</td><td>9</td><td>28.2%</td></tr>
-<tr><td>Yi-1.5-34B-Chat-16K</td><td>4</td><td>18.8%</td><td>10</td><td>22.4%</td></tr>
-<tr><td>Mistral-Small-Instruct-2409</td><td>5</td><td>18.1%</td><td>11</td><td>20.4%</td></tr>
-<tr><td>Phi-3.5-mini-instruct</td><td>7</td><td>15.0%</td><td>12</td><td>19.9%</td></tr>
-<tr><td>DeepSeek-R1-Distill-Llama-8B</td><td>=16</td><td>0.0%</td><td>13</td><td>19.8%</td></tr>
-<tr><td>Llama-3.2-3B-Instruct</td><td>6</td><td>15.6%</td><td>14</td><td>18.4%</td></tr>
-<tr><td>DeepSeek-R1-Distill-Qwen-32B</td><td>=16</td><td>0.0%</td><td>15</td><td>14.4%</td></tr>
-<tr><td>OLMo-2-1124-7B-Instruct</td><td>10</td><td>6.1%</td><td>16</td><td>14.3%</td></tr>
-<tr><td>c4ai-command-r-plus-08-2024</td><td>8</td><td>11.0%</td><td>17</td><td>12.9%</td></tr>
-<tr><td>Mixtral-8x7B-Instruct-v0.1</td><td>9</td><td>8.2%</td><td>18</td><td>10.0%</td></tr>
+<tr><td>Qwen2.5-32B-Instruct</td><td>=16</td><td>0.0%</td><td>1</td><td>59.5%</td></tr>
+<tr><td>Qwen2.5-72B-Instruct</td><td>12</td><td>1.2%</td><td>2</td><td>58.0%</td></tr>
+<tr><td>Qwen2.5-Math-7B-Instruct</td><td>3</td><td>24.6%</td><td>3</td><td>56.1%</td></tr>
+<tr><td>Qwen2.5-7B-Instruct</td><td>=16</td><td>0.0%</td><td>4</td><td>48.4%</td></tr>
+<tr><td>Llama-3.3-70B-Instruct</td><td>13</td><td>0.2%</td><td>5</td><td>46.8%</td></tr>
+<tr><td>internlm2_5-20b-chat</td><td>=16</td><td>0.0%</td><td>6</td><td>39.5%</td></tr>
+<tr><td>Llama-3.1-70B-Instruct</td><td>1</td><td>27.5%</td><td>7</td><td>38.2%</td></tr>
+<tr><td>Qwen2.5-Coder-7B-Instruct</td><td>11</td><td>3.3%</td><td>8</td><td>37.4%</td></tr>
+<tr><td>Falcon3-10B-Instruct</td><td>2</td><td>25.7%</td><td>9</td><td>27.9%</td></tr>
+<tr><td>Yi-1.5-34B-Chat-16K</td><td>4</td><td>18.5%</td><td>10</td><td>22.2%</td></tr>
+<tr><td>Mistral-Small-Instruct-2409</td><td>5</td><td>17.6%</td><td>11</td><td>19.9%</td></tr>
+<tr><td>Phi-3.5-mini-instruct</td><td>7</td><td>14.4%</td><td>12</td><td>19.5%</td></tr>
+<tr><td>DeepSeek-R1-Distill-Llama-8B</td><td>=16</td><td>0.0%</td><td>13</td><td>19.4%</td></tr>
+<tr><td>Llama-3.2-3B-Instruct</td><td>6</td><td>15.4%</td><td>14</td><td>18.2%</td></tr>
+<tr><td>DeepSeek-R1-Distill-Qwen-32B</td><td>=16</td><td>0.0%</td><td>15</td><td>14.3%</td></tr>
+<tr><td>OLMo-2-1124-7B-Instruct</td><td>10</td><td>6.0%</td><td>16</td><td>14.1%</td></tr>
+<tr><td>c4ai-command-r-plus-08-2024</td><td>8</td><td>10.9%</td><td>17</td><td>12.8%</td></tr>
+<tr><td>Mixtral-8x7B-Instruct-v0.1</td><td>9</td><td>8.1%</td><td>18</td><td>10.0%</td></tr>
 </tbody></table></details>
 ```
 
-[=16: five models scored 0% under the stored scorer and tie for places 14 to 18 (rank 16 on average); they are drawn from one point, and places moved are counted from 16. Registered test confirming a disclosed pilot; split by ID only; answers stored by the Open LLM Leaderboard. The table gives the accuracies of the public pilot table on 1,324 questions (the 1,309 plus 15 removed as near-copies or duplicates); the record states the ranks are the same, but the 1,309-question table is not public.]{.fig-note}
+[=16: five models scored 0% under the stored scorer and tie for places 14 to 18 (rank 16 on average); they are drawn from one point, and places moved are counted from 16. Registered test confirming a disclosed pilot; split by ID only; answers stored by the Open LLM Leaderboard. The table gives the accuracies on the 1,309 questions of the registered test.]{.fig-note}
 :::
 
 <details class="limits"><summary>What this does not show: which scorer is right.</summary>
@@ -698,8 +731,6 @@ model from tied last to first. A forgiving scanner only ever adds marks, so it i
   share 90%, 95% interval 89.0 to 91.2%). The other 502 were not classed as formats.
 - An exact measure of how unrelated the rankings are. Kendall tau-b between them is −0.05 (95% interval −0.10
   to +0.01; descriptive, it decides nothing).
-
-Hugging Face found and fixed that scorer in February 2025.
 
 </details>
 
@@ -717,7 +748,7 @@ The record reports these beside the positive results.
 ## Method {.chapter #method}
 
 An evaluation engine in Kotlin with Python analysis tools. The follow-up analysed published per-question results of
-12 to 342 models on MMLU-Pro, BBH, SuperGPQA, MATH and LiveCodeBench, with 95% intervals. Only some tests were
+12 to 342 models on MMLU-Pro, BBH, SuperGPQA, MATH, LiveCodeBench, MuSR and GPQA, with 95% intervals. Only some tests were
 registered before their data: for the thesis, the [errata](thesis-errata.qmd) (section 6) says which; in the
 follow-up, registration dates come from the project's own record and are not checked against an outside timestamp.
 
