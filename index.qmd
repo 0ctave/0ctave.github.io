@@ -50,15 +50,23 @@ about:
 
 ::: {#hero}
 
+AI models are now often graded by other AI models, called LLM judges. My master's thesis at TU Berlin set out to
+evaluate LLMs per domain and ended up measuring the judge instead: on MMLU-Pro, a multiple-choice exam benchmark, it
+did no better than always picking the stronger model. AI coding agents then carried the work further under my
+direction, on published results of 12 to 342 models, with registered tests and an audit of the thesis that I
+published as an errata page.
+
+In one registered test, two LLM judges ([one recipe each](research.qmd#w-judge-recipe): one model with one fixed
+prompt) compared answers to MMLU-Pro questions where exactly one of the two answers was right. The judges were also
+given an answer sheet that gave only a final answer. Some of those sheets were made wrong on purpose. The answer key,
+the benchmark's stored answer, was used only to score the judges afterwards. When the sheet named the wrong answer,
+both judges agreed with the answer key far less often than when it named the right one: on this evidence, both defer
+to the sheet over the content of the answers. Another lesson: on answers stored by a public leaderboard,
+changing only the program that marks the answers reordered the models, mostly because the stored one rejected some
+answer formats.
+
 I taught myself to program in Java, writing Minecraft mods and then a whole server network, long before engineering
 school gave me the theory.
-
-My master's thesis at TU Berlin was about LLM evaluation, and it ended up being a measurement of an LLM judge: on
-MMLU-Pro, the judge did no better than always picking the stronger model, and it often missed the right answer when
-the weaker model had it. The follow-up after it was carried out by AI coding agents on my call, on published results
-of 12 to 342 models, and it taught me how fragile a score can be: on answers stored by a public leaderboard, changing
-nothing but the answer scorer reordered the models, mostly because the stored scorer could not read some answer
-formats.
 
 Alongside that, I've been freelancing since 2021, in development and Linux infrastructure.
 
@@ -71,21 +79,47 @@ can start now.
 
 ::: {.work-item}
 
-[M.Sc. thesis and follow-up · Technische Universität Berlin · 2026]{.work-meta}
+[M.Sc. thesis, TU Berlin, and follow-up · 2026]{.work-meta}
 
-### [TaxoArena: per-domain LLM evaluation](research.qmd)
+### [TaxoArena: an LLM judge against a rule that never reads the answers](research.qmd)
 
-When does scoring language models per domain change which model you should use, or which comparison you can trust,
-compared with one pooled leaderboard?
+An arena where an LLM judge compares the answers of two models, and a measurement of that judge against the answer
+key. Where it named a winner, the judge agreed with the key about as often as a rule that never reads the answers,
+like a marker who sides with the usual top student without opening the paper; counting its ties, it did worse. In a
+later registered test, two judges (one recipe each) given an answer-only sheet made wrong on purpose deferred to
+it, on MMLU-Pro questions with exactly one right answer ([more](research.qmd#key-dose)).
+
+::: {.fig}
+[The judge matched the rule where it named a winner, and fell below it once its ties count [Agreement with the answer key, MMLU-Pro comparisons with exactly one right answer]{.fig-sub}]{.fig-title}
+
+::: {.meter}
+[LLM judge, where it named a winner [2,227 of 2,590]{.m-sub}]{.m-name} [[]{.m-fill style="--v:86.0" title="LLM judge: 2,227 of 2,590 comparisons"}]{.m-track} [86.0%]{.m-val}
+:::
+
+::: {.meter}
+[Rule: pick the stronger model, same comparisons [2,208 of 2,590]{.m-sub}]{.m-name} [[]{.m-fill .ctx style="--v:85.3" title="Rule: 2,208 of the same 2,590 comparisons"}]{.m-track} [85.3%]{.m-val}
+:::
+
+::: {.meter}
+[Judge, a tie counts as a miss [2,227 of 2,978]{.m-sub}]{.m-name} [[]{.m-fill style="--v:74.8" title="Judge: 2,227 of all 2,978 comparisons, a tie counted as a miss"}]{.m-track} [74.8%]{.m-val}
+:::
+
+::: {.meter}
+[Rule, all comparisons [2,488 of 2,978]{.m-sub}]{.m-name} [[]{.m-fill .ctx style="--v:83.5" title="Rule: 2,488 of all 2,978 comparisons"}]{.m-track} [83.5%]{.m-val}
+:::
+
+[MMLU-Pro (a multiple-choice exam benchmark), eight models, one judge, one seed; not registered; not a held-out split ([errata](thesis-errata.qmd)). Where it named a winner, judge minus rule +0.7 points, 95% interval −1.1 to +2.5 (within chance).]{.fig-note}
+:::
 
 ::: {.work-tags}
 - Kotlin
 - Python
 - Negative results reported
-- 95% intervals
+- Registered follow-up tests
+- Own-thesis audit
 :::
 
-[[Summary and results](research.qmd) · [Code and public record](https://github.com/0ctave/taxoarena)]{.work-links}
+[[Results, figure by figure](research.qmd) · [Errata](thesis-errata.qmd) · [Code and public record](https://github.com/0ctave/taxoarena)]{.work-links}
 
 :::
 
@@ -93,21 +127,31 @@ compared with one pooled leaderboard?
 
 [Open-source project · 2026]{.work-meta}
 
-### [Ward: face unlock for Linux](https://github.com/0ctave/ward)
+### [Ward: face unlock for Linux](projects.qmd#ward)
 
-Face unlock for login, sudo and system prompts, built for privacy: the face data stays on the machine. It uses IR and
-RGB cameras, an anti-spoofing CNN that runs on the device, and a password fallback that always works. A GTK 4 app and
-a CLI, built with Claude Code. Each version tag is published by GitHub Actions to Fedora COPR and the Ubuntu PPA, and
-it is tested on five distributions.
+Face unlock for login, sudo and system prompts, built for privacy: the face data stays on the machine.
+
+::: {.fig}
+[From the cameras to the unlock]{.fig-title}
+
+::: {.flow}
+- **Cameras** Infrared and RGB images of the face
+- **On the device** Face recognition, plus a check meant to tell a real face from a photo
+- **Unlock** Login, sudo and system prompts
+:::
+
+[The password always works as a fallback.]{.fig-note}
+:::
 
 ::: {.work-tags}
 - Python
 - OpenCV
+- dlib
 - ONNX Runtime
 - Linux packaging
 :::
 
-[[Code](https://github.com/0ctave/ward)]{.work-links}
+[[How it works](projects.qmd#ward) · [Code](https://github.com/0ctave/ward)]{.work-links}
 
 :::
 
@@ -115,12 +159,12 @@ it is tested on five distributions.
 
 [Open-source contribution · 2025]{.work-meta}
 
-### [Eclipse LMOS Arc](https://github.com/eclipse-lmos/arc/pull/337)
+### [Eclipse LMOS Arc](projects.qmd#eclipse-lmos-arc)
 
-Upgraded this Eclipse Foundation agent framework from LangChain4j 0.36 to 1.8, adapting the code across 15 files;
-merged upstream. I also proposed an architecture for multi-agent systems in its DSL.
+Upgraded the LangChain4j integration of this Eclipse Foundation agent framework from 0.36 to 1.8, adapting the code
+across 15 files; merged upstream. I also proposed an architecture for multi-agent systems in its DSL.
 
-[[Pull request](https://github.com/eclipse-lmos/arc/pull/337) · [Proposal](https://github.com/eclipse-lmos/arc/discussions/344)]{.work-links}
+[[What I changed](projects.qmd#eclipse-lmos-arc) · [Pull request](https://github.com/eclipse-lmos/arc/pull/337) · [Proposal](https://github.com/eclipse-lmos/arc/discussions/344)]{.work-links}
 
 :::
 

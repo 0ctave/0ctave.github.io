@@ -1,0 +1,858 @@
+/*-- scss:rules --*/
+// Figures for the "Paper & Ink" design: small charts and diagrams written directly in the .qmd files,
+// with no JavaScript and no build step. Colours come from --pi-* (styles/light.scss, styles/dark.scss).
+//
+// How to write one (Pandoc attributes; a number goes in a CSS variable):
+//
+//   ::: {.fig}
+//   [What the chart shows]{.fig-title}
+//
+//   ::: {.meter}
+//   [LLM judge]{.m-name} [[]{.m-fill style="--v:86.0" title="2,227 of 2,590"}]{.m-track} [86.0%]{.m-val}
+//   :::
+//
+//   [Scope and caveat of the numbers.]{.fig-note}
+//   :::
+//
+// Components:
+//   .fig        the frame: a title that says what is plotted, the marks, a note with the caveat
+//   .meter      one share of a whole (0 to 100%), one row per name; add .ctx to the fill for the comparison row
+//   .interval   an estimate with its interval on a shared axis; set the axis end on the frame: {.fig style="--max:8"}
+//   .i-axis     the tick labels of that axis: [2]{style="--t:2"}
+//   .flow       a list drawn as steps joined by arrows
+//   .takeaway   the one-sentence reading placed before a figure
+//   .limits     what the result does not show, in small type; a paragraph or a bold lead line plus a short list
+//   .fig-data   <details class="fig-data"> holding the table of the same numbers (also inside a .fig)
+//
+// Options added on 2026-12-10 (same rules as above):
+//   --min       on the .fig frame of an .interval figure: the axis then runs from --min to --max, and a zero line
+//               is drawn where 0 falls: {.fig style="--min:-6;--max:8"}. Default 0.
+//   .m-sub      muted bounds inside .m-val: [+2.67 [1.46 to 3.89]{.m-sub}]{.m-val}. On .interval rows they follow
+//               the value on the same line (every width); on a .meter.has-ci row they are a second line.
+//   .i-dot.no-ci  a hollow dot: an estimate the record gives without an interval (say so in the note)
+//   .m-ci       on a .meter row with .has-ci: an interval drawn under the bar, in ink (--lo, --hi in %)
+//   .m-ref      a dashed reference line across the bar at --ref % (say in the note what it marks)
+//   .flow.is-steps  a numbered vertical list of steps, one sentence each, at every width; add .last-after to draw
+//               the last step's number with a dashed ring (a step that comes afterwards, outside the loop)
+//   .slope      an inline SVG slope chart (two rank columns joined by lines), written as a raw HTML block inside
+//               a .fig: <svg class="slope" viewBox="0 0 320 H">; lines .ln, points .pt, the one emphasised line
+//               and point add .em; text classes .hd (column head), .mu (muted), .em (bold). Text is filled with
+//               --pi-ink / --pi-muted, never with a mark colour. viewBox 320 wide so text stays ~12 px at 390 px.
+//   .facts.glossary  the .facts list with plain-case terms, for a short glossary
+//   h3.section-label.chapter  a section label that opens a new part of the page (2px rule above, ink, larger
+//               than the plain muted .section-label, so the page reads chapter > result heading > label)
+// Critique round (2026-12-14): .fig-sub (muted second title line), .fig.is-pending (frame with no chart yet),
+//   .m-ref[data-label] (label above the reference line), .i-dot.alt (second scored arm: ring with a centre dot),
+//   .i-axis.m-axis (0-100 axis under meters), <details class="limits"> (folded limits with a visible summary).
+// KEY-DOSE round (2026-12-14): .fig-panel (a second panel's sub-title inside one frame, on the same axis).
+// Fix round 1 (2026-12-11): grey --pi-mark-ctx raised to 3:1 on the track in both themes; .i-range 4px; zero line
+// 2px with a fainter baseline; interval value column 9.5rem with the bounds inline at every width.
+//
+// Rules kept from the chart guidelines used to design them: bars start at zero, one accent hue plus a grey for
+// the comparison, thin marks with a rounded data end, every value printed beside its mark, text in the text
+// colours (never in the mark colour), the caveat on the figure itself.
+
+// ---------- Frame ----------
+.fig {
+  margin: 1.4rem 0 1.6rem;
+  padding: 1.1rem 1.25rem 1rem;
+  background: var(--pi-surface);
+  border: 1px solid var(--pi-rule);
+  border-radius: 6px;
+
+  p {
+    margin: 0;
+  }
+
+  .fig-title {
+    display: block;
+    margin-bottom: 0.9rem;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--pi-ink);
+  }
+
+  // Two-part title: the reading in bold, then metric, unit and n in a muted second line.
+  .fig-sub {
+    display: block;
+    margin-top: 0.15rem;
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: var(--pi-muted);
+  }
+
+  // A second panel in the same frame: a muted sub-title line with a thin rule above.
+  .fig-panel {
+    display: block;
+    margin: 0.9rem 0 0.4rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--pi-rule);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--pi-muted);
+  }
+
+  .fig-note {
+    display: block;
+    margin-top: 0.85rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--pi-rule);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--pi-muted);
+  }
+}
+
+// A frame that holds no chart yet (results not published): dashed, no surface, muted title.
+.fig.is-pending {
+  background: transparent;
+  border: 1px dashed var(--pi-rule);
+  padding: 0.8rem 1rem;
+
+  .fig-title {
+    font-weight: 500;
+    color: var(--pi-muted);
+    margin-bottom: 0.5rem;
+  }
+}
+
+// Secondary statistics folded under a figure note.
+.fig details.fig-data p {
+  margin: 0.35rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--pi-muted);
+}
+
+// ---------- Shared row: name | plot | value ----------
+.meter p,
+.interval p,
+.i-axis p {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 13.5rem) minmax(0, 1fr) 4.2rem;
+  align-items: center;
+  column-gap: 0.9rem;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.meter,
+.interval {
+  margin: 0.5rem 0;
+}
+
+.m-name {
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: var(--pi-ink);
+}
+
+.m-val {
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--pi-ink);
+  white-space: nowrap;
+}
+
+// ---------- Meter: a share of a whole ----------
+.m-track {
+  position: relative;
+  display: block;
+  height: 14px;
+  background: var(--pi-track);
+  border-radius: 0 4px 4px 0;
+}
+
+.m-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--v) * 1%);
+  background: var(--pi-mark);
+  border-radius: 0 4px 4px 0;
+  transition: filter 0.15s ease;
+
+  &.ctx {
+    background: var(--pi-mark-ctx);
+  }
+
+  &:hover {
+    filter: brightness(1.15);
+  }
+}
+
+// An interval under the bar (ink, so it never sits on the accent fill), and a dashed reference line.
+// The value stays level with its bar at every width; its bounds hang below it, in the row's bottom margin.
+.meter.has-ci {
+  margin-bottom: 1.4rem;
+}
+
+.meter.has-ci .m-val {
+  position: relative;
+  align-self: center;
+}
+
+.meter.has-ci .m-val .m-sub {
+  position: absolute;
+  top: 100%;
+  right: 0;
+}
+
+.m-ci {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: calc(var(--lo) * 1%);
+  width: calc((var(--hi) - var(--lo)) * 1%);
+  height: 2px;
+  background: var(--pi-ink);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    width: 2px;
+    height: 8px;
+    background: var(--pi-ink);
+  }
+
+  &::before {
+    left: -1px;
+  }
+
+  &::after {
+    right: -1px;
+  }
+}
+
+// 2px in ink and longer than the bar, so it stays visible where it crosses the accent fill in both themes.
+.m-ref {
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  bottom: -6px;
+  left: calc(var(--ref) * 1%);
+  margin-left: -1px;
+  border-left: 2px dashed var(--pi-ink);
+
+  // Optional label above the line: []{.m-ref style="--ref:50" data-label="coin toss, 50%"}
+  &[data-label]::before {
+    content: attr(data-label);
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    transform: translateX(-50%);
+    padding-bottom: 0.1rem;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--pi-muted);
+  }
+}
+
+.meter:has(.m-ref[data-label]) {
+  margin-top: 1.5rem;
+}
+
+// On phones the label would sit on the row's sub-label line; the figure note names the mark instead.
+@media (max-width: 575.98px) {
+  .m-ref[data-label]::before {
+    display: none;
+  }
+
+  .meter:has(.m-ref[data-label]) {
+    margin-top: 0;
+  }
+}
+
+// ---------- Interval: an estimate and its interval on a shared axis ----------
+// The axis runs from --min (default 0) to --max, both set on the .fig frame. The reference line is drawn at --ref-line
+// (default 0, the zero line); a ratio figure sets --ref-line:100.
+.interval p,
+.i-axis p {
+  grid-template-columns: minmax(7.5rem, 12rem) minmax(0, 1fr) 9.5rem;
+}
+
+// Bounds on the same line as the value at every width, so the value stays level with its row.
+.interval .m-sub {
+  display: inline;
+  margin-left: 0.35rem;
+}
+
+.i-plot {
+  position: relative;
+  display: block;
+  height: 22px;
+  background-image:
+    linear-gradient(var(--pi-muted), var(--pi-muted)),
+    linear-gradient(color-mix(in srgb, var(--pi-muted) 25%, transparent), color-mix(in srgb, var(--pi-muted) 25%, transparent));
+  background-size: 2px 100%, 100% 1px;
+  background-position: calc((var(--ref-line, 0) - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100%) 0, left center;
+  background-repeat: no-repeat;
+}
+
+.i-range {
+  position: absolute;
+  top: 9px;
+  left: calc((var(--lo) - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100%);
+  width: calc((var(--hi) - var(--lo)) / (var(--max) - var(--min, 0)) * 100%);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--pi-mark);
+
+  &.ctx {
+    background: var(--pi-mark-ctx);
+  }
+}
+
+.i-dot {
+  position: absolute;
+  top: 5px;
+  left: calc((var(--v) - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100% - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pi-mark);
+  box-shadow: 0 0 0 2px var(--pi-surface);
+
+  &.ctx {
+    background: var(--pi-mark-ctx);
+  }
+
+  // No interval in the record: a hollow dot.
+  &.no-ci {
+    background: var(--pi-surface);
+    box-shadow: inset 0 0 0 2px var(--pi-mark), 0 0 0 2px var(--pi-surface);
+  }
+
+  // A descriptive row (less support than planned): a hollow diamond, so it differs from .alt and .no-ci.
+  &.desc {
+    border-radius: 2px;
+    transform: rotate(45deg) scale(0.85);
+    background: var(--pi-surface);
+    box-shadow: inset 0 0 0 2px var(--pi-mark), 0 0 0 2px var(--pi-surface);
+  }
+
+  // A second scored arm in the accent colour: a ring with a centre dot, so it differs from .no-ci (hollow).
+  &.alt {
+    background: radial-gradient(circle, var(--pi-mark) 0 2.5px, var(--pi-surface) 3px);
+    box-shadow: inset 0 0 0 2px var(--pi-mark), 0 0 0 2px var(--pi-surface);
+  }
+}
+
+// Bounds printed under the value.
+.m-sub {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--pi-muted);
+}
+
+.i-axis {
+  margin-top: 0.15rem;
+
+  .i-ticks {
+    position: relative;
+    display: block;
+    height: 1.1rem;
+  }
+
+  .i-ticks span {
+    position: absolute;
+    left: calc((var(--t) - var(--min, 0)) / (var(--max) - var(--min, 0)) * 100%);
+    transform: translateX(-50%);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--pi-muted);
+  }
+
+  .i-ticks span:first-child {
+    transform: none;
+  }
+
+  // The last label ends at the axis end, so it never overflows into the value column.
+  .i-ticks span:last-child {
+    transform: translateX(-100%);
+  }
+
+  .i-unit {
+    font-size: 0.72rem;
+    color: var(--pi-muted);
+  }
+}
+
+// A 0-100 axis under meter rows: ::: {.i-axis .m-axis} on a frame with style="--max:100".
+.i-axis.m-axis p {
+  grid-template-columns: minmax(7.5rem, 13.5rem) minmax(0, 1fr) 4.2rem;
+}
+
+// ---------- Flow: steps joined by arrows ----------
+// One row of equal columns, whatever the number of steps (three to five fit the page width).
+.flow ul {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  background: var(--pi-paper);
+  border: 1px solid var(--pi-rule);
+  border-top: 2px solid var(--pi-mark);
+  border-radius: 4px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--pi-ink);
+
+  &::marker {
+    content: none;
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pi-muted);
+  }
+}
+
+// base.scss spaces list items in running text (main.content li + li); steps keep their own spacing.
+main.content .flow li,
+main.content .flow li + li {
+  margin: 0;
+}
+
+.flow li + li::before {
+  content: "→";
+  position: absolute;
+  left: -1.15rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  color: var(--pi-muted);
+}
+
+// ---------- Steps: a numbered vertical list (.flow.is-steps) ----------
+// For five steps or longer sentences, where boxes side by side would break words.
+.flow.is-steps ul {
+  display: block;
+  counter-reset: step;
+}
+
+main.content .flow.is-steps li {
+  padding: 0 0 1.05rem 2.75rem;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  counter-increment: step;
+
+  strong {
+    display: block;
+    margin-bottom: 0.05rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--pi-ink);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.flow.is-steps li::before,
+.flow.is-steps li + li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: none;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 2px solid var(--pi-mark);
+  border-radius: 50%;
+  background: var(--pi-surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--pi-ink);
+}
+
+.flow.is-steps li::after {
+  content: "";
+  position: absolute;
+  left: calc(0.9rem - 1px);
+  top: 1.95rem;
+  bottom: 0.2rem;
+  border-left: 2px solid var(--pi-mark-ctx);
+}
+
+.flow.is-steps li:last-child::after {
+  display: none;
+}
+
+.flow.is-steps.last-after li:last-child::before {
+  border-style: dashed;
+}
+
+// ---------- Slope chart (inline SVG, .slope) ----------
+.slope {
+  display: block;
+  width: 100%;
+  max-width: 25rem;
+  height: auto;
+  margin: 0 auto;
+  font-family: "Inter", system-ui, sans-serif;
+
+  text {
+    fill: var(--pi-ink);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hd {
+    font-weight: 600;
+  }
+
+  .mu {
+    fill: var(--pi-muted);
+  }
+
+  text.em {
+    font-weight: 700;
+    fill: var(--pi-ink);
+  }
+
+  .ln {
+    fill: none;
+    stroke: var(--pi-mark-ctx);
+    stroke-width: 1.4;
+  }
+
+  .ln.em {
+    stroke: var(--pi-mark);
+    stroke-width: 3;
+  }
+
+  .pt {
+    fill: var(--pi-mark-ctx);
+  }
+
+  .pt.em {
+    fill: var(--pi-mark);
+  }
+}
+
+// A data table inside a figure frame.
+.fig details.fig-data {
+  margin: 0.9rem 0 0;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: 0.2rem 0.4rem;
+    text-align: right;
+    border-bottom: 1px solid var(--pi-rule);
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--pi-muted);
+  }
+
+  // Names break at their hyphens first (break-word, unlike anywhere, keeps the longest segment as the column's
+  // minimum width, so the number columns cannot squeeze the names to one letter per line on a phone).
+  th:first-child,
+  td:first-child {
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: 0.72rem;
+
+    table {
+      font-size: 0.72rem;
+    }
+
+    th,
+    td {
+      padding: 0.2rem 0.2rem;
+    }
+  }
+}
+
+.fig-note a {
+  color: var(--pi-ink);
+  text-decoration: underline;
+}
+
+// ---------- Reading aids around a figure ----------
+.takeaway p {
+  margin: 0.2rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+// A takeaway split into several paragraphs keeps a visible gap between them.
+.takeaway p + p {
+  margin-top: 0.7rem;
+}
+
+.limits {
+  margin: 0.2rem 0 1.4rem;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--pi-rule);
+
+  p,
+  li {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--pi-muted);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  // A short list: one result per bullet, each with its denominator.
+  ul {
+    margin: 0.3rem 0 0;
+    padding-left: 1.1rem;
+    line-height: 1.45;
+  }
+
+  li, main.content & li + li {
+    margin: 0.1rem 0;
+    line-height: 1.45;
+  }
+
+  // Folded version: <details class="limits"><summary>What this does not show: ...</summary> ... </details>
+  &:is(details) > summary {
+    margin: 0;
+  }
+  &:is(details)[open] > summary {
+    margin-bottom: 0.2rem;
+  }
+
+  ul + p {
+    margin-top: 0.35rem;
+  }
+
+  strong {
+    font-weight: 600;
+    color: var(--pi-muted);
+  }
+}
+
+details.fig-data {
+  margin: -1rem 0 1.6rem;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.8rem;
+
+  summary {
+    cursor: pointer;
+    color: var(--pi-muted);
+  }
+
+  table {
+    margin: 0.5rem 0 0;
+    font-size: 0.8rem;
+  }
+}
+
+// ---------- Result blocks (Research) and project blocks (Projects) ----------
+// A heading in plain words, then the reading, the figure and the limits.
+main.content h3.result {
+  margin-top: 2.2rem;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+// Short labelled lines used in project descriptions: "Why", "How it works", "Where it stands".
+.facts dl,
+dl.facts {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.55rem 1rem;
+  margin: 1rem 0 1.2rem;
+
+  dt {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--pi-muted);
+    padding-top: 0.2rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+// A short glossary: the .facts list with plain-case terms.
+.facts.glossary dl {
+  grid-template-columns: 11rem minmax(0, 1fr);
+
+  dt {
+    font-size: 0.86rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--pi-ink);
+  }
+
+  dd {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+}
+
+// A section label that opens a new part of a long page.
+// Three levels: chapter label (ink, larger, 2px rule) > result heading > plain section label (muted).
+main.content h3.section-label.chapter {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--pi-rule);
+  font-size: 0.9rem;
+  color: var(--pi-ink);
+  letter-spacing: 0.08em;
+}
+
+// ---------- Home: a figure inside a work item ----------
+.work-item .fig {
+  margin: 0.9rem 0 0.9rem;
+}
+
+// ---------- Narrow screens: the flow becomes a column ----------
+@media (max-width: 767.98px) {
+  .flow ul {
+    grid-auto-flow: row;
+    gap: 1.3rem;
+  }
+
+  .flow li + li::before {
+    content: "↓";
+    left: 50%;
+    top: -1.25rem;
+    transform: translateX(-50%);
+  }
+}
+
+// ---------- Small screens ----------
+@media (max-width: 575.98px) {
+  .fig {
+    padding: 0.95rem 0.85rem 0.85rem;
+  }
+
+  .meter p,
+  .interval p,
+  .i-axis p {
+    grid-template-columns: minmax(0, 1fr) 4.2rem;
+    row-gap: 0.2rem;
+  }
+
+  .m-name {
+    grid-column: 1 / -1;
+  }
+
+  // Interval rows: name and value on one line, the plot full width below, so the axis keeps its room.
+  .interval p {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name val" "plot plot";
+    align-items: end;
+  }
+
+  .interval .m-name {
+    grid-area: name;
+    align-self: center;
+  }
+
+  .interval .m-val {
+    grid-area: val;
+  }
+
+  .interval .i-plot {
+    grid-area: plot;
+  }
+
+  .i-axis p {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .i-axis .m-name {
+    display: none;
+  }
+
+  // Interval axes: ticks span the full row, the same width as the full-width interval plots above; the unit goes on its own line.
+  .i-axis:not(.m-axis) .i-ticks,
+  .i-axis:not(.m-axis) .i-unit {
+    grid-column: 1 / -1;
+  }
+
+  .i-axis .i-unit {
+    display: block;
+    text-align: right;
+  }
+
+  // A taller zero line in ink, so the zero still reads on a narrow plot.
+  .i-plot {
+    height: 26px;
+    background-image:
+      linear-gradient(var(--pi-ink), var(--pi-ink)),
+      linear-gradient(color-mix(in srgb, var(--pi-muted) 25%, transparent), color-mix(in srgb, var(--pi-muted) 25%, transparent));
+  }
+
+  .i-range { top: 11px; }
+  .i-dot { top: 7px; }
+
+  .limits p,
+  .limits li {
+    font-size: 0.82rem;
+  }
+
+  .i-axis.m-axis p {
+    grid-template-columns: minmax(0, 1fr) 4.2rem;
+  }
+
+  .facts dl,
+  dl.facts {
+    grid-template-columns: 1fr;
+    gap: 0.1rem 0;
+
+    dd {
+      margin-bottom: 0.6rem;
+    }
+  }
+
+  .facts.glossary dl {
+    grid-template-columns: 1fr;
+  }
+}
