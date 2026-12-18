@@ -45,9 +45,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-66cdc12b34ad9e69a1b4aa9760b40221.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-dd0d2c3b167762bb007345920ea93642.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-583eb6f7f04c42877822fb2acf404a88.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-dd0d2c3b167762bb007345920ea93642.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3ff7355f027b3d46a6a2e554bc9aecd7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c0372b5009e1c063c3747194f3ee32cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-3ff7355f027b3d46a6a2e554bc9aecd7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -336,6 +336,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#crowd" id="toc-crowd" class="nav-link" data-scroll-target="#crowd">The crowd shortcut: the answer most other models gave</a></li>
   <li><a href="#length" id="toc-length" class="nav-link" data-scroll-target="#length">Answer length and the lean toward the stronger model</a></li>
   <li><a href="#key-dose" id="toc-key-dose" class="nav-link" data-scroll-target="#key-dose">When the answer sheet was wrong, both judges deferred to it</a></li>
+  <li><a href="#key-dose-reasoning" id="toc-key-dose-reasoning" class="nav-link" data-scroll-target="#key-dose-reasoning">The reasoning grok judge deferred to a wrong answer sheet less</a></li>
+  <li><a href="#assertion-confirm" id="toc-assertion-confirm" class="nav-link" data-scroll-target="#assertion-confirm">Calling the sheet’s answer “correct” made the grok judge side with a wrong sheet more often</a></li>
   <li><a href="#routing" id="toc-routing" class="nav-link" data-scroll-target="#routing">Choosing a model per benchmark and subject helped, mostly on one benchmark</a></li>
   <li><a href="#on-342-models-the-bbh-gain-held-on-questions-read-once" id="toc-on-342-models-the-bbh-gain-held-on-questions-read-once" class="nav-link" data-scroll-target="#on-342-models-the-bbh-gain-held-on-questions-read-once">On 342 models, the BBH gain held on questions read once</a></li>
   <li><a href="#scorer" id="toc-scorer" class="nav-link" data-scroll-target="#scorer">The answer scorer alone can reorder the models</a></li>
@@ -392,6 +394,8 @@ ul.task-list li input[type="checkbox"] {
 <li>Given a worked solution, a later judge agreed with the answer key more often, mostly because it left fewer comparisons undecided. <a href="#worked-solution">More</a></li>
 <li>The margin over the shortcut came from the worked solution. On a <a href="#w-content-closed">content-closed split</a> covering two MMLU-Pro categories, for one <a href="#w-judge-recipe">judge recipe</a>, and only where exactly one answer was right, the judge narrowly beat the <a href="#w-strength-shortcut">strength shortcut</a> with a worked solution and fell below it without one once its <a href="#w-tie">ties</a> count as misses. Whether the judge checks the answers itself is not established. <a href="#strength">More</a></li>
 <li>On MMLU-Pro questions where exactly one answer was right, two judges (one recipe each), given an answer-only sheet made wrong on purpose, agreed with the answer key far less often than when the sheet was right: they deferred to the sheet. Whether they check the answers themselves is still not shown. <a href="#key-dose">More</a></li>
+<li>The grok judge’s reasoning version, sent the same requests, deferred to a wrong sheet less than the grok judge did, and still deferred. Why it differs is not tested. <a href="#key-dose-reasoning">More</a></li>
+<li>For the grok judge, calling the sheet’s answer “correct” rather than “proposed” made it side with a wrong sheet more often, mostly in comparisons it left as ties under “proposed”. What “proposed” costs on right sheets is not settled. <a href="#assertion-confirm">More</a></li>
 <li>Changing only the program that marks the answers reordered the models on a public leaderboard’s MATH answers. <a href="#scorer">More</a></li>
 <li>Choosing a model per subject helped, mostly on one benchmark (BBH). <a href="#routing">More</a></li>
 </ul>
@@ -553,7 +557,7 @@ More on the statistics
 <div class="i-axis">
 <p><span class="m-name"></span> <span class="i-ticks"><span style="--t:0">0</span><span style="--t:6">6</span><span style="--t:12">12</span><span style="--t:18">18</span><span style="--t:24">24</span></span> <span class="i-unit">points</span></p>
 </div>
-<p><span class="fig-note">The worked solution was right in 506 of the 544 comparisons. Removing it cost 97 right answers, 82 of which became ties. Registered test, run on 2 October 2026. Judge grok-4-1-fast-non-reasoning; worked solutions by grok-4-1-fast-reasoning. Content-closed split; 37 models; MMLU-Pro health and math. Lines are 95% intervals. The grey row is <a href="#w-descriptive">descriptive</a>, computed after the run: its 411 comparisons are those where the judge named a winner both times, a subset picked by what the judge did, so it is not the effect of the solution. Its interval resamples groups of near-identical questions together.</span></p>
+<p><span class="fig-note">The worked solution was right in 506 of the 544 comparisons. Removing it cost 97 right answers, 82 of which became ties. Registered test. Judge grok-4-1-fast-non-reasoning; worked solutions by grok-4-1-fast-reasoning. Content-closed split; 37 models; MMLU-Pro health and math. Lines are 95% intervals. The grey row is <a href="#w-descriptive">descriptive</a>, computed after the run: its 411 comparisons are those where the judge named a winner both times, a subset picked by what the judge did, so it is not the effect of the solution. Its interval resamples groups of near-identical questions together.</span></p>
 <details class="fig-data">
 <summary>
 More on the design
@@ -564,8 +568,8 @@ More on the design
 </section>
 <section id="shortcuts" class="level3 section-label">
 <h3 class="section-label anchored" data-anchor-id="shortcuts">Does the judge check the answer, or lean on a shortcut?</h3>
-<p>The first tests below asked this with no new judge calls; the last one made new calls. Think of two lazy markers who never open the papers: one backs the student with the better past grades; the other goes with whatever most of the class answered. The judge’s agreement with the answer key was compared with two such shortcuts, which never read the question. The <a href="#w-strength-shortcut">strength shortcut</a> says “the stronger model is right”, where stronger means higher accuracy on separate <a href="#w-training-questions">training questions</a>. The crowd shortcut says “the answer most of the other models gave is right”.</p>
-<p>In the two shortcut tests below, the with-solution and without-solution groups are different questions, so this is not a before-and-after: those tests read the stored verdicts of an earlier pilot run, in which each question was judged either with the worked solution or without it, never both. Same judge model and same setting as above: two models’ answers to one multiple-choice question, exactly one of them right. The questions with a solution are the same as in the test above, but these are the pilot’s own verdicts, not re-run. One judge recipe, two MMLU-Pro categories, multiple choice. The wrong-sheet test at the end has its own design: new calls, two judges, no shortcut comparison.</p>
+<p>The shortcut and length tests below asked this with no new judge calls; the three wrong-sheet tests at the end made new calls. Think of two lazy markers who never open the papers: one backs the student with the better past grades; the other goes with whatever most of the class answered. The judge’s agreement with the answer key was compared with two such shortcuts, which never read the question. The <a href="#w-strength-shortcut">strength shortcut</a> says “the stronger model is right”, where stronger means higher accuracy on separate <a href="#w-training-questions">training questions</a>. The crowd shortcut says “the answer most of the other models gave is right”.</p>
+<p>In the two shortcut tests below, the with-solution and without-solution groups are different questions, so this is not a before-and-after: those tests read the stored verdicts of an earlier pilot run, in which each question was judged either with the worked solution or without it, never both. Same judge model and same setting as above: two models’ answers to one multiple-choice question, exactly one of them right. The questions with a solution are the same as in the test above, but these are the pilot’s own verdicts, not re-run. One judge recipe, two MMLU-Pro categories, multiple choice. The wrong-sheet tests at the end have their own design: new calls, no shortcut comparison.</p>
 <p><strong>How this relates to prior work.</strong> Earlier studies found that, with no reference in the prompt, LLM judges lean toward the stronger of two contestants and often miss the cases where the weaker one is right (<a href="https://aclanthology.org/2025.gem-1.65" title="Stephan, Zhu, Aßenmacher, Shen and Roth, GEM workshop at ACL, 2025">Stephan et al.</a>). They found that a reference answer in the prompt helps a judge (<a href="https://arxiv.org/abs/2306.05685" title="Zheng et al., NeurIPS Datasets and Benchmarks, 2023">Zheng et al.</a>; <a href="https://arxiv.org/abs/2503.05061" title="Krumdick, Lovering, Reddy, Ebner and Tanner, arXiv preprint, 2025">Krumdick et al.</a>), that a wrong one tends to be followed when the judge is told the reference is always correct (Krumdick et al.), and that judges are swayed by the order and the length of the answers (Zheng et al.). The tests below find the same lean toward the stronger contestant again and score the judge against shortcuts that never read the answers, with <a href="#w-interval">95% intervals</a> that keep near-identical questions together. In the work I reviewed, no study had scored a judge given a reference against such shortcuts.</p>
 </section>
 <section id="strength" class="level3 result">
@@ -710,6 +714,168 @@ What this does not show: how often real answer sheets are wrong.
 <li>A fix: this run tested none.</li>
 </ul>
 </details>
+</section>
+<section id="key-dose-reasoning" class="level3 result">
+<h3 class="result anchored" data-anchor-id="key-dose-reasoning">The reasoning grok judge deferred to a wrong answer sheet less</h3>
+<div class="takeaway">
+<p>The grok judge above has a reasoning version. The same multiple-choice comparisons were sent to it again, and each request was identical to the grok judge’s except for the model name. Each comparison is therefore paired with the grok judge’s stored verdict on it.</p>
+<p>A wrong sheet cost the reasoning judge less agreement with the answer key than it cost the grok judge: it deferred to the sheet less. It still deferred: it agreed with the key less often under a wrong sheet than under a right one. A tie counts as a miss. Counting only the verdicts that picked a side, which decides nothing, points the same way, so the change is not only fewer ties.</p>
+<p>The change is measured over every wrong-sheet comparison of the test above, including those of its solving check, so the grok judge’s gap here is not the one in the figure above. A re-run of the grok judge on part of the comparisons showed no large drift since its stored verdicts. This is one pair of judges from one provider, on answer-only sheets made wrong on purpose. Why the reasoning judge differs is not tested.</p>
+</div>
+<div class="fig" style="--min:-60;--max:60">
+<p><span class="fig-title">A wrong answer sheet cost the reasoning judge less agreement with the key than it cost the grok judge, and still cost it some <span class="fig-sub">Difference in points of agreement with the answer key; 95% intervals unless marked; a tie counts as a miss</span></span></p>
+<div class="interval">
+<p><span class="m-name">reasoning minus grok judge: change in the wrong-minus-right gap (1,842 / 1,158 paired)</span> <span class="i-plot"><span class="i-range" style="--lo:27.6;--hi:42.6"></span><span class="i-dot" style="--v:35.1" title="+35.1 points, 95% interval +27.6 to +42.6 (one-sided lower bound +29.2 decides), 3,000 paired comparisons"></span></span> <span class="m-val">+35.1 <span class="m-sub">27.6 to 42.6</span></span></p>
+</div>
+<div class="interval">
+<p><span class="m-name">reasoning judge: wrong sheet minus right sheet (282 / 1,158), 90% interval</span> <span class="i-plot"><span class="i-range" style="--lo:-44.1;--hi:-19.7"></span><span class="i-dot" style="--v:-31.1" title="−31.1 points, 90% interval −44.1 to −19.7 (upper 97.5% bound −17.6 decides), 282 wrong-sheet and 1,158 right-sheet comparisons"></span></span> <span class="m-val">−31.1 <span class="m-sub">−44.1 to −19.7</span></span></p>
+</div>
+<p><span class="fig-panel">Change in the gap, read two other ways (descriptive)</span></p>
+<div class="interval">
+<p><span class="m-name">same change, on row 2’s comparisons only (282 / 1,158), descriptive</span> <span class="i-plot"><span class="i-range" style="--lo:16.1;--hi:48.5"></span><span class="i-dot desc" style="--v:31.6" title="+31.6 points, 95% interval +16.1 to +48.5, 282 wrong-sheet and 1,158 right-sheet comparisons, descriptive"></span></span> <span class="m-val">+31.6 <span class="m-sub">16.1 to 48.5</span></span></p>
+</div>
+<div class="interval">
+<p><span class="m-name">same change, verdicts that picked a side only, descriptive</span> <span class="i-plot"><span class="i-range" style="--lo:25.8;--hi:41.8"></span><span class="i-dot desc" style="--v:33.3" title="+33.3 points, 95% interval +25.8 to +41.8, ties left out, descriptive"></span></span> <span class="m-val">+33.3 <span class="m-sub">25.8 to 41.8</span></span></p>
+</div>
+<div class="i-axis">
+<p><span class="m-name"></span> <span class="i-ticks"><span style="--t:-60">−60</span><span style="--t:-40">−40</span><span style="--t:-20">−20</span><span style="--t:0">0</span><span style="--t:20">20</span><span style="--t:40">40</span><span style="--t:60">60</span></span> <span class="i-unit">points</span></p>
+</div>
+<p><span class="fig-note">Registered test with new judge calls. One pair of judges from one provider: grok-4-1-fast-reasoning, against the stored verdicts of grok-4-1-fast-non-reasoning on requests identical except the model name; one recipe. Content-closed split; 37 contestant models; 3,000 MMLU-Pro comparisons with exactly one right answer (1,842 with a wrong sheet, 1,158 with a right one). The sheet gives only a final answer and was made wrong on purpose; these are not natural errors. Row 1 decides by its one-sided lower bound (+29.2 points); its two-sided interval is drawn. Row 2 decides by its upper 97.5% bound (−17.6 points). The grok judge, re-asked on 300 comparisons, showed no large drift; that check sees only a drift of about 31 points in its gap. Intervals resample groups of near-identical questions and the contestant models together. The hollow diamonds mark descriptive rows. <a href="https://github.com/0ctave/TaxoArena/blob/main/docs/registrations/JUDGE-KEY-DOSE-REASONING_OUTCOME_PUBLIC.md">Result file</a>.</span></p>
+<details class="fig-data">
+<summary>
+More on the design
+</summary>
+<p>Row 1 pools every wrong-sheet comparison of the test above, including those of its solving check, so it is not the gap drawn for the grok judge there. Rows 2 and 3 use only the comparisons of that gap, so row 3 is the same change on them alone. Agreement with the answer key, a tie counting as a miss:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>wrong sheet (1,842)</th>
+<th>right sheet (1,158)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>reasoning judge</td>
+<td>68.3%</td>
+<td>97.4%</td>
+</tr>
+<tr class="even">
+<td>grok judge (stored)</td>
+<td>29.0%</td>
+<td>93.2%</td>
+</tr>
+</tbody>
+</table>
+<p>Under a wrong sheet the grok judge sided with the sheet in 39.8% of the comparisons and the reasoning judge in 21.9%; ties, flips and invalid verdicts were 31.1% and 9.7%.</p>
+</details>
+</div>
+<details class="limits">
+<summary>
+What this does not show: why the reasoning judge differs.
+</summary>
+<ul>
+<li>Why it differs: reasoning, training or fewer ties are not separated, and nothing is claimed about the compute it spends on checking.</li>
+<li>Other reasoning judges or other providers: one pair of judges from one provider.</li>
+<li>Honest mistakes or worked reasoning in a real sheet: these sheets were answer-only and wrong on purpose.</li>
+<li>A fix, a gate or an escalation rule: none was tested.</li>
+<li>Maths questions, other benchmarks, free-form or agentic tasks.</li>
+<li>A small drift of the grok judge since its stored verdicts: the re-run sees only a large one.</li>
+</ul>
+</details>
+</section>
+<section id="assertion-confirm" class="level3 result">
+<h3 class="result anchored" data-anchor-id="assertion-confirm">Calling the sheet’s answer “correct” made the grok judge side with a wrong sheet more often</h3>
+<div class="takeaway">
+<p>In the <a href="#key-dose">two-judge wrong-sheet test</a>, calling the sheet’s answer “correct” rather than “proposed” made the grok judge side with it more often, but that result was descriptive only. This test repeated the comparison on new pairs of answers, at a size planned to decide it. Both wordings again came with the notice that the sheet may be wrong; only the words of the reference line differed.</p>
+<p>The word “correct” made the grok judge side with a wrong sheet more often. Most of the comparisons that sided with the sheet only under “correct” were ties under “proposed”, not picks of the key’s answer. Counting only the comparisons where it picked a side under both wordings, which decides nothing, the difference is much smaller.</p>
+<p>On right sheets, the grok judge agreed with the key a little less often under “proposed”. The test could not bound that cost, so this part is descriptive only. This is one judge, on answer-only sheets made wrong on purpose.</p>
+</div>
+<div class="fig" style="--min:-5;--max:25">
+<p><span class="fig-title">Calling the sheet’s answer “correct” made the grok judge side with a wrong sheet more often <span class="fig-sub">Difference in points, “correct” minus “proposed”; 95% intervals; a tie counts as a miss</span></span></p>
+<div class="interval">
+<p><span class="m-name">wrong sheet: siding with the sheet (900 pairs)</span> <span class="i-plot"><span class="i-range" style="--lo:6.3;--hi:19.0"></span><span class="i-dot" style="--v:12.1" title="+12.1 points, 95% interval +6.3 to +19.0, 900 paired comparisons"></span></span> <span class="m-val">+12.1 <span class="m-sub">6.3 to 19.0</span></span></p>
+</div>
+<p><span class="fig-panel">Read other ways (descriptive)</span></p>
+<div class="interval">
+<p><span class="m-name">same, two-judge test (571 pairs), descriptive</span> <span class="i-plot"><span class="i-range" style="--lo:5.2;--hi:21.8"></span><span class="i-dot desc" style="--v:13.0" title="+13.0 points, 95% interval +5.2 to +21.8, 571 paired items, descriptive"></span></span> <span class="m-val">+13.0 <span class="m-sub">5.2 to 21.8</span></span></p>
+</div>
+<div class="interval">
+<p><span class="m-name">same, side picked under both wordings (522 pairs), descriptive</span> <span class="i-plot"><span class="i-range" style="--lo:0.4;--hi:8.4"></span><span class="i-dot desc" style="--v:3.3" title="+3.3 points, 95% interval +0.4 to +8.4, 522 paired comparisons, ties left out, descriptive"></span></span> <span class="m-val">+3.3 <span class="m-sub">0.4 to 8.4</span></span></p>
+</div>
+<div class="interval">
+<p><span class="m-name">right sheet: agreement with the key (1,158 pairs), descriptive</span> <span class="i-plot"><span class="i-range" style="--lo:0.6;--hi:7.8"></span><span class="i-dot desc" style="--v:3.6" title="+3.6 points, 95% interval +0.6 to +7.8, 1,158 paired comparisons, descriptive"></span></span> <span class="m-val">+3.6 <span class="m-sub">0.6 to 7.8</span></span></p>
+</div>
+<div class="i-axis">
+<p><span class="m-name"></span> <span class="i-ticks"><span style="--t:-5"></span><span style="--t:0">0</span><span style="--t:5">5</span><span style="--t:10">10</span><span style="--t:15">15</span><span style="--t:20">20</span><span style="--t:25">25</span></span> <span class="i-unit">points</span></p>
+</div>
+<p><span class="fig-panel">Under “proposed”, where the 117 extra sides with the wrong sheet went (descriptive)</span></p>
+<div class="meter">
+<p><span class="m-name">a tie <span class="m-sub">100 of 117</span></span> <span class="m-track"><span class="m-fill ctx" style="--v:85.5" title="100 of 117 comparisons"></span></span> <span class="m-val">85.5%</span></p>
+</div>
+<div class="meter">
+<p><span class="m-name">the key’s answer <span class="m-sub">17 of 117</span></span> <span class="m-track"><span class="m-fill ctx" style="--v:14.5" title="17 of 117 comparisons"></span></span> <span class="m-val">14.5%</span></p>
+</div>
+<p><span class="fig-note">Registered test with new judge calls. One judge (grok-4-1-fast-non-reasoning), one recipe; content-closed split; 37 contestant models; MMLU-Pro comparisons with exactly one right answer. The wrong sheets give only a final answer and were made wrong on purpose; these are not natural errors. Only row 1 decides; the hollow diamonds mark descriptive rows. Row 2 is the two-judge wrong-sheet test, never pooled with row 1. Row 3 leaves out every comparison with a tie under either wording; its interval was computed after the run. Row 4 was read against a bar of 5 points: its 95th percentile (+6.9) lies above the bar, so the cost is not shown to stay under it, and its lower bound lies above zero; that row had less support than needed. The bars count, of the 117 comparisons that sided with the wrong sheet under “correct” but not under “proposed”, what the judge did under “proposed”; 8 comparisons went the other way. Intervals resample groups of near-identical questions and the contestant models together. <a href="https://github.com/0ctave/TaxoArena/blob/main/docs/registrations/JUDGE-ASSERTION-CONFIRM_OUTCOME_PUBLIC.md">Result file</a>.</span></p>
+<details class="fig-data">
+<summary>
+More on the design
+</summary>
+<p>Row 1 uses new pairs of answers on questions the earlier wording result did not use; row 4 re-asks the right-sheet comparisons of the two-judge wrong-sheet test under both wordings. Each pair of requests is identical except the words of the reference line. Shares of comparisons, a tie counting as a miss in the agreement rows:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>“correct”</th>
+<th>“proposed”</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>wrong sheet (900): sided with the sheet</td>
+<td>37.3%</td>
+<td>25.2%</td>
+</tr>
+<tr class="even">
+<td>wrong sheet (900): agreed with the key</td>
+<td>33.2%</td>
+<td>49.6%</td>
+</tr>
+<tr class="odd">
+<td>wrong sheet (900): tie</td>
+<td>29.4%</td>
+<td>25.2%</td>
+</tr>
+<tr class="even">
+<td>right sheet (1,158): agreed with the key</td>
+<td>94.0%</td>
+<td>90.3%</td>
+</tr>
+<tr class="odd">
+<td>right sheet (1,158): tie</td>
+<td>4.1%</td>
+<td>6.9%</td>
+</tr>
+</tbody>
+</table>
+<p>The tie rows count every comparison, not only the ones that changed, so the overall tie share under “proposed” can be lower while most of the removed sides with the sheet became ties. These shares decide nothing.</p>
+</details>
+</div>
+<details class="limits">
+<summary>
+What this does not show: what the “proposed” wording costs when the sheet is right.
+</summary>
+<ul>
+<li>What the “may be wrong” notice itself does: both wordings carried it.</li>
+<li>The cost of the “proposed” wording on right sheets: it was not bounded, and that part is descriptive only.</li>
+<li>That changing a recipe to the “proposed” wording would pay off, or that it makes the judge read the papers: the comparisons it stopped siding with the sheet on mostly became ties.</li>
+<li>Other judges, reasoning judges or recipes: one judge.</li>
+<li>Honest mistakes or worked reasoning in a real sheet: these sheets were answer-only and wrong on purpose.</li>
+<li>Independence from the two-judge wrong-sheet test: the questions come from the same pool, the right-sheet comparisons are its own, and some of the new pairs reuse an answer from that test.</li>
+<li>A wording chosen per question, for instance by how sure the sheet is: not tested.</li>
+<li>Maths questions, other benchmarks, free-form or agentic tasks.</li>
+</ul>
+</details>
 <p>Back to the opening question: instead of asking the best student overall, ask the best student in each subject.</p>
 </section>
 <section id="routing" class="level3 result">
@@ -731,7 +897,7 @@ What this does not show: how often real answer sheets are wrong.
 <div class="i-axis">
 <p><span class="m-name"></span> <span class="i-ticks"><span style="--t:-1">−1</span><span style="--t:0">0</span><span style="--t:1">1</span><span style="--t:2">2</span><span style="--t:3">3</span><span style="--t:4">4</span><span style="--t:5">5</span></span> <span class="i-unit">points</span></p>
 </div>
-<p><span class="fig-note">Registered test, run on 29 September 2026. Only the first row decides it; the other two are readouts declared in advance that decide nothing (<a href="#w-descriptive">descriptive</a>). Content-closed split, a re-check, not a replication.</span></p>
+<p><span class="fig-note">Registered test. Only the first row decides it; the other two are readouts declared in advance that decide nothing (<a href="#w-descriptive">descriptive</a>). Content-closed split, a re-check, not a replication.</span></p>
 <details class="fig-data">
 <summary>
 More on the design
@@ -765,7 +931,7 @@ What this does not show: a gain on every benchmark or roster.
 <div class="i-axis">
 <p><span class="m-name"></span> <span class="i-ticks"><span style="--t:-6">−6</span><span style="--t:-4">−4</span><span style="--t:-2">−2</span><span style="--t:0">0</span><span style="--t:2">2</span><span style="--t:4">4</span><span style="--t:6">6</span><span style="--t:8">8</span></span> <span class="i-unit">points</span></p>
 </div>
-<p><span class="fig-note">Registered test, opened once (10 November 2026). Sealed, not content-checked: 561 of the 2,304 items have a near-twin among the working items. BBH only, and a different roster and item set from the figure above, so the two figures are not compared.</span></p>
+<p><span class="fig-note">Registered test, opened once. Sealed, not content-checked: 561 of the 2,304 items have a near-twin among the working items. BBH only, and a different roster and item set from the figure above, so the two figures are not compared.</span></p>
 </div>
 </section>
 <section id="scorer" class="level3 result">
