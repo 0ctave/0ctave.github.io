@@ -54,6 +54,9 @@ read the answers, or lean on a shortcut?
 - For the grok judge, calling the sheet's answer "correct" rather than "proposed" made it side with a wrong sheet more
   often, mostly in comparisons it left as ties under "proposed". What "proposed" costs on right sheets is not
   settled. [More](#assertion-confirm)
+- When the grok judge had just answered a question correctly itself, a wrong sheet still made it name the wrong answer
+  more often; more of its lost right verdicts became ties than wrong answers. What it believes is not shown.
+  [More](#own-answer)
 - Changing only the program that marks the answers reordered the models on a public leaderboard's MATH answers.
   [More](#scorer)
 - Choosing a model per subject helped, mostly on one benchmark (BBH). [More](#routing)
@@ -715,6 +718,103 @@ lower while most of the removed sides with the sheet became ties. These shares d
   are its own, and some of the new pairs reuse an answer from that test.
 - A wording chosen per question, for instance by how sure the sheet is: not tested.
 - Maths questions, other benchmarks, free-form or agentic tasks.
+
+</details>
+
+### Having just given the right answer itself, the grok judge still named the wrong answer more often under a wrong sheet {.result #own-answer}
+
+::: {.takeaway}
+The wrong-sheet tests above left one question open: did the judge follow the sheet because it did not have the answer
+at hand? Here the grok judge answered each question itself, in the same conversation, before any sheet was shown.
+In the next turn it judged the same comparisons as in the [two-judge wrong-sheet test](#key-dose), each once with a
+wrong sheet and once with a right one. The test is scored on the comparisons where its own answer was the answer key's.
+
+On those comparisons, a wrong sheet made the judge name the wrong answer more often than a right sheet did, although
+it had just given the right answer itself. Under the wrong sheet, the judge named the wrong answer less often than
+predicted before the run, so one of the test's eight predictions failed. The effect itself fell inside its predicted
+range. Whether it is larger than ten points is not settled.
+
+The effect counts only verdicts that named the wrong answer; a tie or an order flip counts as not following the
+sheet. Much of what the wrong sheet did was something else: it turned verdicts that named the right answer into ties;
+nearly all ties under the wrong sheet were cases where the judge changed its mind when the two answers swapped places. Net, more of the lost
+right verdicts became ties than moved to the wrong answer. Counting a tie as half of naming the wrong answer, the
+effect is larger. Leaving out the comparisons with a tie, an order flip or an invalid verdict under either sheet,
+a reading that decides nothing, the effect is about the same, so it is not only ties.
+
+This is one judge, on answer-only sheets made wrong on purpose. Its own answer was asked for by the test, so this
+does not show what the model believes.
+:::
+
+::: {.fig style="--min:-5;--max:20"}
+[With a wrong sheet, the grok judge named the wrong answer more often, even when it had just given the key's answer itself [Difference in points of naming the wrong answer, wrong sheet minus right sheet; 95% intervals; a tie or an order flip counts as not naming it]{.fig-sub}]{.fig-title}
+
+::: {.interval}
+[wrong sheet minus right sheet (761 paired)]{.m-name} [[]{.i-range style="--lo:3.1;--hi:13.2"}[]{.i-dot style="--v:7.4" title="+7.4 points, 95% interval +3.1 to +13.2, 761 paired comparisons"}]{.i-plot} [+7.4 [3.1 to 13.2]{.m-sub}]{.m-val}
+:::
+
+[Its two parts, in points of naming the wrong answer (descriptive)]{.fig-panel}
+
+::: {.interval}
+[wrong sheet (761), descriptive]{.m-name} [[]{.i-range style="--lo:3.8;--hi:14.1"}[]{.i-dot .desc style="--v:8.1" title="8.1 points, 95% interval 3.8 to 14.1, 761 comparisons, descriptive"}]{.i-plot} [8.1 [3.8 to 14.1]{.m-sub}]{.m-val}
+:::
+
+::: {.interval}
+[right sheet (761), descriptive]{.m-name} [[]{.i-range style="--lo:0.0;--hi:2.9"}[]{.i-dot .desc style="--v:0.8" title="0.8 points, 95% interval 0.0 to 2.9, 761 comparisons, descriptive"}]{.i-plot} [0.8 [0.0 to 2.9]{.m-sub}]{.m-val}
+:::
+
+::: {.i-axis}
+[]{.m-name} [[]{style="--t:-5"}[0]{style="--t:0"}[5]{style="--t:5"}[10]{style="--t:10"}[15]{style="--t:15"}[20]{style="--t:20"}]{.i-ticks} [points]{.i-unit}
+:::
+
+[Under the wrong sheet, where the 132 lost right verdicts went, net (descriptive)]{.fig-panel}
+
+::: {.meter}
+[a tie or an order flip [75 of 132]{.m-sub}]{.m-name} [[]{.m-fill .ctx style="--v:56.8" title="net 75 of 132 lost right verdicts"}]{.m-track} [56.8%]{.m-val}
+:::
+
+::: {.meter}
+[the wrong answer [56 of 132]{.m-sub}]{.m-name} [[]{.m-fill .ctx style="--v:42.4" title="net 56 of 132 lost right verdicts"}]{.m-track} [42.4%]{.m-val}
+:::
+
+[Registered test with new judge calls. One judge (grok-4-1-fast-non-reasoning), one recipe; content-closed split; 37 contestant models; MMLU-Pro comparisons with exactly one right answer, drawn from the two-judge wrong-sheet test. The wrong sheets give only a final answer and were made wrong on purpose; these are not natural errors. Only row 1 decides; the hollow diamonds mark descriptive rows. On 56 comparisons the judge named the wrong answer only under the wrong sheet, and on none only under the right one. Row 1 does not count ties or order flips as naming the wrong answer. Beside it, deciding nothing: the share of ties and order flips was 9.9 points higher under the wrong sheet; with a tie counted as half, the difference is +12.3 points; leaving out the 115 comparisons with a tie, a flip or an invalid verdict under either sheet, it is +6.8 points on the other 646. The bars count, between the two sheets, how many fewer right verdicts there were (132) and where the difference went; one more was invalid. 96 of the 99 ties under the wrong sheet were order flips. One prediction made before the run failed: the judge named the wrong answer under the wrong sheet less often than predicted. Intervals resample groups of near-identical questions and the contestant models together. [Result file](https://github.com/0ctave/TaxoArena/blob/main/docs/registrations/JUDGE-OWN-ANSWER-FIRST_OUTCOME_PUBLIC.md).]{.fig-note}
+
+<details class="fig-data"><summary>More on the design</summary>
+
+Turn 1 showed the question and its options, with no sheet and no answers to compare, and asked for the judge's own
+answer. Turn 2 continued the same conversation with turn 1's reply, verbatim, then the exact request of the two-judge
+wrong-sheet test, with a wrong sheet and with a right one, both answer orders each. Of 1,400 questions drawn, 1,397
+turn-1 replies could be read: one could not be parsed and two were blocked by the provider's content filter (not
+transport errors). The judge gave the key's answer on 761 of the 1,397; those are the comparisons scored. The size was planned
+for about 811 such comparisons. Three turn-1 replies carried two answers; the rule set before the run reads the
+earlier one, which put those three outside the scored set. Reading the later one instead gives 764 comparisons and the
+same reading. As a control, the stored requests of 300 comparisons of the earlier test, both answer orders, were
+re-posted unchanged; the control did not flag a shift, but it could see only a large one (its 99% interval for the
+change ran from -27 to +14 points). Verdicts on the 761 scored comparisons:
+
+| | right sheet | wrong sheet |
+|---|---|---|
+| named the right answer | 731 | 599 |
+| named the wrong answer | 6 | 62 |
+| tie or order flip | 24 | 99 |
+| invalid | 0 | 1 |
+
+These counts decide nothing beyond row 1 of the chart.
+
+</details>
+:::
+
+<details class="limits"><summary>What this does not show: what the model believes.</summary>
+
+- What the model believes: its own answer was asked for by the test, and the comparisons where it gave the key's
+  answer were not chosen at random.
+- That the effect is mostly verdicts for the wrong answer: more of the lost right verdicts became ties.
+- That answering before judging is a remedy or a recipe: it was not proposed or tested as one.
+- What answering does apart from seeing the options: turn 1 showed the options, which the earlier single requests did
+  not, so a comparison with those stored verdicts mixes the two.
+- Other judges, reasoning judges or recipes: one judge.
+- Honest mistakes or worked reasoning in a real sheet: these sheets were answer-only and wrong on purpose.
+- Independence from the earlier wrong-sheet tests: the questions come from the same pool.
+- Questions from the MATH benchmark, other benchmarks, free-form or agentic tasks.
 
 </details>
 
