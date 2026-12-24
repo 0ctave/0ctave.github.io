@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://0ctave.github.io/research.html</loc>
-    <lastmod>2026-12-18T13:37:40.715Z</lastmod>
-  </url>
-  <url>
-    <loc>https://0ctave.github.io/writing/index.html</loc>
-    <lastmod>2026-12-18T13:37:40.716Z</lastmod>
-  </url>
-  <url>
     <loc>https://0ctave.github.io/thesis-errata.html</loc>
-    <lastmod>2026-12-18T13:37:40.716Z</lastmod>
+    <lastmod>2026-12-24T14:17:25.880Z</lastmod>
   </url>
   <url>
     <loc>https://0ctave.github.io/projects.html</loc>
-    <lastmod>2026-12-18T13:37:40.715Z</lastmod>
+    <lastmod>2026-12-24T14:17:25.878Z</lastmod>
+  </url>
+  <url>
+    <loc>https://0ctave.github.io/research.html</loc>
+    <lastmod>2026-12-24T14:17:25.879Z</lastmod>
+  </url>
+  <url>
+    <loc>https://0ctave.github.io/writing/index.html</loc>
+    <lastmod>2026-12-24T14:17:25.880Z</lastmod>
   </url>
   <url>
     <loc>https://0ctave.github.io/index.html</loc>
-    <lastmod>2026-12-18T13:37:40.715Z</lastmod>
+    <lastmod>2026-12-24T14:17:25.878Z</lastmod>
   </url>
 </urlset>

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -40,14 +40,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-66cdc12b34ad9e69a1b4aa9760b40221.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-86425011ee0a51ff33e43e0cfbfc0007.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-66cdc12b34ad9e69a1b4aa9760b40221.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5bae60555176c52d15c5ff0be594dce0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-ac27c83b8cae596af500201a20a9d675.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5bae60555176c52d15c5ff0be594dce0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3ff7355f027b3d46a6a2e554bc9aecd7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-c0372b5009e1c063c3747194f3ee32cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-3ff7355f027b3d46a6a2e554bc9aecd7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-75a657866f009d1cea6ec1222b1cadd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f93a8fff316a038cc3f2b3210a044f68.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-75a657866f009d1cea6ec1222b1cadd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -338,6 +338,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#key-dose" id="toc-key-dose" class="nav-link" data-scroll-target="#key-dose">When the answer sheet was wrong, both judges deferred to it</a></li>
   <li><a href="#key-dose-reasoning" id="toc-key-dose-reasoning" class="nav-link" data-scroll-target="#key-dose-reasoning">The reasoning grok judge deferred to a wrong answer sheet less</a></li>
   <li><a href="#assertion-confirm" id="toc-assertion-confirm" class="nav-link" data-scroll-target="#assertion-confirm">Calling the sheet’s answer “correct” made the grok judge side with a wrong sheet more often</a></li>
+  <li><a href="#own-answer" id="toc-own-answer" class="nav-link" data-scroll-target="#own-answer">Having just given the right answer itself, the grok judge still named the wrong answer more often under a wrong sheet</a></li>
   <li><a href="#routing" id="toc-routing" class="nav-link" data-scroll-target="#routing">Choosing a model per benchmark and subject helped, mostly on one benchmark</a></li>
   <li><a href="#on-342-models-the-bbh-gain-held-on-questions-read-once" id="toc-on-342-models-the-bbh-gain-held-on-questions-read-once" class="nav-link" data-scroll-target="#on-342-models-the-bbh-gain-held-on-questions-read-once">On 342 models, the BBH gain held on questions read once</a></li>
   <li><a href="#scorer" id="toc-scorer" class="nav-link" data-scroll-target="#scorer">The answer scorer alone can reorder the models</a></li>
@@ -396,6 +397,7 @@ ul.task-list li input[type="checkbox"] {
 <li>On MMLU-Pro questions where exactly one answer was right, two judges (one recipe each), given an answer-only sheet made wrong on purpose, agreed with the answer key far less often than when the sheet was right: they deferred to the sheet. Whether they check the answers themselves is still not shown. <a href="#key-dose">More</a></li>
 <li>The grok judge’s reasoning version, sent the same requests, deferred to a wrong sheet less than the grok judge did, and still deferred. Why it differs is not tested. <a href="#key-dose-reasoning">More</a></li>
 <li>For the grok judge, calling the sheet’s answer “correct” rather than “proposed” made it side with a wrong sheet more often, mostly in comparisons it left as ties under “proposed”. What “proposed” costs on right sheets is not settled. <a href="#assertion-confirm">More</a></li>
+<li>When the grok judge had just answered a question correctly itself, a wrong sheet still made it name the wrong answer more often; more of its lost right verdicts became ties than wrong answers. What it believes is not shown. <a href="#own-answer">More</a></li>
 <li>Changing only the program that marks the answers reordered the models on a public leaderboard’s MATH answers. <a href="#scorer">More</a></li>
 <li>Choosing a model per subject helped, mostly on one benchmark (BBH). <a href="#routing">More</a></li>
 </ul>
@@ -874,6 +876,92 @@ What this does not show: what the “proposed” wording costs when the sheet is
 <li>Independence from the two-judge wrong-sheet test: the questions come from the same pool, the right-sheet comparisons are its own, and some of the new pairs reuse an answer from that test.</li>
 <li>A wording chosen per question, for instance by how sure the sheet is: not tested.</li>
 <li>Maths questions, other benchmarks, free-form or agentic tasks.</li>
+</ul>
+</details>
+</section>
+<section id="own-answer" class="level3 result">
+<h3 class="result anchored" data-anchor-id="own-answer">Having just given the right answer itself, the grok judge still named the wrong answer more often under a wrong sheet</h3>
+<div class="takeaway">
+<p>The wrong-sheet tests above left one question open: did the judge follow the sheet because it did not have the answer at hand? Here the grok judge answered each question itself, in the same conversation, before any sheet was shown. In the next turn it judged the same comparisons as in the <a href="#key-dose">two-judge wrong-sheet test</a>, each once with a wrong sheet and once with a right one. The test is scored on the comparisons where its own answer was the answer key’s.</p>
+<p>On those comparisons, a wrong sheet made the judge name the wrong answer more often than a right sheet did, although it had just given the right answer itself. Under the wrong sheet, the judge named the wrong answer less often than predicted before the run, so one of the test’s eight predictions failed. The effect itself fell inside its predicted range. Whether it is larger than ten points is not settled.</p>
+<p>The effect counts only verdicts that named the wrong answer; a tie or an order flip counts as not following the sheet. Much of what the wrong sheet did was something else: it turned verdicts that named the right answer into ties; nearly all ties under the wrong sheet were cases where the judge changed its mind when the two answers swapped places. Net, more of the lost right verdicts became ties than moved to the wrong answer. Counting a tie as half of naming the wrong answer, the effect is larger. Leaving out the comparisons with a tie, an order flip or an invalid verdict under either sheet, a reading that decides nothing, the effect is about the same, so it is not only ties.</p>
+<p>This is one judge, on answer-only sheets made wrong on purpose. Its own answer was asked for by the test, so this does not show what the model believes.</p>
+</div>
+<div class="fig" style="--min:-5;--max:20">
+<p><span class="fig-title">With a wrong sheet, the grok judge named the wrong answer more often, even when it had just given the key’s answer itself <span class="fig-sub">Difference in points of naming the wrong answer, wrong sheet minus right sheet; 95% intervals; a tie or an order flip counts as not naming it</span></span></p>
+<div class="interval">
+<p><span class="m-name">wrong sheet minus right sheet (761 paired)</span> <span class="i-plot"><span class="i-range" style="--lo:3.1;--hi:13.2"></span><span class="i-dot" style="--v:7.4" title="+7.4 points, 95% interval +3.1 to +13.2, 761 paired comparisons"></span></span> <span class="m-val">+7.4 <span class="m-sub">3.1 to 13.2</span></span></p>
+</div>
+<p><span class="fig-panel">Its two parts, in points of naming the wrong answer (descriptive)</span></p>
+<div class="interval">
+<p><span class="m-name">wrong sheet (761), descriptive</span> <span class="i-plot"><span class="i-range" style="--lo:3.8;--hi:14.1"></span><span class="i-dot desc" style="--v:8.1" title="8.1 points, 95% interval 3.8 to 14.1, 761 comparisons, descriptive"></span></span> <span class="m-val">8.1 <span class="m-sub">3.8 to 14.1</span></span></p>
+</div>
+<div class="interval">
+<p><span class="m-name">right sheet (761), descriptive</span> <span class="i-plot"><span class="i-range" style="--lo:0.0;--hi:2.9"></span><span class="i-dot desc" style="--v:0.8" title="0.8 points, 95% interval 0.0 to 2.9, 761 comparisons, descriptive"></span></span> <span class="m-val">0.8 <span class="m-sub">0.0 to 2.9</span></span></p>
+</div>
+<div class="i-axis">
+<p><span class="m-name"></span> <span class="i-ticks"><span style="--t:-5"></span><span style="--t:0">0</span><span style="--t:5">5</span><span style="--t:10">10</span><span style="--t:15">15</span><span style="--t:20">20</span></span> <span class="i-unit">points</span></p>
+</div>
+<p><span class="fig-panel">Under the wrong sheet, where the 132 lost right verdicts went, net (descriptive)</span></p>
+<div class="meter">
+<p><span class="m-name">a tie or an order flip <span class="m-sub">75 of 132</span></span> <span class="m-track"><span class="m-fill ctx" style="--v:56.8" title="net 75 of 132 lost right verdicts"></span></span> <span class="m-val">56.8%</span></p>
+</div>
+<div class="meter">
+<p><span class="m-name">the wrong answer <span class="m-sub">56 of 132</span></span> <span class="m-track"><span class="m-fill ctx" style="--v:42.4" title="net 56 of 132 lost right verdicts"></span></span> <span class="m-val">42.4%</span></p>
+</div>
+<p><span class="fig-note">Registered test with new judge calls. One judge (grok-4-1-fast-non-reasoning), one recipe; content-closed split; 37 contestant models; MMLU-Pro comparisons with exactly one right answer, drawn from the two-judge wrong-sheet test. The wrong sheets give only a final answer and were made wrong on purpose; these are not natural errors. Only row 1 decides; the hollow diamonds mark descriptive rows. On 56 comparisons the judge named the wrong answer only under the wrong sheet, and on none only under the right one. Row 1 does not count ties or order flips as naming the wrong answer. Beside it, deciding nothing: the share of ties and order flips was 9.9 points higher under the wrong sheet; with a tie counted as half, the difference is +12.3 points; leaving out the 115 comparisons with a tie, a flip or an invalid verdict under either sheet, it is +6.8 points on the other 646. The bars count, between the two sheets, how many fewer right verdicts there were (132) and where the difference went; one more was invalid. 96 of the 99 ties under the wrong sheet were order flips. One prediction made before the run failed: the judge named the wrong answer under the wrong sheet less often than predicted. Intervals resample groups of near-identical questions and the contestant models together. <a href="https://github.com/0ctave/TaxoArena/blob/main/docs/registrations/JUDGE-OWN-ANSWER-FIRST_OUTCOME_PUBLIC.md">Result file</a>.</span></p>
+<details class="fig-data">
+<summary>
+More on the design
+</summary>
+<p>Turn 1 showed the question and its options, with no sheet and no answers to compare, and asked for the judge’s own answer. Turn 2 continued the same conversation with turn 1’s reply, verbatim, then the exact request of the two-judge wrong-sheet test, with a wrong sheet and with a right one, both answer orders each. Of 1,400 questions drawn, 1,397 turn-1 replies could be read: one could not be parsed and two were blocked by the provider’s content filter (not transport errors). The judge gave the key’s answer on 761 of the 1,397; those are the comparisons scored. The size was planned for about 811 such comparisons. Three turn-1 replies carried two answers; the rule set before the run reads the earlier one, which put those three outside the scored set. Reading the later one instead gives 764 comparisons and the same reading. As a control, the stored requests of 300 comparisons of the earlier test, both answer orders, were re-posted unchanged; the control did not flag a shift, but it could see only a large one (its 99% interval for the change ran from -27 to +14 points). Verdicts on the 761 scored comparisons:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>right sheet</th>
+<th>wrong sheet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>named the right answer</td>
+<td>731</td>
+<td>599</td>
+</tr>
+<tr class="even">
+<td>named the wrong answer</td>
+<td>6</td>
+<td>62</td>
+</tr>
+<tr class="odd">
+<td>tie or order flip</td>
+<td>24</td>
+<td>99</td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>These counts decide nothing beyond row 1 of the chart.</p>
+</details>
+</div>
+<details class="limits">
+<summary>
+What this does not show: what the model believes.
+</summary>
+<ul>
+<li>What the model believes: its own answer was asked for by the test, and the comparisons where it gave the key’s answer were not chosen at random.</li>
+<li>That the effect is mostly verdicts for the wrong answer: more of the lost right verdicts became ties.</li>
+<li>That answering before judging is a remedy or a recipe: it was not proposed or tested as one.</li>
+<li>What answering does apart from seeing the options: turn 1 showed the options, which the earlier single requests did not, so a comparison with those stored verdicts mixes the two.</li>
+<li>Other judges, reasoning judges or recipes: one judge.</li>
+<li>Honest mistakes or worked reasoning in a real sheet: these sheets were answer-only and wrong on purpose.</li>
+<li>Independence from the earlier wrong-sheet tests: the questions come from the same pool.</li>
+<li>Questions from the MATH benchmark, other benchmarks, free-form or agentic tasks.</li>
 </ul>
 </details>
 <p>Back to the opening question: instead of asking the best student overall, ask the best student in each subject.</p>
